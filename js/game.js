@@ -63,6 +63,12 @@ const RESOURCE_DEFINITIONS = {
 
 let character = null;
 
+// Cache the last displayed History Message to avoid unnecessary rendering.
+let lastHistoryLength = 0;
+
+// Cache the last displayed System Log to avoid unnecessary rendering.
+let lastRenderedLog = '';
+
 function validName(name) {
   return typeof name === 'string'
     && name.length >= 1
@@ -422,10 +428,11 @@ function enterGame() {
     addSystemLog(character, 'Your potential remains undefined.');
     }
 
+    lastRenderedLog = '';
     renderSystemLog();
 
-  stopAction();
-  resetSimulationClock();
+    stopAction();
+    resetSimulationClock();
 
   renderResources();
   updateActiveAction();
@@ -580,8 +587,6 @@ if (character) {
   enterGame();
 }
 
-let lastHistoryLength = 0;
-
 // Main game update loop.
 function gameLoop() {
   updateSimulation(character);
@@ -606,9 +611,6 @@ function gameLoop() {
   updateActiveAction();
   updateActionButtons();
   updateActionStatistics();
-
-  let lastRenderedLog = '';
-  lastRenderedLog = '';
   renderSystemLog();
 }
 
