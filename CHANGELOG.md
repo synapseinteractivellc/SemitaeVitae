@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.0.4 — Discovery (2026-12-04)
+
+- Added ten Common skills, stable skill IDs and hidden duration-weighted discovery progress.
+- Added persistent queued System notifications, skill acceptance and declined skill bank.
+- Added rediscovery at half the original threshold, automatic suspension after two declines and player-controlled rediscovery preferences.
+- Suppressed repeated discovery log entries; retained decline and acquisition logs.
+- Added acquisition milestones, newest-first Journal, full-width skill cards and occupancy indicator.
+- Added persistent manual pause and interruption-aware Time Bank charging.
+- Preserved schema-1 saves and the existing save key.
+
+Known limitations: skill effects, XP, natural growth, class acquisition and special Mana Sense prerequisites are deferred. Active sessions do not survive reload; simultaneous tabs may conflict; age remains static.
+
 ## v0.0.3 — First Steps (2026-12-04)
 
 - Added six repeatable location-based actions and a live active-action panel.

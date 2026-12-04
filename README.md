@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Design foundation — December 2026. Current release: v0.0.3 — First Steps. Design decisions below do not imply implementation.
+> Design foundation — December 2026. Current release: v0.0.4 — Discovery. Design decisions below do not imply implementation.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -40,7 +40,7 @@ Rarity ceilings constrain skills and classes by progression tier; racial tier is
 ### Discovery and merging
 
 - Basic actions can be performed without skills. Discovery progress is separate from skill XP; relevant actions can trigger skill offers.
-- Accepting a skill occupies a slot. Declining records it in a bank; further relevant actions can rediscover it at a reduced threshold. No direct selection from the bank.
+- Accepting a skill occupies a slot. Declining records it in a bank; further relevant actions can rediscover it at 50% of the original threshold. After the second decline, rediscovery is suspended until manually enabled. Players can toggle rediscovery after any decline; suspended skills retain progress but earn no new points. No direct selection from the bank.
 - Skills improve contextual effectiveness and unlock actions/techniques. Techniques need not consume skill slots.
 - Skill merging is core: compatible skills can consolidate into one, freeing slots. Level thresholds, synergy tags, accomplishments and other prerequisites determine eligibility. Both System offers and player-initiated merger proposals are supported in the design.
 - Prefer authored, data-driven outcomes with flexible tag requirements rather than arbitrary procedural combinations. Preserve skill ancestry and significant accomplishments as the preferred architecture.
@@ -81,7 +81,7 @@ Twelve core attributes, organized into physical and mental domains:
 
 ## System Assessment and time
 
-The world clock begins on Day 1 at 08:00 and advances at ten world seconds per real second while the game is visible, including idle time. Hidden and closed sessions do not advance world time; instead they accumulate real seconds in a Time Bank capped at 24 hours. Acceleration rates are 1×, 2×, 5× and 10×; only bonus time is charged to the bank. Depletion and returning from a hidden tab restore 1×. Age is stored but does not yet advance.
+The world clock begins on Day 1 at 08:00 and advances at ten world seconds per real second while the game is visible, including idle time. Hidden and closed sessions do not advance world time; instead they accumulate real seconds in a Time Bank capped at 24 hours. Acceleration rates are 1×, 2×, 5× and 10×; only bonus time is charged to the bank. Depletion and returning from a hidden tab restore 1× unless manually paused. Manual pause freezes world time, actions and resource changes without accumulating bank time while visible; it persists across reloads and tab switching. Pending skill offers also freeze simulation. Age is stored but does not yet advance.
 
 Preferred future mechanic: System Assessment rather than a rigid age penalty. The System evaluates meaningful development, mastery, discoveries, mergers, accomplishments and challenges relative to a character's stage. Age may inform expectations, but a productive Unclassed scholar should not be treated as stagnant solely for remaining Unclassed. A character who repeats trivial activities without development may face warnings and eventually diminishing returns. Reward calculated risks, not reckless behavior or compulsory combat. Noncombat progress counts.
 
@@ -108,8 +108,8 @@ Assessment criteria, time windows, warnings, penalties, recovery and anti-exploi
 | v0.0.1 | Genesis — landing page | Complete |
 | v0.0.2 | System Integration — character and village interface | Complete |
 | v0.0.3 | First Steps — actions, history, time and persistence | Complete |
-| v0.0.4 | Discovery — skill offers, slots and declined bank | Next |
-| v0.0.5 | Growth — skill XP and natural attributes | Planned |
+| v0.0.4 | Discovery — skill offers, slots and declined bank | Complete |
+| v0.0.5 | Growth — skill XP and natural attributes | Next |
 | v0.0.6 | Synergy — mergers and evolution | Planned |
 | v0.0.7 | Identity — class acquisition and progression | Planned |
 | v0.1.0 | Awakening — cohesive playable milestone | Planned |
@@ -118,15 +118,15 @@ First playable milestone (v0.1.0 — Awakening): a named Red 1 Human begins with
 
 ## Open implementation decisions
 
-Discovery visibility/randomness, pending offers and offline behavior, concurrent actions, skill abandonment, merger level inheritance, exact rarity ceilings, racial and class XP formulas and disparity, starting stats/resources, growth rates, class evolution compensation, System Assessment, aging and final resource balancing. Class-specific slots are not approved; the confirmed general slot progression is 10–24.
+Advanced discovery prerequisites, concurrent actions, skill abandonment, merger level inheritance, exact rarity ceilings, racial and class XP formulas and disparity, starting stats/resources, growth rates, class evolution compensation, System Assessment, aging and final resource balancing. Class-specific slots are not approved; the confirmed general slot progression is 10–24.
 
 ## Scope guard
 
 Build the discovery loop first. MMO-style progression does not establish a multiplayer requirement. Use stable IDs, data-driven definitions and versioned saves. Preserve multiple viable paths without requiring a perfect start. See the [Principles of Ascension](docs/principles-of-ascension.html) for the internal design compass.
 
-## First Steps prototype
+## Current prototype — Discovery
 
-- Character creation, local persistence, ten empty skill slots and village navigation.
+- Character creation, local persistence, ten general skill slots and village navigation.
 - Six repeatable actions: sword practice, unarmed practice, running, gathering branches, meditation and resting. One active session at a time; browsing other panels does not interrupt it.
 - Proportional stamina expenditure, activity-dependent recovery and automatic stopping when the next cycle cannot be afforded.
 - Live session progress, lifetime completed cycles and cumulative world seconds invested (including partial cycles).
@@ -134,6 +134,17 @@ Build the discovery loop first. MMO-style progression does not establish a multi
 - World Clock, 24-hour Time Bank and variable acceleration; durations reflect selected speed.
 - Manual saving, 30-second autosaves, milestone saves and visibility/page-exit persistence. Existing schema-1 saves remain compatible; older saves without timestamps receive no retroactive offline credit.
 
-Starting attributes are 10; provisional maxima are Health 110, Stamina 100 and Mana 80. Saves are local to the browser and origin. Active sessions are not restored after reload; simultaneous tabs are not protected against conflicting saves. Skill discovery, material rewards, experience, attribute growth, combat, aging and System Assessment are not implemented. Bank depletion timestamps may be slightly imprecise within a simulation update.
+Starting attributes are 10; provisional maxima are Health 110, Stamina 100 and Mana 80. Saves are local to the browser and origin. Active sessions are not restored after reload; simultaneous tabs are not protected against conflicting saves. Material rewards, skill experience, skill effects, attribute growth, combat, aging and System Assessment are not implemented.
+
+### Discovery implementation
+
+- Ten Common skills: Basic Swordsmanship, Unarmed Combat, Footwork, Running, Conditioning, Gathering, Observation, Meditation, Concentration and Mana Sense.
+- Hidden deterministic discovery points accrue on completed relevant action cycles, weighted by world duration. Multiple skills may be discovered from one activity.
+- Persistent queued System offers pause simulation and charge only acceleration actually processed. Acceptance grants a level-one skill in an available slot; declining records the offer in the bank. Full slots prevent acceptance.
+- First discovery and declines are logged; rediscoveries do not repeat discovery log entries. Accepted skills become permanent Journal milestones, displayed newest first.
+- Full-width skill cards, compact empty slots, occupancy indicator and persistent rediscovery preferences.
+- Manual pause preserves partial activity progress within the current session; hidden or closed time still accumulates in the Time Bank.
+- Existing activity history is not retroactively credited. Mana Sense currently requires ordinary meditation rather than special prerequisites.
+- Growth balancing reference: a provisional 0.1% contextual modifier at Common level 1, not yet implemented. Scaling and stacking remain undecided.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
