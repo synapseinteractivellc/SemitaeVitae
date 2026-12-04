@@ -203,6 +203,31 @@ nav button {
   margin-left: auto;
 }
 
+/* Action title and lifetime completion counter */
+.action-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.action-statistics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.action-statistics strong {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.action-statistics .muted {
+  font-size: .7rem;
+}
+
 .stamina-cost {
   color: #82bc91;
   font-size: .85rem;
@@ -245,6 +270,48 @@ nav button {
 
 #action-status {
   min-height: 1.2em;
+}
+
+/* Recent System Log entries */
+#system-log {
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: .3rem;
+}
+
+.log-entry {
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.log-time {
+  color: var(--muted);
+  font-size: .7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.log-entry p {
+  font-size: .85rem;
+  line-height: 1.4;
+}
+
+/* Character journal */
+.journal-entries {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.journal-entry .eyebrow {
+  margin: 0 0 .5rem;
+}
+
+.journal-entry h3 {
+  color: var(--color-title);
 }
 
 /* Disabled controls */

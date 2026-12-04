@@ -112,6 +112,11 @@ function startAction(character, actionId) {
     return false;
   }
 
+  // Record the previous session before switching activities.
+  if (activeAction) {
+    stopAction('Switched activity.', character);
+  }
+
   activeAction = {
     id: actionId,
     elapsed: 0,
@@ -120,11 +125,23 @@ function startAction(character, actionId) {
 
   actionStatus = '';
 
+  addSystemLog(character, `Started: ${action.name}.`);
+
   return true;
 }
 
-// Stop the current activity session.
-function stopAction(reason = '') {
+// Stop an activity and record its session summary.
+function stopAction(reason = '', character = null) {
+  if (activeAction && character) {
+    const action = ACTIONS[activeAction.id];
+    const cycles = activeAction.completedCycles;
+
+    addSystemLog(
+      character,
+      `${action.name} ended. ${cycles} cycles completed. ${reason}`.trim(),
+    );
+  }
+
   activeAction = null;
   actionStatus = reason;
 }
@@ -139,6 +156,37 @@ function regenerateStamina(character, worldSeconds, exertion) {
     MAX_STAMINA,
     character.resources.Stamina + recoveredStamina,
   );
+}
+
+// Retrieve or initialize lifetime statistics for an action.
+function getActionStatistics(character, actionId) {
+  character.actionStatistics ??= {};
+
+  character.actionStatistics[actionId] ??= {
+    completedCycles: 0,
+    totalWorldSeconds: 0,
+  };
+
+  return character.actionStatistics[actionId];
+}
+
+// Record a completed action cycle.
+function recordActionCompletion(character, actionId) {
+  const statistics = getActionStatistics(character, actionId);
+
+  statistics.completedCycles += 1;
+
+  // Record the character's first completed activity.
+  if (!character.history.some(
+    (entry) => entry.type === 'firstSteps',
+  )) {
+    character.history.push({
+      type: 'firstSteps',
+      age: character.age,
+      worldTime: character.elapsedWorldTime,
+      actionId,
+    });
+  }
 }
 
 // Advance the character's simulation by the supplied world time.
@@ -180,6 +228,15 @@ function advanceSimulation(character, worldSeconds) {
     activeAction.elapsed += timeToProcess;
     remainingTime -= timeToProcess;
 
+    // Track all time devoted to this activity,
+    // including partially completed cycles.
+    const statistics = getActionStatistics(
+      character,
+      activeAction.id,
+    );
+
+    statistics.totalWorldSeconds += timeToProcess;
+
     // The current action cycle has not finished yet.
     if (activeAction.elapsed + RESOURCE_EPSILON < action.duration) {
       continue;
@@ -193,6 +250,7 @@ function advanceSimulation(character, worldSeconds) {
 
     activeAction.completedCycles += 1;
     activeAction.elapsed = 0;
+    recordActionCompletion(character, activeAction.id);
 
     // Future hooks:
     // - Material rewards
@@ -204,9 +262,7 @@ function advanceSimulation(character, worldSeconds) {
     if (!canPerformAction(character, action)) {
       const completedCycles = activeAction.completedCycles;
 
-      stopAction(
-        `Insufficient stamina. ${completedCycles} cycles completed.`,
-      );
+      stopAction('Insufficient stamina.', character);
     }
   }
 }

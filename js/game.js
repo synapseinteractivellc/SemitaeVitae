@@ -112,7 +112,13 @@ function createCharacter(name) {
       Mana: 80,
     },
     elapsedWorldTime: 0,
-    history: [{ type: 'awakening', age: 16 }],
+    actionStatistics: {},
+    systemLog: [],
+    history: [{
+        type: 'awakening',
+        age: 16,
+        worldTime: 0,
+    }],
   };
 }
 
@@ -207,14 +213,34 @@ function renderTab(tab) {
       break;
 
     case 'Journal':
-      html = `
-        <h1>Journal</h1>
-        <article class="tile">
-          <h3>Awakening</h3>
-          <p>Age 16 — System integration complete.</p>
-        </article>
-      `;
-      break;
+        html = `
+            <h1>Journal</h1>
+
+            <p class="muted">
+            The story of your journey, written through your choices.
+            </p>
+
+            <div class="journal-entries">
+            ${character.history
+                .filter((entry) => JOURNAL_MILESTONES[entry.type])
+                .map((entry) => {
+                const milestone = JOURNAL_MILESTONES[entry.type];
+
+                return `
+                    <article class="tile journal-entry">
+                    <p class="eyebrow">
+                        AGE ${entry.age} ·
+                        ${formatWorldTime(entry.worldTime ?? 0)}
+                    </p>
+
+                    <h3>${milestone.title}</h3>
+                    <p>${milestone.description}</p>
+                    </article>
+                `;
+                }).join('')}
+            </div>
+        `;
+        break;
   }
 
   getElement('content').innerHTML = html;
@@ -333,14 +359,70 @@ function updateActionButtons() {
   });
 }
 
+// Synchronize visible lifetime action counters.
+function updateActionStatistics() {
+  document.querySelectorAll('[data-action-count]')
+    .forEach((element) => {
+      const actionId = element.dataset.actionCount;
+
+      const statistics = getActionStatistics(
+        character,
+        actionId,
+      );
+
+      const count = statistics.completedCycles.toLocaleString();
+
+      if (element.textContent !== count) {
+        element.textContent = count;
+      }
+    });
+}
+
+// Display recent System Log entries, newest first.
+function renderSystemLog() {
+    const currentLog = JSON.stringify(character.systemLog);
+
+    if (currentLog === lastRenderedLog) {
+    return;
+    }
+
+    lastRenderedLog = currentLog;
+  const container = getElement('system-log');
+
+  container.replaceChildren();
+
+  [...character.systemLog].reverse().forEach((entry) => {
+    const item = document.createElement('div');
+    item.className = 'log-entry';
+
+    const timestamp = document.createElement('span');
+    timestamp.className = 'log-time';
+    timestamp.textContent = formatWorldTime(entry.worldTime);
+
+    const message = document.createElement('p');
+    message.textContent = entry.message;
+
+    item.append(timestamp, message);
+    container.append(item);
+  });
+}
+
 function enterGame() {
+    // Initialize fields missing from earlier character saves.
+    character.actionStatistics ??= {};
+    character.systemLog ??= [];
   getElement('creation').hidden = true;
   getElement('game').hidden = false;
 
   getElement('character-name').textContent = character.name;
 
-  getElement('welcome').textContent =
-    `Welcome, ${character.name}. System integration complete.`;
+  if (character.systemLog.length === 0) {
+    addSystemLog(character, 'System integration complete.');
+    addSystemLog(character, '10 skill slots available.');
+    addSystemLog(character, 'Your potential remains undefined.');
+    }
+
+    renderSystemLog();
 
   stopAction();
   resetSimulationClock();
@@ -388,7 +470,20 @@ function renderLocation(locationIndex) {
       ${availableActions.length > 0
         ? availableActions.map(([actionId, action]) => `
           <article class="tile action-tile">
-            <h3>${action.name}</h3>
+            <div class="action-heading">
+                <h3>${action.name}</h3>
+
+                <div class="action-statistics">
+                    <strong data-action-count="${actionId}">
+                    ${getActionStatistics(
+                        character,
+                        actionId,
+                    ).completedCycles.toLocaleString()}
+                    </strong>
+
+                    <span class="muted">Completed</span>
+                </div>
+            </div>
             <p>${action.description}</p>
 
             <div class="action-details">
@@ -446,7 +541,7 @@ getElement('content').addEventListener('click', (event) => {
 // Manually stop the current activity.
 getElement('stop-action').addEventListener('click', () => {
   updateSimulation(character);
-  stopAction('Action stopped.');
+  stopAction('Action stopped.', character);
 
   updateActiveAction();
   updateActionButtons();
@@ -485,6 +580,8 @@ if (character) {
   enterGame();
 }
 
+let lastHistoryLength = 0;
+
 // Main game update loop.
 function gameLoop() {
   updateSimulation(character);
@@ -493,9 +590,26 @@ function gameLoop() {
     return;
   }
 
+    // Refresh the Journal when a new milestone is recorded.
+    if (character.history.length !== lastHistoryLength) {
+        lastHistoryLength = character.history.length;
+
+        const journalButton =
+            document.querySelector('[data-tab="Journal"]');
+
+        if (journalButton?.getAttribute('aria-current') === 'true') {
+            renderTab('Journal');
+        }
+    }
+
   updateResources();
   updateActiveAction();
   updateActionButtons();
+  updateActionStatistics();
+
+  let lastRenderedLog = '';
+  lastRenderedLog = '';
+  renderSystemLog();
 }
 
 setInterval(gameLoop, GAME_UPDATE_INTERVAL);
