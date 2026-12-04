@@ -1,15 +1,18 @@
-/* Shared design tokens and base styles. */
+/* Shared design tokens, typography, and layout styles. */
 :root {
   color-scheme: dark;
   --color-background: #171E29;
   --color-title: #D8E8F2;
   --color-text: #B8D0DF;
   --color-accent: #B8D0DF;
+  --color-muted: #94AABD;
+  --color-divider: rgba(184, 208, 223, 0.26);
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-title: var(--font-body);
   --font-size-body: 1rem;
   --font-size-title: clamp(1.6rem, 5vw, 3rem);
   --font-size-subtitle: clamp(.8rem, 2vw, 1.1rem);
+  --font-size-small: .825rem;
   --line-height-body: 1.75;
   --tracking-title: .18em;
   --tracking-subtitle: .22em;
@@ -25,9 +28,23 @@
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--color-background);
   color: var(--color-text);
   font: var(--font-size-body)/var(--line-height-body) var(--font-body);
 }
 h1, h2, h3 { color: var(--color-title); font-family: var(--font-title); }
 a { color: var(--color-title); }
+
+/* Shared footer: add <footer class="site-footer"> to every page. */
+.site-footer {
+  padding: var(--space-md) var(--space-sm) var(--space-lg);
+  border-top: var(--border-width) solid var(--color-divider);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+.site-footer p { margin: .2rem 0; }
+.site-footer a { color: var(--color-text); text-underline-offset: .2em; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--color-title); }
+.site-footer .version { letter-spacing: .03em; }
