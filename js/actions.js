@@ -260,8 +260,6 @@ function advanceSimulation(character, worldSeconds) {
 
     // Check whether another cycle can begin.
     if (!canPerformAction(character, action)) {
-      const completedCycles = activeAction.completedCycles;
-
       stopAction('Insufficient stamina.', character);
     }
   }
