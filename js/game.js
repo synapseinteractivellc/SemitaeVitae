@@ -45,6 +45,22 @@ const ATTRIBUTE_GROUPS = {
   ],
 };
 
+// Starting resource capacities and display colors.
+const RESOURCE_DEFINITIONS = {
+  Health: {
+    maximum: 110,
+    color: '#d87575',
+  },
+  Stamina: {
+    maximum: MAX_STAMINA,
+    color: '#82bc91',
+  },
+  Mana: {
+    maximum: 80,
+    color: '#7ca9df',
+  },
+};
+
 let character = null;
 
 function validName(name) {
@@ -204,30 +220,133 @@ function renderTab(tab) {
   getElement('content').innerHTML = html;
 }
 
+// Create the resource display elements.
+function renderResources() {
+  getElement('resources').innerHTML =
+    Object.entries(RESOURCE_DEFINITIONS)
+      .map(([name, definition]) => `
+        <div class="resource">
+          <span id="resource-${name}-value"></span>
+
+          <div class="track">
+            <div
+              id="resource-${name}-bar"
+              class="fill"
+              style="--bar:${definition.color}"
+            ></div>
+          </div>
+        </div>
+      `)
+      .join('');
+
+  updateResources();
+}
+
+// Synchronize resource values and progress bars.
+function updateResources() {
+  if (!character) {
+    return;
+  }
+
+  Object.entries(RESOURCE_DEFINITIONS)
+    .forEach(([name, definition]) => {
+      const current = character.resources[name];
+      const maximum = definition.maximum;
+
+      const percentage = Math.max(
+        0,
+        Math.min(100, current / maximum * 100),
+      );
+
+      getElement(`resource-${name}-value`).textContent =
+        `${name} · ${current.toFixed(1)} / ${maximum}`;
+
+      getElement(`resource-${name}-bar`).style.width =
+        `${percentage}%`;
+    });
+}
+
+// Synchronize the active action sidebar with the action engine.
+function updateActiveAction() {
+  getElement('action-status').textContent = actionStatus;
+
+  if (!activeAction) {
+    getElement('action-name').textContent = 'Idle';
+    getElement('action-location').textContent =
+      'No active action.';
+
+    getElement('action-progress').style.width = '0%';
+    getElement('action-time').textContent = '0.0 / 0.0s';
+    getElement('action-percent').textContent = '0%';
+    getElement('action-cycles').textContent =
+      'Completed cycles: 0';
+
+    getElement('stop-action').disabled = true;
+
+    return;
+  }
+
+  const action = ACTIONS[activeAction.id];
+
+  const percentage =
+    activeAction.elapsed / action.duration * 100;
+
+  const elapsedSeconds =
+    activeAction.elapsed / WORLD_TIME_SCALE;
+
+  const durationSeconds =
+    action.duration / WORLD_TIME_SCALE;
+
+  getElement('action-name').textContent = action.name;
+  getElement('action-location').textContent = action.location;
+
+  getElement('action-progress').style.width =
+    `${percentage}%`;
+
+  getElement('action-time').textContent =
+    `${elapsedSeconds.toFixed(1)} / ${durationSeconds.toFixed(1)}s`;
+
+  getElement('action-percent').textContent =
+    `${Math.floor(percentage)}%`;
+
+  getElement('action-cycles').textContent =
+    `Completed cycles: ${activeAction.completedCycles}`;
+
+  getElement('stop-action').disabled = false;
+}
+
+// Synchronize Begin buttons with the current activity.
+function updateActionButtons() {
+  document.querySelectorAll('[data-action]').forEach((button) => {
+    const actionId = button.dataset.action;
+    const action = ACTIONS[actionId];
+
+    const isActive = activeAction?.id === actionId;
+    const canPerform = canPerformAction(character, action);
+
+    button.textContent = isActive ? 'Active' : 'Begin';
+    button.disabled = isActive || !canPerform;
+
+    button.title = !canPerform && !isActive
+      ? 'Insufficient stamina'
+      : '';
+  });
+}
+
 function enterGame() {
   getElement('creation').hidden = true;
   getElement('game').hidden = false;
+
   getElement('character-name').textContent = character.name;
+
   getElement('welcome').textContent =
     `Welcome, ${character.name}. System integration complete.`;
 
-  const resources = {
-    Health: [110, '#d87575'],
-    Stamina: [100, '#82bc91'],
-    Mana: [80, '#7ca9df'],
-  };
+  stopAction();
+  resetSimulationClock();
 
-  getElement('resources').innerHTML = Object.entries(resources)
-    .map(([name, [value, color]]) => `
-      <div class="resource">
-        ${name} · ${value} / ${value}
-        <div class="track">
-          <div class="fill" style="--bar:${color}"></div>
-        </div>
-      </div>
-    `)
-    .join('');
-
+  renderResources();
+  updateActiveAction();
   renderTab('Village');
 }
 
@@ -295,10 +414,26 @@ function renderLocation(locationIndex) {
   `;
 
   getElement('back').onclick = () => renderTab('Village');
+
+  updateActionButtons();
 }
 
-// Village location visits.
+// Handle location visits and activity selection.
 getElement('content').addEventListener('click', (event) => {
+
+  const actionButton = event.target.closest('[data-action]');
+
+  if (actionButton && !actionButton.disabled) {
+    updateSimulation(character);
+
+    startAction(character, actionButton.dataset.action);
+
+    updateActiveAction();
+    updateActionButtons();
+
+    return;
+  }
+
   const locationButton = event.target.closest('[data-location]');
 
   if (!locationButton || locationButton.disabled) {
@@ -306,6 +441,15 @@ getElement('content').addEventListener('click', (event) => {
   }
 
   renderLocation(Number(locationButton.dataset.location));
+});
+
+// Manually stop the current activity.
+getElement('stop-action').addEventListener('click', () => {
+  updateSimulation(character);
+  stopAction('Action stopped.');
+
+  updateActiveAction();
+  updateActionButtons();
 });
 
 getElement('save').onclick = saveCharacter;
@@ -324,6 +468,9 @@ getElement('reset').onclick = () => {
     return;
   }
 
+  stopAction();
+  resetSimulationClock();
+
   character = null;
   getElement('game').hidden = true;
   getElement('creation').hidden = false;
@@ -337,3 +484,24 @@ character = loadCharacter();
 if (character) {
   enterGame();
 }
+
+// Main game update loop.
+function gameLoop() {
+  updateSimulation(character);
+
+  if (!character || document.hidden) {
+    return;
+  }
+
+  updateResources();
+  updateActiveAction();
+  updateActionButtons();
+}
+
+setInterval(gameLoop, GAME_UPDATE_INTERVAL);
+
+// Prevent hidden browser time from being simulated upon return.
+// Offline time will eventually be handled by the Time Bank.
+document.addEventListener('visibilitychange', () => {
+  resetSimulationClock();
+});

@@ -213,6 +213,51 @@ nav button {
   font-size: .85rem;
 }
 
+/* Active action panel */
+#active-action {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+#action-name {
+  margin: .25rem 0;
+  font-size: 1rem;
+}
+
+.action-track {
+  margin-top: .5rem;
+}
+
+#action-progress {
+  --bar: #B8D0DF;
+  width: 0%;
+}
+
+.action-timing {
+  display: flex;
+  justify-content: space-between;
+}
+
+#stop-action {
+  align-self: flex-end;
+}
+
+#action-status {
+  min-height: 1.2em;
+}
+
+/* Disabled controls */
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  background: #263646;
+  color: inherit;
+}
+
 /* Right-column resource meters */
 .resource {
   margin: 1rem 0;

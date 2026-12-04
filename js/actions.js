@@ -75,3 +75,161 @@ function getLocationActions(locationName) {
     ([actionId, action]) => action.location === locationName,
   );
 }
+
+// Action engine configuration.
+const GAME_UPDATE_INTERVAL = 100;
+const MAX_STAMINA = 100;
+
+// Small tolerance for fractional resource calculations.
+const RESOURCE_EPSILON = 0.000001;
+
+// The current activity session.
+let activeAction = null;
+let actionStatus = '';
+let lastUpdateTime = performance.now();
+
+// Determine whether the character can begin an action cycle.
+function canPerformAction(character, action) {
+  return character.resources.Stamina + RESOURCE_EPSILON
+    >= action.staminaCost;
+}
+
+// Begin a new activity session.
+function startAction(character, actionId) {
+  const action = ACTIONS[actionId];
+
+  if (!action) {
+    return false;
+  }
+
+  // Do not restart an already active action.
+  if (activeAction?.id === actionId) {
+    return true;
+  }
+
+  if (!canPerformAction(character, action)) {
+    actionStatus = 'Insufficient stamina.';
+    return false;
+  }
+
+  activeAction = {
+    id: actionId,
+    elapsed: 0,
+    completedCycles: 0,
+  };
+
+  actionStatus = '';
+
+  return true;
+}
+
+// Stop the current activity session.
+function stopAction(reason = '') {
+  activeAction = null;
+  actionStatus = reason;
+}
+
+// Recover stamina according to the character's current activity.
+// Recovery rates are defined per world minute.
+function regenerateStamina(character, worldSeconds, exertion) {
+  const recoveryRate = STAMINA_RECOVERY[exertion];
+  const recoveredStamina = recoveryRate * worldSeconds / 60;
+
+  character.resources.Stamina = Math.min(
+    MAX_STAMINA,
+    character.resources.Stamina + recoveredStamina,
+  );
+}
+
+// Advance the character's simulation by the supplied world time.
+function advanceSimulation(character, worldSeconds) {
+  if (!character || worldSeconds <= 0) {
+    return;
+  }
+
+  character.elapsedWorldTime += worldSeconds;
+
+  let remainingTime = worldSeconds;
+
+  while (remainingTime > RESOURCE_EPSILON) {
+
+    // Idle characters recover stamina slowly.
+    if (!activeAction) {
+      regenerateStamina(character, remainingTime, 'idle');
+      break;
+    }
+
+    const action = ACTIONS[activeAction.id];
+
+    // Determine how much time remains in the current cycle.
+    const timeUntilCompletion =
+      action.duration - activeAction.elapsed;
+
+    const timeToProcess = Math.min(
+      remainingTime,
+      timeUntilCompletion,
+    );
+
+    // Apply recovery appropriate to the current activity.
+    regenerateStamina(
+      character,
+      timeToProcess,
+      action.exertion,
+    );
+
+    activeAction.elapsed += timeToProcess;
+    remainingTime -= timeToProcess;
+
+    // The current action cycle has not finished yet.
+    if (activeAction.elapsed + RESOURCE_EPSILON < action.duration) {
+      continue;
+    }
+
+    // Consume stamina when the action cycle completes.
+    character.resources.Stamina = Math.max(
+      0,
+      character.resources.Stamina - action.staminaCost,
+    );
+
+    activeAction.completedCycles += 1;
+    activeAction.elapsed = 0;
+
+    // Future hooks:
+    // - Material rewards
+    // - Skill discovery
+    // - Skill experience
+    // - Natural attribute growth
+
+    // Check whether another cycle can begin.
+    if (!canPerformAction(character, action)) {
+      const completedCycles = activeAction.completedCycles;
+
+      stopAction(
+        `Insufficient stamina. ${completedCycles} cycles completed.`,
+      );
+    }
+  }
+}
+
+// Reset the simulation clock without advancing world time.
+function resetSimulationClock() {
+  lastUpdateTime = performance.now();
+}
+
+// Convert elapsed real time into world time.
+function updateSimulation(character) {
+  const currentTime = performance.now();
+
+  const realSeconds =
+    (currentTime - lastUpdateTime) / 1000;
+
+  lastUpdateTime = currentTime;
+
+  if (!character || document.hidden) {
+    return;
+  }
+
+  const worldSeconds = realSeconds * WORLD_TIME_SCALE;
+
+  advanceSimulation(character, worldSeconds);
+}

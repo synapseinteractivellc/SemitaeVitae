@@ -85,8 +85,40 @@
           aria-live="polite"
         ></section>
 
-        <!-- Character resources and system status -->
+        <!-- Active action, character resources and system status -->
         <aside class="panel">
+
+          <p class="eyebrow">ACTIVE ACTION</p>
+
+          <div id="active-action">
+            <h3 id="action-name">Idle</h3>
+
+            <p id="action-location" class="muted">
+              No active action.
+            </p>
+
+            <div class="track action-track">
+              <div id="action-progress" class="fill"></div>
+            </div>
+
+            <div class="action-timing muted">
+              <span id="action-time">0.0 / 0.0s</span>
+              <span id="action-percent">0%</span>
+            </div>
+
+            <p id="action-cycles" class="muted">
+              Completed cycles: 0
+            </p>
+
+            <button id="stop-action" type="button" disabled>
+              Stop
+            </button>
+
+            <p id="action-status" class="muted" role="status"></p>
+          </div>
+
+          <hr>
+
           <p class="eyebrow">RESOURCES</p>
           <div id="resources"></div>
 
