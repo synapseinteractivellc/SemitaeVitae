@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Design foundation — December 2026. Current release: v0.0.2 — System Integration. Design decisions below do not imply implementation.
+> Design foundation — December 2026. Current release: v0.0.3 — First Steps. Design decisions below do not imply implementation.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -16,7 +16,7 @@ Inspirations: Melvor Idle, Theory of Magic, World of Warcraft, Scapewatch: Idle 
 
 - Coming-of-age awakening in an established System world; every character begins at age 16, Human, Red level 1, Unclassed, with ten empty general skill slots.
 - Player names their character during the System introduction. Future racial evolutions and prestige starting races are possible, not initial requirements.
-- The starting village serves as the tutorial through exploration and actions. Character creation presentation is agreed in principle; validation, starting inventory and exact resource values remain open.
+- The starting village serves as the tutorial through exploration and actions. Character naming and validation are implemented; starting inventory and final resource formulas remain open.
 
 ## Race, class and skill progression
 
@@ -81,7 +81,7 @@ Twelve core attributes, organized into physical and mental domains:
 
 ## System Assessment and time
 
-Track age and elapsed in-world time from the start; exact clock model remains open. Prefer activity-based or hybrid time so inactivity outside the game does not unfairly age a character. Offline progression and time accounting require explicit rules.
+The world clock begins on Day 1 at 08:00 and advances at ten world seconds per real second while the game is visible, including idle time. Hidden and closed sessions do not advance world time; instead they accumulate real seconds in a Time Bank capped at 24 hours. Acceleration rates are 1×, 2×, 5× and 10×; only bonus time is charged to the bank. Depletion and returning from a hidden tab restore 1×. Age is stored but does not yet advance.
 
 Preferred future mechanic: System Assessment rather than a rigid age penalty. The System evaluates meaningful development, mastery, discoveries, mergers, accomplishments and challenges relative to a character's stage. Age may inform expectations, but a productive Unclassed scholar should not be treated as stagnant solely for remaining Unclassed. A character who repeats trivial activities without development may face warnings and eventually diminishing returns. Reward calculated risks, not reckless behavior or compulsory combat. Noncombat progress counts.
 
@@ -103,25 +103,37 @@ Assessment criteria, time windows, warnings, penalties, recovery and anti-exploi
 
 ## Implementation roadmap
 
-- [ ] Audit existing code and preserve the prior version; retain the Genesis landing and shared design tokens/footer.
-- [ ] Character creation, versioned character state, age/time fields, attribute source tracking and save/load.
-- [ ] Main interface, ten-slot display, village navigation, inventory and timed actions.
-- [ ] Discovery, accept/decline, declined bank, reduced rediscovery thresholds and deterministic action resolution.
-- [ ] Skill XP, gates, contextual modifiers, tags, ancestry and merger eligibility/proposals.
-- [ ] Race/class XP, split, tier transitions, rarity ceilings, class choice and structured growth.
-- [ ] Expand crafting, combat, equipment, quests, locations and evolution.
-- [ ] Balance offline progression, save migrations, accessibility and long-term content; prototype System Assessment after sufficient content exists.
+| Release | Milestone | Status |
+|---|---|---|
+| v0.0.1 | Genesis — landing page | Complete |
+| v0.0.2 | System Integration — character and village interface | Complete |
+| v0.0.3 | First Steps — actions, history, time and persistence | Complete |
+| v0.0.4 | Discovery — skill offers, slots and declined bank | Next |
+| v0.0.5 | Growth — skill XP and natural attributes | Planned |
+| v0.0.6 | Synergy — mergers and evolution | Planned |
+| v0.0.7 | Identity — class acquisition and progression | Planned |
+| v0.1.0 | Awakening — cohesive playable milestone | Planned |
 
 First playable milestone (v0.1.0 — Awakening): a named Red 1 Human begins with ten empty slots, performs a repeatable action, receives a skill offer, accepts or declines it, can rediscover declined skills through actions, and retains state after reload. No duplicate acquisition or direct bank selection. Later milestones expand progression; not all core mechanics must ship in Awakening.
 
 ## Open implementation decisions
 
-Discovery visibility/randomness, pending offers and offline behavior, concurrent actions, skill abandonment, merger level inheritance, exact rarity ceilings, racial and class XP formulas and disparity, starting stats/resources, growth rates, class evolution compensation, System Assessment and time scaling. Class-specific slots are not approved; the confirmed general slot progression is 10–24.
+Discovery visibility/randomness, pending offers and offline behavior, concurrent actions, skill abandonment, merger level inheritance, exact rarity ceilings, racial and class XP formulas and disparity, starting stats/resources, growth rates, class evolution compensation, System Assessment, aging and final resource balancing. Class-specific slots are not approved; the confirmed general slot progression is 10–24.
 
 ## Scope guard
 
 Build the discovery loop first. MMO-style progression does not establish a multiplayer requirement. Use stable IDs, data-driven definitions and versioned saves. Preserve multiple viable paths without requiring a perfect start. See the [Principles of Ascension](docs/principles-of-ascension.html) for the internal design compass.
 
-## System Integration prototype
+## First Steps prototype
 
-Character naming, local save/load, character overview, ten empty skill slots and village navigation are implemented in the static browser prototype. Attributes start at 10 and resource maxima are provisional (Health 110, Stamina 100, Mana 80). No action simulation, experience, aging, assessment or skill discovery is implemented yet. Saves are local to the browser and origin.
+- Character creation, local persistence, ten empty skill slots and village navigation.
+- Six repeatable actions: sword practice, unarmed practice, running, gathering branches, meditation and resting. One active session at a time; browsing other panels does not interrupt it.
+- Proportional stamina expenditure, activity-dependent recovery and automatic stopping when the next cycle cannot be afforded.
+- Live session progress, lifetime completed cycles and cumulative world seconds invested (including partial cycles).
+- Recent System Log (50 entries) and permanent Journal milestones (Awakening and First Steps).
+- World Clock, 24-hour Time Bank and variable acceleration; durations reflect selected speed.
+- Manual saving, 30-second autosaves, milestone saves and visibility/page-exit persistence. Existing schema-1 saves remain compatible; older saves without timestamps receive no retroactive offline credit.
+
+Starting attributes are 10; provisional maxima are Health 110, Stamina 100 and Mana 80. Saves are local to the browser and origin. Active sessions are not restored after reload; simultaneous tabs are not protected against conflicting saves. Skill discovery, material rewards, experience, attribute growth, combat, aging and System Assessment are not implemented. Bank depletion timestamps may be slightly imprecise within a simulation update.
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.
