@@ -1,13 +1,306 @@
 'use strict';
-const KEY='semitae-vitae.integration.v1';
-const $=id=>document.getElementById(id);
-const groups={Physical:['Vitality','Endurance','Strength','Agility','Perception','Reaction'],Mental:['Resistance','Willpower','Intelligence','Wisdom','Control','Focus']};
-let character=null;
-function validName(name){return typeof name==='string'&&name.length>=1&&name.length<=32&&/^[\p{L}\p{M}][\p{L}\p{M} '\-]*$/u.test(name);}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(character));$('save-status').textContent='Character saved locally.';return true;}catch{$('save-status').textContent='Local saving unavailable. Keep this page open.';return false;}}
-function load(){try{const data=JSON.parse(localStorage.getItem(KEY));return data?.schema===1&&validName(data.name)?data:null;}catch{return null;}}
-function create(name){return {schema:1,name,age:16,race:'Human',raceTier:'Red',raceLevel:1,class:null,attributes:Object.fromEntries(Object.values(groups).flat().map(n=>[n,10])),skills:Array(10).fill(null),resources:{Health:110,Stamina:100,Mana:80},elapsedWorldTime:0,history:[{type:'awakening',age:16}]};}
-const locations=[['Village Square','Meet the villagers and learn about the System.'],['Training Yard','Practice and martial training.'],['Woodlands','Gathering and exploration.'],['General Store','Tools and supplies.'],['Your Home','Rest and reflection.'],['Library','Study and knowledge.'],['Blacksmith','Metalworking and repairs.'],['Herbalist','Herbs and remedies.'],['Outskirts','Adventure beyond the village.']];
-function render(tab){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===tab)));let html='';switch(tab){case 'Village':html='<p class="eyebrow">YOUR JOURNEY BEGINS</p><h1>Starting Village</h1><p>The village is familiar, yet today you see it through new eyes.</p><div class="tiles">'+locations.map(([n,d],i)=>`<article class="tile"><h3>${n}</h3><p>${d}</p><button data-location="${i}" ${i>=5?'disabled':''}>${i>=5?'Not yet available':'Visit'}</button></article>`).join('')+'</div>';break;case 'Character':html='<h1>Attributes</h1><p class="muted">Base attributes · Starting values are provisional.</p><div class="attributes">'+Object.entries(groups).map(([g,stats])=>`<section><h2>${g}</h2>${stats.map(n=>`<div class="stat"><span>${n}</span><strong>10</strong></div>`).join('')}</section>`).join('')+'</div>';break;case 'Skills':html='<h1>Skills</h1><p>0 / 10 occupied · Class formation locked</p><div class="tiles">'+Array.from({length:10},(_,i)=>`<article class="tile"><h3>Slot ${String(i+1).padStart(2,'0')}</h3><p class="muted">Awaiting discovery</p></article>`).join('')+'</div><h2>Declined Skill Bank</h2><p>No declined skills.</p>';break;case 'Inventory':html='<h1>Inventory</h1><p>Your inventory is empty.</p>';break;case 'Journal':html='<h1>Journal</h1><article class="tile"><h3>Awakening</h3><p>Age 16 — System integration complete.</p></article>';break;}$('content').innerHTML=html;}
-function enter(){ $('creation').hidden=true;$('game').hidden=false;$('character-name').textContent=character.name;$('welcome').textContent=`Welcome, ${character.name}. System integration complete.`;$('resources').innerHTML=Object.entries({Health:[110,'#d87575'],Stamina:[100,'#82bc91'],Mana:[80,'#7ca9df']}).map(([n,[v,c]])=>`<div class="resource">${n} · ${v} / ${v}<div class="track"><div class="fill" style="--bar:${c}"></div></div></div>`).join('');render('Village');}
-$('name-form').addEventListener('submit',e=>{e.preventDefault();const name=$('name').value.trim();if(!validName(name)){$('error').textContent='Use 1–32 letters, spaces, apostrophes or hyphens, beginning with a letter.';return;}character=create(name);enter();save();});$('nav').addEventListener('click',e=>{if(e.target.dataset.tab)render(e.target.dataset.tab);});$('content').addEventListener('click',e=>{if(e.target.dataset.location===undefined)return;const [n,d]=locations[Number(e.target.dataset.location)];$('content').innerHTML=`<p class="eyebrow">STARTING VILLAGE</p><h1>${n}</h1><p>${d}</p><p class="muted">Actions will unlock in a future release.</p><button id="back">Return to village</button>`; $('back').onclick=()=>render('Village');});$('save').onclick=save;$('reset').onclick=()=>{if(!confirm('Permanently delete this local character?'))return;try{localStorage.removeItem(KEY);}catch{$('save-status').textContent='Unable to delete local save.';return;}character=null;$('game').hidden=true;$('creation').hidden=false;$('name').value='';$('error').textContent='';$('name').focus();};character=load();if(character)enter();
+
+// The localStorage key used for the integration prototype's saved character.
+const SAVE_KEY = 'semitae-vitae.integration.v1';
+
+// Lock icon used for unavailable features and locations.
+const LOCK_ICON = `
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    style="vertical-align: middle;"
+  >
+    <rect x="3" y="11" width="18" height="11" rx="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </svg>
+`;
+
+// Short helper for retrieving elements used throughout this script.
+const getElement = (id) => document.getElementById(id);
+
+const ATTRIBUTE_GROUPS = {
+  Physical: [
+    'Vitality',
+    'Endurance',
+    'Strength',
+    'Agility',
+    'Perception',
+    'Reaction',
+  ],
+  Mental: [
+    'Resistance',
+    'Willpower',
+    'Intelligence',
+    'Wisdom',
+    'Control',
+    'Focus',
+  ],
+};
+
+let character = null;
+
+function validName(name) {
+  return typeof name === 'string'
+    && name.length >= 1
+    && name.length <= 32
+    && /^[\p{L}\p{M}][\p{L}\p{M} '\-]*$/u.test(name);
+}
+
+function saveCharacter() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(character));
+    getElement('save-status').textContent = 'Character saved locally.';
+    return true;
+  } catch {
+    getElement('save-status').textContent =
+      'Local saving unavailable. Keep this page open.';
+    return false;
+  }
+}
+
+function loadCharacter() {
+  try {
+    const data = JSON.parse(localStorage.getItem(SAVE_KEY));
+    return data?.schema === 1 && validName(data.name) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+function createCharacter(name) {
+  const attributeNames = Object.values(ATTRIBUTE_GROUPS).flat();
+
+  return {
+    schema: 1,
+    name,
+    age: 16,
+    race: 'Human',
+    raceTier: 'Red',
+    raceLevel: 1,
+    class: null,
+    attributes: Object.fromEntries(
+      attributeNames.map((attributeName) => [attributeName, 10]),
+    ),
+    skills: Array(10).fill(null),
+    resources: {
+      Health: 110,
+      Stamina: 100,
+      Mana: 80,
+    },
+    elapsedWorldTime: 0,
+    history: [{ type: 'awakening', age: 16 }],
+  };
+}
+
+// Places in the starting village. Entries after index 4 are locked for now.
+const LOCATIONS = [
+  ['Village Square', 'Meet the villagers and learn about the System.'],
+  ['Training Yard', 'Practice and martial training.'],
+  ['Woodlands', 'Gathering and exploration.'],
+  ['General Store', 'Tools and supplies.'],
+  ['Your Home', 'Rest and reflection.'],
+  ['Library', 'Study and knowledge.'],
+  ['Blacksmith', 'Metalworking and repairs.'],
+  ['Herbalist', 'Herbs and remedies.'],
+  ['Outskirts', 'Adventure beyond the village.'],
+];
+
+function renderTab(tab) {
+  // Keep the selected navigation item synchronized with the visible panel.
+  document.querySelectorAll('[data-tab]').forEach((button) => {
+    button.setAttribute(
+      'aria-current',
+      String(button.dataset.tab === tab),
+    );
+  });
+
+  let html = '';
+
+  switch (tab) {
+    case 'Village':
+      html = `
+        <p class="eyebrow">YOUR JOURNEY BEGINS</p>
+        <h1>Starting Village</h1>
+        <p>The village is familiar, yet today you see it through new eyes.</p>
+        <div class="tiles">
+          ${LOCATIONS.map(([name, description], index) => `
+            <article class="tile">
+              <h3>${name}</h3>
+              <p>${description}</p>
+              <button
+                data-location="${index}"
+                ${index >= 5
+                  ? 'disabled title="Not yet available" aria-label="Not yet available"'
+                  : ''}
+              >
+                ${index >= 5 ? LOCK_ICON : 'Visit'}
+              </button>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    break;
+
+    case 'Character':
+      html = `
+        <h1>Attributes</h1>
+        <p class="muted">Base attributes · Starting values are provisional.</p>
+        <div class="attributes">
+          ${Object.entries(ATTRIBUTE_GROUPS).map(([groupName, attributes]) => `
+            <section>
+              <h2>${groupName}</h2>
+              ${attributes.map((attributeName) => `
+                <div class="stat">
+                  <span>${attributeName}</span>
+                  <strong>10</strong>
+                </div>
+              `).join('')}
+            </section>
+          `).join('')}
+        </div>
+      `;
+      break;
+
+    case 'Skills':
+      html = `
+        <h1>Skills</h1>
+        <p>0 / 10 occupied · Class formation locked</p>
+        <div class="tiles">
+          ${Array.from({ length: 10 }, (_, index) => `
+            <article class="tile">
+              <h3>Slot ${String(index + 1).padStart(2, '0')}</h3>
+              <p class="muted">Awaiting discovery</p>
+            </article>
+          `).join('')}
+        </div>
+        <h2>Declined Skill Bank</h2>
+        <p>No declined skills.</p>
+      `;
+      break;
+
+    case 'Inventory':
+      html = '<h1>Inventory</h1><p>Your inventory is empty.</p>';
+      break;
+
+    case 'Journal':
+      html = `
+        <h1>Journal</h1>
+        <article class="tile">
+          <h3>Awakening</h3>
+          <p>Age 16 — System integration complete.</p>
+        </article>
+      `;
+      break;
+  }
+
+  getElement('content').innerHTML = html;
+}
+
+function enterGame() {
+  getElement('creation').hidden = true;
+  getElement('game').hidden = false;
+  getElement('character-name').textContent = character.name;
+  getElement('welcome').textContent =
+    `Welcome, ${character.name}. System integration complete.`;
+
+  const resources = {
+    Health: [110, '#d87575'],
+    Stamina: [100, '#82bc91'],
+    Mana: [80, '#7ca9df'],
+  };
+
+  getElement('resources').innerHTML = Object.entries(resources)
+    .map(([name, [value, color]]) => `
+      <div class="resource">
+        ${name} · ${value} / ${value}
+        <div class="track">
+          <div class="fill" style="--bar:${color}"></div>
+        </div>
+      </div>
+    `)
+    .join('');
+
+  renderTab('Village');
+}
+
+// Character creation.
+getElement('name-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const name = getElement('name').value.trim();
+
+  if (!validName(name)) {
+    getElement('error').textContent =
+      'Use 1–32 letters, spaces, apostrophes or hyphens, beginning with a letter.';
+    return;
+  }
+
+  character = createCharacter(name);
+  enterGame();
+  saveCharacter();
+});
+
+// Navigation between the game panels.
+getElement('nav').addEventListener('click', (event) => {
+  if (event.target.dataset.tab) {
+    renderTab(event.target.dataset.tab);
+  }
+});
+
+// Village location visits.
+getElement('content').addEventListener('click', (event) => {
+  if (event.target.dataset.location === undefined) {
+    return;
+  }
+
+  const [name, description] =
+    LOCATIONS[Number(event.target.dataset.location)];
+
+  getElement('content').innerHTML = `
+    <p class="eyebrow">STARTING VILLAGE</p>
+    <h1>${name}</h1>
+    <p>${description}</p>
+    <p class="muted">Actions will unlock in a future release.</p>
+    <button id="back">Return to village</button>
+  `;
+
+  getElement('back').onclick = () => renderTab('Village');
+});
+
+getElement('save').onclick = saveCharacter;
+
+// Resetting removes the saved character and returns to identity creation.
+getElement('reset').onclick = () => {
+  if (!confirm('Permanently delete this local character?')) {
+    return;
+  }
+
+  try {
+    localStorage.removeItem(SAVE_KEY);
+  } catch {
+    getElement('save-status').textContent =
+      'Unable to delete local save.';
+    return;
+  }
+
+  character = null;
+  getElement('game').hidden = true;
+  getElement('creation').hidden = false;
+  getElement('name').value = '';
+  getElement('error').textContent = '';
+  getElement('name').focus();
+};
+
+// Restore a previously saved character, if one exists.
+character = loadCharacter();
+if (character) {
+  enterGame();
+}
