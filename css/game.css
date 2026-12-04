@@ -5,23 +5,11 @@
 }
 
 /* Page shell */
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; padding: clamp(1rem, 3vw, 2.5rem); }
+[hidden] { display: none !important; }
 
-main {
-  flex: 1;
-  padding: clamp(1rem, 3vw, 2.5rem);
-}
-
-[hidden] {
-  display: none !important;
-}
-
-/* Header */
-/* Header */
+/* Header and time controls */
 .top {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -30,528 +18,123 @@ main {
   padding: 1rem 2rem;
   border-bottom: 1px solid var(--line);
 }
+.top a { text-decoration: none; letter-spacing: .12em; }
+.top small { display: block; font-size: .65rem; color: var(--muted); }
+.game-brand { justify-self: start; }
+.game-version { display: block; margin-top: .4rem; color: var(--muted); font-size: .7rem; }
+.world-clock { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+#world-clock-time { color: var(--color-title); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+#world-clock-day { color: var(--muted); font-size: .8rem; }
+.time-controls { display: flex; flex-direction: column; align-items: flex-end; justify-self: end; gap: .35rem; }
+#time-bank-value { color: var(--color-title); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.time-speed-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; }
+.time-speed-buttons button { padding: .3rem .55rem; font-size: .8rem; }
+.time-speed-buttons button[aria-pressed="true"] { background: #405569; border-color: #B8D0DF; color: var(--color-title); }
+#time-status { font-size: .75rem; }
 
-.top a {
-  text-decoration: none;
-  letter-spacing: .12em;
-}
+/* Character awakening and shared controls */
+.awakening { max-width: 36rem; margin: 7vh auto; text-align: center; }
+.eyebrow { font-size: .75rem; letter-spacing: .16em; color: var(--muted); }
+h1, h2, h3 { line-height: 1.3; }
+button, input { font: inherit; color: inherit; border: 1px solid #60778a; border-radius: .4rem; padding: .55rem .8rem; background: #263646; }
+button { cursor: pointer; }
+button:hover, button[aria-current="true"] { background: #35495c; color: var(--color-title); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #D8E8F2; outline-offset: 3px; }
+form { display: grid; gap: .75rem; max-width: 22rem; margin: 2rem auto; }
+input { width: 100%; }
 
-.top small {
-  display: block;
-  font-size: .65rem;
-  color: var(--muted);
-}
+/* Three-column layout */
+.layout { display: grid; grid-template-columns: minmax(175px, 220px) minmax(0, 1fr) minmax(190px, 250px); gap: 1rem; max-width: 1500px; margin: auto; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: 1.2rem; min-width: 0; }
+.panel h2 { overflow-wrap: anywhere; }
+.panel p { margin: .5rem 0; }
+.red { color: #ef8585; }
+nav { display: grid; gap: .4rem; margin: 1.5rem 0; }
+nav button { text-align: left; }
+.quiet { background: transparent; margin-top: .6rem; font-size: .8rem; }
+#save, #reset { width: 100%; }
 
-/* Game identity */
-.game-brand {
-  justify-self: start;
-}
+/* Location tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .75rem; }
+.tile { display: flex; flex-direction: column; padding: 1rem; border: 1px solid var(--line); border-radius: .4rem; background: #171E29; }
+.tile > button { margin-top: auto; align-self: flex-end; min-width: 32px; }
+.tile h3 { margin: 0 0 .4rem; font-size: 1rem; }
 
-.game-version {
-  display: block;
-  margin-top: .4rem;
-  color: var(--muted);
-  font-size: .7rem;
-}
-
-/* World clock */
-.world-clock {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .2rem;
-}
-
-#world-clock-time {
-  color: var(--color-title);
-  font-size: 1.5rem;
-  font-variant-numeric: tabular-nums;
-}
-
-#world-clock-day {
-  color: var(--muted);
-  font-size: .8rem;
-}
-
-/* Time Bank */
-.time-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-self: end;
-  gap: .35rem;
-}
-
-#time-bank-value {
-  color: var(--color-title);
-  font-size: 1.4rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.time-speed-buttons {
-  display: flex;
-  gap: .3rem;
-}
-
-.time-speed-buttons button {
-  padding: .3rem .55rem;
-  font-size: .8rem;
-}
-
-.time-speed-buttons button[aria-pressed="true"] {
-  background: #405569;
-  border-color: #B8D0DF;
-  color: var(--color-title);
-}
-
-/* Character-awakening form */
-.awakening {
-  max-width: 36rem;
-  margin: 7vh auto;
-  text-align: center;
-}
-
-.eyebrow {
-  font-size: .75rem;
-  letter-spacing: .16em;
-  color: var(--muted);
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.3;
-}
-
-/* Shared form controls */
-button,
-input {
-  font: inherit;
-  color: inherit;
-  border: 1px solid #60778a;
-  border-radius: .4rem;
-  padding: .55rem .8rem;
-  background: #263646;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:hover,
-button[aria-current="true"] {
-  background: #35495c;
-  color: var(--color-title);
-}
-
-button:focus-visible,
-input:focus-visible,
-a:focus-visible {
-  outline: 2px solid #D8E8F2;
-  outline-offset: 3px;
-}
-
-form {
-  display: grid;
-  gap: .75rem;
-  max-width: 22rem;
-  margin: 2rem auto;
-}
-
-input {
-  width: 100%;
-}
-
-/* Three-column game layout */
-.layout {
-  display: grid;
-  grid-template-columns:
-    minmax(175px, 220px)
-    minmax(0, 1fr)
-    minmax(190px, 250px);
-  gap: 1rem;
-  max-width: 1500px;
-  margin: auto;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: .6rem;
-  padding: 1.2rem;
-  min-width: 0;
-}
-
-.panel h2 {
-  overflow-wrap: anywhere;
-}
-
-.panel p {
-  margin: .5rem 0;
-}
-
-.red {
-  color: #ef8585;
-}
-
-/* Left navigation and character actions */
-nav {
-  display: grid;
-  gap: .4rem;
-  margin: 1.5rem 0;
-}
-
-nav button {
-  text-align: left;
-}
-
-.quiet {
-  background: transparent;
-  margin-top: .6rem;
-  font-size: .8rem;
-}
-
-#save,
-#reset {
-  width: 100%;
-}
-
-/* Location, skill, and other card grids */
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: .75rem;
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: .4rem;
-  background: #171E29;
-}
-
-/* Anchor location buttons to the bottom-right of each tile. */
-.tile > button {
-  margin-top: auto;
-  align-self: flex-end;
-  min-width: 32px;
-}
-
-.tile h3 {
-  margin: 0 0 .4rem;
-  font-size: 1rem;
-}
-
-/* Location action cards */
-.action-list {
-  display: grid;
-  gap: .75rem;
-  margin: 1rem 0;
-}
-
-.action-tile {
-  gap: .4rem;
-}
-
-.action-details {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .75rem;
-  margin-top: .5rem;
-}
-
-.action-details button {
-  margin-left: auto;
-}
-
-/* Action title and lifetime completion counter */
-.action-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.action-statistics {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex-shrink: 0;
-  text-align: right;
-}
-
-.action-statistics strong {
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.action-statistics .muted {
-  font-size: .7rem;
-}
-
-.stamina-cost {
-  color: #82bc91;
-  font-size: .85rem;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: .85rem;
-}
+/* Action cards */
+.action-list { display: grid; gap: .75rem; margin: 1rem 0; }
+.action-tile { gap: .4rem; }
+.action-details { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+.action-details button { margin-left: auto; }
+.action-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.action-statistics { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; text-align: right; }
+.action-statistics strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.action-statistics .muted { font-size: .7rem; }
+.stamina-cost { color: #82bc91; font-size: .85rem; }
+.muted { color: var(--muted); font-size: .85rem; }
 
 /* Active action panel */
-#active-action {
-  display: flex;
-  flex-direction: column;
-  gap: .4rem;
-}
+#active-action { display: flex; flex-direction: column; gap: .4rem; }
+#action-name { margin: .25rem 0; font-size: 1rem; }
+.action-track { margin-top: .5rem; }
+#action-progress { --bar: #B8D0DF; width: 0%; }
+.action-timing { display: flex; justify-content: space-between; }
+#stop-action { align-self: flex-end; }
+#action-status { min-height: 1.2em; }
 
-#action-name {
-  margin: .25rem 0;
-  font-size: 1rem;
-}
+/* System Log and Journal */
+#system-log { max-height: 260px; overflow-y: auto; padding-right: .3rem; }
+.log-entry { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.log-entry:last-child { border-bottom: none; }
+.log-time { color: var(--muted); font-size: .7rem; font-variant-numeric: tabular-nums; }
+.log-entry p { font-size: .85rem; line-height: 1.4; }
+.journal-entries { display: grid; gap: .75rem; margin-top: 1rem; }
+.journal-entry .eyebrow { margin: 0 0 .5rem; }
+.journal-entry h3 { color: var(--color-title); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:disabled:hover { background: #263646; color: inherit; }
 
-.action-track {
-  margin-top: .5rem;
-}
-
-#action-progress {
-  --bar: #B8D0DF;
-  width: 0%;
-}
-
-.action-timing {
-  display: flex;
-  justify-content: space-between;
-}
-
-#stop-action {
-  align-self: flex-end;
-}
-
-#action-status {
-  min-height: 1.2em;
-}
-
-/* Recent System Log entries */
-#system-log {
-  max-height: 260px;
-  overflow-y: auto;
-  padding-right: .3rem;
-}
-
-.log-entry {
-  padding: .6rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.log-entry:last-child {
-  border-bottom: none;
-}
-
-.log-time {
-  color: var(--muted);
-  font-size: .7rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.log-entry p {
-  font-size: .85rem;
-  line-height: 1.4;
-}
-
-/* Character journal */
-.journal-entries {
-  display: grid;
-  gap: .75rem;
-  margin-top: 1rem;
-}
-
-.journal-entry .eyebrow {
-  margin: 0 0 .5rem;
-}
-
-.journal-entry h3 {
-  color: var(--color-title);
-}
-
-/* Disabled controls */
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-button:disabled:hover {
-  background: #263646;
-  color: inherit;
-}
-
-/* Right-column resource meters */
-.resource {
-  margin: 1rem 0;
-}
-
-.track {
-  height: .5rem;
-  background: #354454;
-  border-radius: 1rem;
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  width: 100%;
-  background: var(--bar);
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 1.5rem 0;
-}
-
-/* Site footer */
-.site-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: .825rem;
-  border-top: 1px solid var(--line);
-  padding: 1rem;
-}
-
-.site-footer p {
-  margin: .2rem;
-}
-
-/* Attribute groups and individual stats */
-.attributes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1rem;
-}
-
-.stat {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: .3rem 0;
-}
-
-/* Narrow-screen adjustments */
-@media (max-width: 850px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .panel nav {
-    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  }
-
-  .top {
-    padding: 1rem;
-  }
-
-  .awakening {
-    margin: 2rem auto;
-  }
-}
-
-/* Compact time controls on narrow screens */
-@media (max-width: 600px) {
-  .top {
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  .game-brand {
-    grid-column: 1 / -1;
-  }
-
-  .world-clock {
-    align-items: flex-start;
-  }
-
-  .time-controls {
-    justify-self: end;
-  }
-}
+/* Resource meters */
+.resource { margin: 1rem 0; }
+.track { height: .5rem; background: #354454; border-radius: 1rem; overflow: hidden; }
+.fill { height: 100%; width: 100%; background: var(--bar); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+.site-footer { text-align: center; color: var(--muted); font-size: .825rem; border-top: 1px solid var(--line); padding: 1rem; }
+.site-footer p { margin: .2rem; }
+.attributes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.stat { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .3rem 0; }
 
 /* System notification dialog */
-#system-notification {
-  width: min(440px, calc(100% - 2rem));
-  max-height: calc(100vh - 2rem);
-  overflow-y: auto;
-  box-sizing: border-box;
-  padding: 2rem;
-  background: #202B39;
-  color: #B8D0DF;
-  border: 1px solid #60778a;
-  border-radius: .6rem;
-  text-align: center;
-  box-shadow: 0 12px 60px rgba(0, 0, 0, .45);
-}
+#system-notification { width: min(440px, calc(100% - 2rem)); max-height: calc(100vh - 2rem); overflow-y: auto; box-sizing: border-box; padding: 2rem; background: #202B39; color: #B8D0DF; border: 1px solid #60778a; border-radius: .6rem; text-align: center; box-shadow: 0 12px 60px rgba(0, 0, 0, .45); }
+#system-notification::backdrop { background: rgba(10, 15, 23, .82); backdrop-filter: blur(3px); }
+#notification-title { color: #D8E8F2; font-size: 1.25rem; }
+#discovered-skill-name { color: #D8E8F2; font-size: 1.6rem; margin: 1rem 0 .4rem; }
+#discovered-skill-rarity { color: #B8D0DF; font-size: .85rem; }
+#discovered-skill-description { line-height: 1.6; font-style: italic; margin: 1.5rem 0; }
+.notification-buttons { display: flex; gap: .75rem; margin-top: 1.5rem; }
+.notification-buttons button { flex: 1; }
+#accept-skill { background: #405569; border-color: #B8D0DF; }
+#accept-skill:hover:not(:disabled) { background: #50677c; }
 
-#system-notification::backdrop {
-  background: rgba(10, 15, 23, .82);
-  backdrop-filter: blur(3px);
-}
+/* Full-width skill slots and declined skill bank */
+.skill-list, .declined-skills { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1rem; }
+.skill-acquired { border-color: #60778a; }
+.skill-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; }
+.skill-heading h3 { margin: 0; }
+.skill-rarity { color: #B8D0DF; font-size: .75rem; }
+.skill-empty { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: .7rem 1rem; color: var(--muted); }
+.rediscovery-control { display: flex; align-items: center; gap: .6rem; border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .5rem; cursor: pointer; }
+.rediscovery-control input { width: 1rem; height: 1rem; margin: 0; padding: 0; accent-color: #B8D0DF; flex-shrink: 0; cursor: pointer; }
 
-#notification-title {
-  color: #D8E8F2;
-  font-size: 1.25rem;
+/* Responsive layout */
+@media (max-width: 850px) {
+  .layout { grid-template-columns: 1fr; }
+  .panel nav { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+  .top { padding: 1rem; }
+  .awakening { margin: 2rem auto; }
 }
-
-#discovered-skill-name {
-  color: #D8E8F2;
-  font-size: 1.6rem;
-  margin: 1rem 0 .4rem;
-}
-
-#discovered-skill-rarity {
-  color: #B8D0DF;
-  font-size: .85rem;
-}
-
-#discovered-skill-description {
-  line-height: 1.6;
-  font-style: italic;
-  margin: 1.5rem 0;
-}
-
-.notification-buttons {
-  display: flex;
-  gap: .75rem;
-  margin-top: 1.5rem;
-}
-
-.notification-buttons button {
-  flex: 1;
-}
-
-#accept-skill {
-  background: #405569;
-  border-color: #B8D0DF;
-}
-
-#accept-skill:hover:not(:disabled) {
-  background: #50677c;
-}
-
-/* Acquired skill cards */
-.skill-acquired {
-  border-color: #60778a;
-}
-
-.skill-rarity {
-  color: #B8D0DF;
-  font-size: .75rem;
-}
-
-.declined-skills {
-  display: grid;
-  gap: .75rem;
-  margin-top: 1rem;
+@media (max-width: 600px) {
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+  .game-brand { grid-column: 1 / -1; }
+  .world-clock { align-items: flex-start; }
+  .time-controls { justify-self: end; }
 }
