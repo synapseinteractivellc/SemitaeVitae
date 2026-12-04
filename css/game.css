@@ -172,12 +172,40 @@ nav button {
 .tile > button {
   margin-top: auto;
   align-self: flex-end;
-  min-width: 64px;
+  min-width: 32px;
 }
 
 .tile h3 {
   margin: 0 0 .4rem;
   font-size: 1rem;
+}
+
+/* Location action cards */
+.action-list {
+  display: grid;
+  gap: .75rem;
+  margin: 1rem 0;
+}
+
+.action-tile {
+  gap: .4rem;
+}
+
+.action-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: .5rem;
+}
+
+.action-details button {
+  margin-left: auto;
+}
+
+.stamina-cost {
+  color: #82bc91;
+  font-size: .85rem;
 }
 
 .muted {

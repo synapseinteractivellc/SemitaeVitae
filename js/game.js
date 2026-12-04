@@ -255,24 +255,57 @@ getElement('nav').addEventListener('click', (event) => {
   }
 });
 
-// Village location visits.
-getElement('content').addEventListener('click', (event) => {
-  if (event.target.dataset.location === undefined) {
-    return;
-  }
-
-  const [name, description] =
-    LOCATIONS[Number(event.target.dataset.location)];
+// Render a location and its available actions.
+function renderLocation(locationIndex) {
+  const [name, description] = LOCATIONS[locationIndex];
+  const availableActions = getLocationActions(name);
 
   getElement('content').innerHTML = `
     <p class="eyebrow">STARTING VILLAGE</p>
     <h1>${name}</h1>
     <p>${description}</p>
-    <p class="muted">Actions will unlock in a future release.</p>
+
+    <div class="action-list">
+      ${availableActions.length > 0
+        ? availableActions.map(([actionId, action]) => `
+          <article class="tile action-tile">
+            <h3>${action.name}</h3>
+            <p>${action.description}</p>
+
+            <div class="action-details">
+              <span class="muted">
+                ${action.duration / WORLD_TIME_SCALE}s
+              </span>
+
+              <span class="stamina-cost">
+                ${action.staminaCost.toFixed(1)} SP
+              </span>
+
+              <button data-action="${actionId}">
+                Begin
+              </button>
+            </div>
+          </article>
+        `).join('')
+        : '<p class="muted">Actions will unlock in a future release.</p>'
+      }
+    </div>
+
     <button id="back">Return to village</button>
   `;
 
   getElement('back').onclick = () => renderTab('Village');
+}
+
+// Village location visits.
+getElement('content').addEventListener('click', (event) => {
+  const locationButton = event.target.closest('[data-location]');
+
+  if (!locationButton || locationButton.disabled) {
+    return;
+  }
+
+  renderLocation(Number(locationButton.dataset.location));
 });
 
 getElement('save').onclick = saveCharacter;
