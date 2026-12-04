@@ -1,73 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Semitae Vitae</title>
-    <link rel="stylesheet" href="./css/main.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A LitRPG-inspired idle adventure where your actions shape who you become.">
+  <title>Semitae Vitae: Paths Unwritten</title>
+  <link rel="stylesheet" href="css/root.css">
+  <style>
+    /* Landing-only styles; move to a dedicated stylesheet as the page grows. */
+    main { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; padding: var(--space-xl) var(--space-md); text-align: center; }
+    .landing { max-width: var(--content-width); margin-inline: auto; }
+    h1 { font-size: var(--font-size-title); font-weight: 600; letter-spacing: var(--tracking-title); word-spacing: .35em; line-height: 1.35; margin: 0; text-transform: uppercase; }
+    .subtitle { font-size: var(--font-size-subtitle); letter-spacing: var(--tracking-subtitle); word-spacing: .3em; text-transform: uppercase; margin: var(--space-xs) 0; }
+    .motif { display: block; width: min(100%, 30rem); height: auto; margin: var(--space-md) auto; color: var(--color-accent); }
+    .creed { font-style: italic; margin: 0; }
+    .creed span { display: block; }
+    .intro { max-width: 36rem; margin: var(--space-xl) auto 0; }
+    .intro p { margin: 0 0 var(--space-sm); }
+  </style>
 </head>
 <body>
-    <!-- Header is common to both pages -->
-    <header class="header">
-        <div class="header-right">
-            <button id="save-button" class="header-button">Save</button>
-            <button id="wipe-button" class="header-button">Wipe</button>
-        </div>
-        <div class="header-content">
-            <h1>Semitae Vitae</h1>
-            <p id="character-info">The Paths of Life</p>
-        </div>
-    </header>
-
-    <!-- Content area will contain either welcome page or game page -->
-    <div class="content-area">
-        <!-- Welcome page for new players -->
-        <section id="welcome-page">
-            <div class="welcome-container">
-                <h3>Welcome</h3>
-                <p>Choose how you will live.</p>
-                <form class="new-game-form">
-                    <input class="name-input" type="text" aria-label="name-input" placeholder="Enter your name"><br>
-                    <button class="start-button" type="submit" aria-label="start-button">Enter the City</button>
-                </form>
-            </div>
-        </section>
-
-        <!-- Game page where all the fun takes place -->
-        <section id="game-page">
-            <nav class="game-nav">
-                <ul>
-                    <li class="active" data-tab="main">Main</li>
-                    <li data-tab="skills">Skills</li>
-                    <li data-tab="character">Character</li>
-                </ul>
-            </nav>
-            <div class="main-panel">
-                <div id="resource-panel">
-                    <h3>Resources</h3>
-                </div>
-                <div id="game-panel">
-                    <h2>Game Content</h2>
-                    <div id="main-content" class="tab-content active"><!-- Your current game panel content --></div>
-                    <div id="skills-content" class="tab-content"><!-- Skills content when implemented --></div>
-                    <div id="character-content" class="tab-content"><!-- Character content when implemented --></div>
-                </div>
-                <div id="stats-panel">
-                    <h3>Stats</h3>
-                </div>
-                <div id="action-log">
-                    <h3>Action Log</h3>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- Footer is common to both pages -->
-    <footer class="footer">
-        <p>Licensed under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.<br>
-        Semitae Vitae © 2025 <a href="https://github.com/synapseinteractivellc/SemitaeVitae" target="_blank" rel="noopener">Synapse Interactive LLC</a>.</p>
-    </footer>
-
-    <script src="./game.js" type="module"></script>
+  <main>
+    <article class="landing" aria-labelledby="game-title">
+      <header>
+        <h1 id="game-title">Semitae Vitae</h1>
+        <p class="subtitle">Paths Unwritten</p>
+        <svg class="motif" viewBox="0 0 300 26" aria-hidden="true" focusable="false">
+          <path d="M5 13 H135 M165 13 H295" stroke="currentColor" stroke-width=".8"/>
+          <path d="M150 5 L158 13 L150 21 L142 13 Z" stroke="currentColor" fill="none" stroke-width="1.2"/>
+          <path d="M150 10 L153 13 L150 16 L147 13 Z" fill="currentColor"/>
+        </svg>
+        <p class="creed"><span>You are not defined by the System.</span><span>The System reflects what you have become.</span></p>
+      </header>
+      <section class="intro" aria-label="Introduction">
+        <p>Your journey begins in a small village. You have only just awakened to the System, and the world beyond is waiting to be discovered.</p>
+        <p>No class defines you. No destiny has been chosen for you. Through your actions, you will discover skills, uncover possibilities, and shape the person you become.</p>
+        <p>Your path remains unwritten.</p>
+      </section>
+    </article>
+  </main>
 </body>
 </html>

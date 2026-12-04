@@ -1,0 +1,33 @@
+/* Shared design tokens and base styles. */
+:root {
+  color-scheme: dark;
+  --color-background: #171E29;
+  --color-title: #D8E8F2;
+  --color-text: #B8D0DF;
+  --color-accent: #B8D0DF;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-title: var(--font-body);
+  --font-size-body: 1rem;
+  --font-size-title: clamp(1.6rem, 5vw, 3rem);
+  --font-size-subtitle: clamp(.8rem, 2vw, 1.1rem);
+  --line-height-body: 1.75;
+  --tracking-title: .18em;
+  --tracking-subtitle: .22em;
+  --space-xs: .5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --border-width: 1px;
+  --radius-md: .5rem;
+  --content-width: 44rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--font-size-body)/var(--line-height-body) var(--font-body);
+}
+h1, h2, h3 { color: var(--color-title); font-family: var(--font-title); }
+a { color: var(--color-title); }
