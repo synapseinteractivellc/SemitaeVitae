@@ -478,3 +478,80 @@ hr {
     justify-self: end;
   }
 }
+
+/* System notification dialog */
+#system-notification {
+  width: min(440px, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 2rem;
+  background: #202B39;
+  color: #B8D0DF;
+  border: 1px solid #60778a;
+  border-radius: .6rem;
+  text-align: center;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, .45);
+}
+
+#system-notification::backdrop {
+  background: rgba(10, 15, 23, .82);
+  backdrop-filter: blur(3px);
+}
+
+#notification-title {
+  color: #D8E8F2;
+  font-size: 1.25rem;
+}
+
+#discovered-skill-name {
+  color: #D8E8F2;
+  font-size: 1.6rem;
+  margin: 1rem 0 .4rem;
+}
+
+#discovered-skill-rarity {
+  color: #B8D0DF;
+  font-size: .85rem;
+}
+
+#discovered-skill-description {
+  line-height: 1.6;
+  font-style: italic;
+  margin: 1.5rem 0;
+}
+
+.notification-buttons {
+  display: flex;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+
+.notification-buttons button {
+  flex: 1;
+}
+
+#accept-skill {
+  background: #405569;
+  border-color: #B8D0DF;
+}
+
+#accept-skill:hover:not(:disabled) {
+  background: #50677c;
+}
+
+/* Acquired skill cards */
+.skill-acquired {
+  border-color: #60778a;
+}
+
+.skill-rarity {
+  color: #B8D0DF;
+  font-size: .75rem;
+}
+
+.declined-skills {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1rem;
+}

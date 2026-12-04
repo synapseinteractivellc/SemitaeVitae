@@ -122,7 +122,7 @@ function calculateWorldSeconds(character, realSeconds) {
   return (realSeconds + availableBonus) * WORLD_TIME_SCALE;
 }
 
-// Advance the simulation according to the selected speed.
+// Advance world time and charge only the acceleration actually used.
 function updateSimulation(character) {
   const currentTime = performance.now();
 
@@ -133,14 +133,76 @@ function updateSimulation(character) {
 
   lastUpdateTime = currentTime;
 
-  if (!character || document.hidden) {
+  if (
+    !character
+    || document.hidden
+    || hasPendingDiscovery(character)
+  ) {
     return;
   }
 
-  const worldSeconds = calculateWorldSeconds(
-    character,
-    realSeconds,
-  );
+  const selectedSpeed = timeSpeed;
 
-  advanceSimulation(character, worldSeconds);
+  // Determine how much real time can be accelerated.
+  const acceleratedRealSeconds = selectedSpeed > 1
+    ? Math.min(
+        realSeconds,
+        character.timeBank / (selectedSpeed - 1),
+      )
+    : 0;
+
+  if (acceleratedRealSeconds > 0) {
+    const requestedWorldSeconds =
+      acceleratedRealSeconds
+      * selectedSpeed
+      * WORLD_TIME_SCALE;
+
+    const processedWorldSeconds = advanceSimulation(
+      character,
+      requestedWorldSeconds,
+    );
+
+    const processedRealSeconds =
+      processedWorldSeconds
+      / WORLD_TIME_SCALE
+      / selectedSpeed;
+
+    const bankCost =
+      processedRealSeconds * (selectedSpeed - 1);
+
+    character.timeBank = Math.max(
+      0,
+      character.timeBank - bankCost,
+    );
+  }
+
+  // Restore normal speed when the bank is exhausted.
+  if (
+    selectedSpeed > 1
+    && character.timeBank <= RESOURCE_EPSILON
+  ) {
+    character.timeBank = 0;
+    timeSpeed = 1;
+
+    addSystemLog(
+      character,
+      'Time Bank depleted. Normal speed restored.',
+    );
+  }
+
+  // Do not advance any additional time during a notification.
+  if (hasPendingDiscovery(character)) {
+    return;
+  }
+
+  // Process any remaining real time at normal speed.
+  const normalRealSeconds =
+    realSeconds - acceleratedRealSeconds;
+
+  if (normalRealSeconds > 0) {
+    advanceSimulation(
+      character,
+      normalRealSeconds * WORLD_TIME_SCALE,
+    );
+  }
 }

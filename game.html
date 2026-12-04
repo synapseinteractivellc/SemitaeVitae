@@ -11,6 +11,8 @@
 
   <!-- Scripts run after the document has been parsed. -->
   <script src="js/history.js" defer></script>
+  <script src="js/skills.js" defer></script>
+  <script src="js/discovery.js" defer></script>
   <script src="js/time.js" defer></script>
   <script src="js/actions.js" defer></script>
   <script src="js/game.js" defer></script>
@@ -162,6 +164,38 @@
       </div>
     </section>
   </main>
+
+  <!-- System notifications interrupt gameplay until resolved. -->
+  <dialog
+    id="system-notification"
+    aria-labelledby="notification-title"
+  >
+    <p class="eyebrow">
+      ◆ SYSTEM NOTIFICATION ◆
+    </p>
+
+    <h2 id="notification-title">Skill Discovered</h2>
+
+    <hr>
+
+    <h3 id="discovered-skill-name"></h3>
+
+    <p id="discovered-skill-rarity"></p>
+
+    <p id="discovered-skill-description"></p>
+
+    <p id="discovered-skill-slots" class="muted"></p>
+
+    <div class="notification-buttons">
+      <button type="button" id="decline-skill">
+        Decline
+      </button>
+
+      <button type="button" id="accept-skill">
+        Accept
+      </button>
+    </div>
+  </dialog>
 
   <!-- Shared site footer -->
   <footer class="site-footer">

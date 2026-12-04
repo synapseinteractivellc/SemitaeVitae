@@ -128,6 +128,9 @@ function createCharacter(name) {
       attributeNames.map((attributeName) => [attributeName, 10]),
     ),
     skills: Array(10).fill(null),
+    discoveryProgress: {},
+    declinedSkills: {},
+    pendingDiscoveries: [],
     resources: {
       Health: 110,
       Stamina: 100,
@@ -218,18 +221,75 @@ function renderTab(tab) {
     case 'Skills':
       html = `
         <h1>Skills</h1>
-        <p>0 / 10 occupied · Class formation locked</p>
+
+        <p>
+          ${getOccupiedSkillSlots(character)}
+          / ${character.skills.length} occupied
+          · Class formation not yet available
+        </p>
+
         <div class="tiles">
-          ${Array.from({ length: 10 }, (_, index) => `
-            <article class="tile">
-              <h3>Slot ${String(index + 1).padStart(2, '0')}</h3>
-              <p class="muted">Awaiting discovery</p>
-            </article>
-          `).join('')}
+          ${character.skills.map((skill, index) => {
+            const slotNumber =
+              String(index + 1).padStart(2, '0');
+
+            if (!skill) {
+              return `
+                <article class="tile">
+                  <h3>Slot ${slotNumber}</h3>
+                  <p class="muted">Awaiting discovery</p>
+                </article>
+              `;
+            }
+
+            const definition = SKILLS[skill.id];
+
+            return `
+              <article class="tile skill-acquired">
+                <p class="eyebrow">SLOT ${slotNumber}</p>
+
+                <h3>${definition.name}</h3>
+
+                <p class="skill-rarity">
+                  ${definition.rarity}
+                  · Level ${skill.level}
+                </p>
+
+                <p>${definition.description}</p>
+              </article>
+            `;
+          }).join('')}
         </div>
+
         <h2>Declined Skill Bank</h2>
-        <p>No declined skills.</p>
+
+        <p class="muted">
+          Further relevant activity may allow you to
+          rediscover previously declined skills.
+        </p>
+
+        <div class="declined-skills">
+          ${Object.keys(character.declinedSkills).length
+            ? Object.entries(character.declinedSkills)
+              .map(([skillId, record]) => `
+                <article class="tile">
+                  <h3>${SKILLS[skillId].name}</h3>
+
+                  <p class="skill-rarity">
+                    ${SKILLS[skillId].rarity}
+                  </p>
+
+                  <p class="muted">
+                    Declined ${record.timesDeclined}
+                    time(s)
+                  </p>
+                </article>
+              `).join('')
+            : '<p>No declined skills.</p>'
+          }
+        </div>
       `;
+
       break;
 
     case 'Inventory':
@@ -237,34 +297,53 @@ function renderTab(tab) {
       break;
 
     case 'Journal':
-        html = `
-            <h1>Journal</h1>
+      html = `
+        <h1>Journal</h1>
 
-            <p class="muted">
-            The story of your journey, written through your choices.
-            </p>
+        <p class="muted">
+          The story of your journey, written through your choices.
+        </p>
 
-            <div class="journal-entries">
-            ${character.history
-                .filter((entry) => JOURNAL_MILESTONES[entry.type])
-                .map((entry) => {
-                const milestone = JOURNAL_MILESTONES[entry.type];
+        <div class="journal-entries">
+          ${character.history.map((entry) => {
+            let milestone = JOURNAL_MILESTONES[entry.type];
 
-                return `
-                    <article class="tile journal-entry">
-                    <p class="eyebrow">
-                        AGE ${entry.age} ·
-                        ${formatWorldTime(entry.worldTime ?? 0)}
-                    </p>
+            if (entry.type === 'skillAcquired') {
+              const definition = SKILLS[entry.skillId];
 
-                    <h3>${milestone.title}</h3>
-                    <p>${milestone.description}</p>
-                    </article>
-                `;
-                }).join('')}
-            </div>
-        `;
-        break;
+              if (!definition) {
+                return '';
+              }
+
+              milestone = {
+                title: `Skill Acquired: ${definition.name}`,
+                description:
+                  'The System recognized your development '
+                  + 'and you accepted a new skill.',
+              };
+            }
+
+            if (!milestone) {
+              return '';
+            }
+
+            return `
+              <article class="tile journal-entry">
+                <p class="eyebrow">
+                  AGE ${entry.age} ·
+                  ${formatWorldTime(entry.worldTime ?? 0)}
+                </p>
+
+                <h3>${milestone.title}</h3>
+
+                <p>${milestone.description}</p>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      break;
   }
 
   getElement('content').innerHTML = html;
@@ -500,12 +579,98 @@ function restoreOfflineTime() {
   }
 }
 
+// Display the next unresolved System skill notification.
+function renderSkillNotification() {
+  const dialog = getElement('system-notification');
+
+  if (!character || !hasPendingDiscovery(character)) {
+    if (dialog.open) {
+      dialog.close();
+    }
+
+    return;
+  }
+
+  const skillId = getPendingDiscovery(character);
+  const definition = SKILLS[skillId];
+
+  const availableSlots =
+    getAvailableSkillSlots(character);
+
+  const isRediscovery =
+    Boolean(character.declinedSkills[skillId]);
+
+  getElement('notification-title').textContent =
+    isRediscovery
+      ? 'Skill Rediscovered'
+      : 'Skill Discovered';
+
+  getElement('discovered-skill-name').textContent =
+    definition.name;
+
+  getElement('discovered-skill-rarity').textContent =
+    `${definition.rarity} · Level 1`;
+
+  getElement('discovered-skill-description').textContent =
+    definition.description;
+
+  getElement('discovered-skill-slots').textContent =
+    `Available skill slots: ${availableSlots}`
+    + ` / ${character.skills.length}`;
+
+  getElement('accept-skill').disabled =
+    availableSlots === 0;
+
+  if (!dialog.open) {
+    // Persist the unresolved offer before displaying it.
+    saveCharacter(true);
+
+    dialog.showModal();
+  }
+}
+
+// Resolve the current System skill notification.
+function resolveSkillNotification(accept) {
+  if (!character || !hasPendingDiscovery(character)) {
+    return;
+  }
+
+  const resolved = accept
+    ? acceptSkillDiscovery(character)
+    : declineSkillDiscovery(character);
+
+  if (!resolved) {
+    return;
+  }
+
+  // Persist the player's decision immediately.
+  saveCharacter(true);
+
+  // Do not simulate time spent reading the notification.
+  resetSimulationClock();
+
+  const skillsButton =
+    document.querySelector('[data-tab="Skills"]');
+
+  if (
+    skillsButton?.getAttribute('aria-current') === 'true'
+  ) {
+    renderTab('Skills');
+  }
+
+  renderSystemLog();
+
+  // Present another queued discovery, if one exists.
+  renderSkillNotification();
+}
+
 function enterGame() {
-  // Initialize fields missing from earlier character saves.
+  // Initialize fields missing from earlier saves.
   character.actionStatistics ??= {};
   character.systemLog ??= [];
 
   initializeTime(character);
+  initializeSkills(character);
 
   getElement('creation').hidden = true;
   getElement('game').hidden = false;
@@ -523,7 +688,7 @@ function enterGame() {
 
     addSystemLog(
       character,
-      '10 skill slots available.',
+      `${character.skills.length} skill slots available.`,
     );
 
     addSystemLog(
@@ -546,8 +711,10 @@ function enterGame() {
   renderSystemLog();
   renderTab('Village');
 
-  // Persist newly accumulated time immediately.
   saveCharacter(true);
+
+  // Restore unresolved skill offers after loading.
+  renderSkillNotification();
 }
 
 // Character creation.
@@ -727,6 +894,23 @@ getElement('reset').onclick = () => {
   getElement('name').focus();
 };
 
+// Resolve System skill offers.
+getElement('accept-skill').addEventListener(
+  'click',
+  () => resolveSkillNotification(true),
+);
+
+getElement('decline-skill').addEventListener(
+  'click',
+  () => resolveSkillNotification(false),
+);
+
+// Require an explicit decision before dismissing the System.
+getElement('system-notification').addEventListener(
+  'cancel',
+  (event) => event.preventDefault(),
+);
+
 // Restore a previously saved character, if one exists.
 character = loadCharacter();
 if (character) {
@@ -741,7 +925,7 @@ function gameLoop() {
     return;
   }
 
-  // Refresh the Journal when a new milestone is recorded.
+  // Refresh the Journal when a milestone is recorded.
   if (character.history.length !== lastHistoryLength) {
     lastHistoryLength = character.history.length;
 
@@ -764,6 +948,9 @@ function gameLoop() {
   updateActionStatistics();
   updateTimeDisplay();
   renderSystemLog();
+
+  // Present any unresolved System skill notification.
+  renderSkillNotification();
 }
 
 setInterval(gameLoop, GAME_UPDATE_INTERVAL);

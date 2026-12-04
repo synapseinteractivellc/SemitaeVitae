@@ -92,6 +92,9 @@ function canPerformAction(character, action) {
 
 // Begin a new activity session.
 function startAction(character, actionId) {
+  if (hasPendingDiscovery(character)) {
+    return false;
+  }
   const action = ACTIONS[actionId];
 
   if (!action) {
@@ -185,11 +188,17 @@ function recordActionCompletion(character, actionId) {
   }
 }
 
-// Advance the character's simulation by the supplied world time.
+// Advance the simulation and return the world time actually processed.
 function advanceSimulation(character, worldSeconds) {
-  if (!character || worldSeconds <= 0) {
-    return;
+  if (
+    !character
+    || worldSeconds <= 0
+    || hasPendingDiscovery(character)
+  ) {
+    return 0;
   }
+
+  const startingWorldTime = character.elapsedWorldTime;
 
   let remainingTime = worldSeconds;
 
@@ -210,7 +219,6 @@ function advanceSimulation(character, worldSeconds) {
 
     const action = ACTIONS[activeAction.id];
 
-    // Determine how much time remains in the current cycle.
     const timeUntilCompletion =
       action.duration - activeAction.elapsed;
 
@@ -228,19 +236,16 @@ function advanceSimulation(character, worldSeconds) {
       character.resources.Stamina - staminaConsumed,
     );
 
-    // Apply recovery appropriate to the current activity.
     regenerateStamina(
       character,
       timeToProcess,
       action.exertion,
     );
 
-    // Advance the action and world clocks together.
     activeAction.elapsed += timeToProcess;
     character.elapsedWorldTime += timeToProcess;
     remainingTime -= timeToProcess;
 
-    // Record all time invested in this activity.
     const statistics = getActionStatistics(
       character,
       activeAction.id,
@@ -248,7 +253,6 @@ function advanceSimulation(character, worldSeconds) {
 
     statistics.totalWorldSeconds += timeToProcess;
 
-    // The current cycle has not finished yet.
     if (
       activeAction.elapsed + RESOURCE_EPSILON
       < action.duration
@@ -256,24 +260,38 @@ function advanceSimulation(character, worldSeconds) {
       continue;
     }
 
-    // Record the completed cycle.
+    // Complete the current action cycle.
+    const completedActionId = activeAction.id;
+
     activeAction.completedCycles += 1;
     activeAction.elapsed = 0;
 
     recordActionCompletion(
       character,
-      activeAction.id,
+      completedActionId,
+    );
+
+    // Evaluate skills associated with the completed activity.
+    processSkillDiscovery(
+      character,
+      completedActionId,
+      action.duration,
     );
 
     // Future hooks:
     // - Material rewards
-    // - Skill discovery
     // - Skill experience
     // - Natural attribute growth
 
-    // Determine whether another cycle can begin.
     if (!canPerformAction(character, action)) {
       stopAction('Insufficient stamina.', character);
     }
+
+    // A System notification interrupts further simulation.
+    if (hasPendingDiscovery(character)) {
+      break;
+    }
   }
+
+  return character.elapsedWorldTime - startingWorldTime;
 }
