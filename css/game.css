@@ -160,10 +160,19 @@ nav button {
 }
 
 .tile {
+  display: flex;
+  flex-direction: column;
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: .4rem;
   background: #171E29;
+}
+
+/* Anchor location buttons to the bottom-right of each tile. */
+.tile > button {
+  margin-top: auto;
+  align-self: flex-end;
+  min-width: 64px;
 }
 
 .tile h3 {
