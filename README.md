@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Design foundation — December 2026. Current release: v0.0.1 — Genesis. Design decisions below do not imply implementation.
+> Design foundation — December 2026. Current release: v0.0.2 — System Integration. Design decisions below do not imply implementation.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -121,3 +121,7 @@ Discovery visibility/randomness, pending offers and offline behavior, concurrent
 ## Scope guard
 
 Build the discovery loop first. MMO-style progression does not establish a multiplayer requirement. Use stable IDs, data-driven definitions and versioned saves. Preserve multiple viable paths without requiring a perfect start. See the [Principles of Ascension](docs/principles-of-ascension.html) for the internal design compass.
+
+## System Integration prototype
+
+Character naming, local save/load, character overview, ten empty skill slots and village navigation are implemented in the static browser prototype. Attributes start at 10 and resource maxima are provisional (Health 110, Stamina 100, Mana 80). No action simulation, experience, aging, assessment or skill discovery is implemented yet. Saves are local to the browser and origin.
