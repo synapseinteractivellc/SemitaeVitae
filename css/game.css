@@ -21,23 +21,87 @@ main {
 }
 
 /* Header */
+/* Header */
 .top {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  gap: 1.5rem;
   padding: 1rem 2rem;
   border-bottom: 1px solid var(--line);
-  letter-spacing: .12em;
 }
 
 .top a {
   text-decoration: none;
+  letter-spacing: .12em;
 }
 
 .top small {
   display: block;
   font-size: .65rem;
   color: var(--muted);
+}
+
+/* Game identity */
+.game-brand {
+  justify-self: start;
+}
+
+.game-version {
+  display: block;
+  margin-top: .4rem;
+  color: var(--muted);
+  font-size: .7rem;
+}
+
+/* World clock */
+.world-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+}
+
+#world-clock-time {
+  color: var(--color-title);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#world-clock-day {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+/* Time Bank */
+.time-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-self: end;
+  gap: .35rem;
+}
+
+#time-bank-value {
+  color: var(--color-title);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-speed-buttons {
+  display: flex;
+  gap: .3rem;
+}
+
+.time-speed-buttons button {
+  padding: .3rem .55rem;
+  font-size: .8rem;
+}
+
+.time-speed-buttons button[aria-pressed="true"] {
+  background: #405569;
+  border-color: #B8D0DF;
+  color: var(--color-title);
 }
 
 /* Character-awakening form */
@@ -392,5 +456,25 @@ hr {
 
   .awakening {
     margin: 2rem auto;
+  }
+}
+
+/* Compact time controls on narrow screens */
+@media (max-width: 600px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .game-brand {
+    grid-column: 1 / -1;
+  }
+
+  .world-clock {
+    align-items: flex-start;
+  }
+
+  .time-controls {
+    justify-self: end;
   }
 }

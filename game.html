@@ -11,6 +11,7 @@
 
   <!-- Scripts run after the document has been parsed. -->
   <script src="js/history.js" defer></script>
+  <script src="js/time.js" defer></script>
   <script src="js/actions.js" defer></script>
   <script src="js/game.js" defer></script>
   <script src="js/site.js" defer></script>
@@ -19,11 +20,38 @@
 <body>
   <!-- Site header and prototype version -->
   <header class="top">
-    <a href="index.html">
-      ◆ SEMITAE VITAE
-      <small>PATHS UNWRITTEN</small>
-    </a>
-    <span>v0.0.2</span>
+
+    <!-- Game identity -->
+    <div class="game-brand">
+      <a href="index.html">
+        ◆ SEMITAE VITAE
+        <small>PATHS UNWRITTEN</small>
+      </a>
+
+      <span class="game-version">v0.0.2</span>
+    </div>
+
+    <!-- In-world calendar and clock -->
+    <div id="world-clock" class="world-clock" hidden>
+      <span class="eyebrow">WORLD TIME</span>
+      <strong id="world-clock-time">08:00</strong>
+      <span id="world-clock-day">Day 1</span>
+    </div>
+
+    <!-- Player time acceleration controls -->
+    <div id="time-controls" class="time-controls" hidden>
+      <span class="eyebrow">TIME BANK</span>
+
+      <strong id="time-bank-value">00:00:00</strong>
+
+      <div class="time-speed-buttons">
+        <button type="button" data-speed="1">1×</button>
+        <button type="button" data-speed="2">2×</button>
+        <button type="button" data-speed="5">5×</button>
+        <button type="button" data-speed="10">10×</button>
+      </div>
+    </div>
+
   </header>
 
   <main>

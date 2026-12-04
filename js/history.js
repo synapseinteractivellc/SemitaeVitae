@@ -22,22 +22,6 @@ function addSystemLog(character, message, type = 'info') {
   }
 }
 
-// Format elapsed world time for display in historical records.
-function formatWorldTime(worldSeconds) {
-  const totalMinutes = Math.floor(worldSeconds / 60);
-
-  const day = Math.floor(totalMinutes / 1440) + 1;
-  const hours = Math.floor(totalMinutes / 60) % 24;
-  const minutes = totalMinutes % 60;
-
-  const time = [
-    String(hours).padStart(2, '0'),
-    String(minutes).padStart(2, '0'),
-  ].join(':');
-
-  return `Day ${day} · ${time}`;
-}
-
 // Narrative descriptions of significant character milestones.
 const JOURNAL_MILESTONES = {
   awakening: {

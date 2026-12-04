@@ -1,8 +1,5 @@
 'use strict';
 
-// Number of world seconds passing per real-world second.
-const WORLD_TIME_SCALE = 10;
-
 // Stamina recovered per world minute, based on activity.
 const STAMINA_RECOVERY = {
   strenuous: 0.1,
@@ -86,7 +83,6 @@ const RESOURCE_EPSILON = 0.000001;
 // The current activity session.
 let activeAction = null;
 let actionStatus = '';
-let lastUpdateTime = performance.now();
 
 // Determine whether the character can begin an action cycle.
 function canPerformAction(character, action) {
@@ -195,15 +191,20 @@ function advanceSimulation(character, worldSeconds) {
     return;
   }
 
-  character.elapsedWorldTime += worldSeconds;
-
   let remainingTime = worldSeconds;
 
   while (remainingTime > RESOURCE_EPSILON) {
 
     // Idle characters recover stamina slowly.
     if (!activeAction) {
-      regenerateStamina(character, remainingTime, 'idle');
+      regenerateStamina(
+        character,
+        remainingTime,
+        'idle',
+      );
+
+      character.elapsedWorldTime += remainingTime;
+
       break;
     }
 
@@ -218,6 +219,15 @@ function advanceSimulation(character, worldSeconds) {
       timeUntilCompletion,
     );
 
+    // Consume stamina proportionally throughout the cycle.
+    const staminaConsumed =
+      action.staminaCost * timeToProcess / action.duration;
+
+    character.resources.Stamina = Math.max(
+      0,
+      character.resources.Stamina - staminaConsumed,
+    );
+
     // Apply recovery appropriate to the current activity.
     regenerateStamina(
       character,
@@ -225,11 +235,12 @@ function advanceSimulation(character, worldSeconds) {
       action.exertion,
     );
 
+    // Advance the action and world clocks together.
     activeAction.elapsed += timeToProcess;
+    character.elapsedWorldTime += timeToProcess;
     remainingTime -= timeToProcess;
 
-    // Track all time devoted to this activity,
-    // including partially completed cycles.
+    // Record all time invested in this activity.
     const statistics = getActionStatistics(
       character,
       activeAction.id,
@@ -237,20 +248,22 @@ function advanceSimulation(character, worldSeconds) {
 
     statistics.totalWorldSeconds += timeToProcess;
 
-    // The current action cycle has not finished yet.
-    if (activeAction.elapsed + RESOURCE_EPSILON < action.duration) {
+    // The current cycle has not finished yet.
+    if (
+      activeAction.elapsed + RESOURCE_EPSILON
+      < action.duration
+    ) {
       continue;
     }
 
-    // Consume stamina when the action cycle completes.
-    character.resources.Stamina = Math.max(
-      0,
-      character.resources.Stamina - action.staminaCost,
-    );
-
+    // Record the completed cycle.
     activeAction.completedCycles += 1;
     activeAction.elapsed = 0;
-    recordActionCompletion(character, activeAction.id);
+
+    recordActionCompletion(
+      character,
+      activeAction.id,
+    );
 
     // Future hooks:
     // - Material rewards
@@ -258,32 +271,9 @@ function advanceSimulation(character, worldSeconds) {
     // - Skill experience
     // - Natural attribute growth
 
-    // Check whether another cycle can begin.
+    // Determine whether another cycle can begin.
     if (!canPerformAction(character, action)) {
       stopAction('Insufficient stamina.', character);
     }
   }
-}
-
-// Reset the simulation clock without advancing world time.
-function resetSimulationClock() {
-  lastUpdateTime = performance.now();
-}
-
-// Convert elapsed real time into world time.
-function updateSimulation(character) {
-  const currentTime = performance.now();
-
-  const realSeconds =
-    (currentTime - lastUpdateTime) / 1000;
-
-  lastUpdateTime = currentTime;
-
-  if (!character || document.hidden) {
-    return;
-  }
-
-  const worldSeconds = realSeconds * WORLD_TIME_SCALE;
-
-  advanceSimulation(character, worldSeconds);
 }

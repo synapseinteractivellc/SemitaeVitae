@@ -76,14 +76,30 @@ function validName(name) {
     && /^[\p{L}\p{M}][\p{L}\p{M} '\-]*$/u.test(name);
 }
 
-function saveCharacter() {
+function saveCharacter(silent = false) {
+  if (!character) {
+    return false;
+  }
+
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(character));
-    getElement('save-status').textContent = 'Character saved locally.';
+    character.lastSavedAt = Date.now();
+
+    localStorage.setItem(
+      SAVE_KEY,
+      JSON.stringify(character),
+    );
+
+    if (silent !== true) {
+      getElement('save-status').textContent =
+        'Character saved locally.';
+    }
+
     return true;
+
   } catch {
     getElement('save-status').textContent =
       'Local saving unavailable. Keep this page open.';
+
     return false;
   }
 }
@@ -118,6 +134,8 @@ function createCharacter(name) {
       Mana: 80,
     },
     elapsedWorldTime: 0,
+    timeBank: 0,
+    lastSavedAt: Date.now(),
     actionStatistics: {},
     systemLog: [],
     history: [{
@@ -324,10 +342,10 @@ function updateActiveAction() {
     activeAction.elapsed / action.duration * 100;
 
   const elapsedSeconds =
-    activeAction.elapsed / WORLD_TIME_SCALE;
+    activeAction.elapsed / WORLD_TIME_SCALE / timeSpeed;
 
   const durationSeconds =
-    action.duration / WORLD_TIME_SCALE;
+    action.duration / WORLD_TIME_SCALE / timeSpeed;
 
   getElement('action-name').textContent = action.name;
   getElement('action-location').textContent = action.location;
@@ -384,6 +402,20 @@ function updateActionStatistics() {
     });
 }
 
+// Display action durations at the current acceleration rate.
+function updateActionDurations() {
+  document.querySelectorAll('[data-action-duration]')
+    .forEach((element) => {
+      const action = ACTIONS[element.dataset.actionDuration];
+
+      const duration =
+        action.duration / WORLD_TIME_SCALE / timeSpeed;
+
+      element.textContent =
+        `${Number(duration.toFixed(2))}s`;
+    });
+}
+
 // Display recent System Log entries, newest first.
 function renderSystemLog() {
     const currentLog = JSON.stringify(character.systemLog);
@@ -413,30 +445,109 @@ function renderSystemLog() {
   });
 }
 
+// Synchronize the World Clock and Time Bank display.
+function updateTimeDisplay() {
+  if (!character) {
+    return;
+  }
+
+  const clock = getWorldClock(
+    character.elapsedWorldTime,
+  );
+
+  getElement('world-clock-time').textContent =
+    clock.time;
+
+  getElement('world-clock-day').textContent =
+    `Day ${clock.day}`;
+
+  getElement('time-bank-value').textContent =
+    formatDuration(character.timeBank);
+
+  document.querySelectorAll('[data-speed]')
+    .forEach((button) => {
+      const speed = Number(button.dataset.speed);
+
+      button.setAttribute(
+        'aria-pressed',
+        String(speed === timeSpeed),
+      );
+
+      button.disabled =
+        speed > 1 && character.timeBank <= 0;
+    });
+
+    updateActionDurations();
+}
+
+// Calculate time accumulated since the last saved session.
+function restoreOfflineTime() {
+  const offlineSeconds = Math.max(
+    0,
+    (Date.now() - character.lastSavedAt) / 1000,
+  );
+
+  const bankedSeconds = accumulateOfflineTime(
+    character,
+    offlineSeconds,
+  );
+
+  if (bankedSeconds >= 1) {
+    addSystemLog(
+      character,
+      `Time Bank increased by ${formatDuration(bankedSeconds)}.`,
+    );
+  }
+}
+
 function enterGame() {
-    // Initialize fields missing from earlier character saves.
-    character.actionStatistics ??= {};
-    character.systemLog ??= [];
+  // Initialize fields missing from earlier character saves.
+  character.actionStatistics ??= {};
+  character.systemLog ??= [];
+
+  initializeTime(character);
+
   getElement('creation').hidden = true;
   getElement('game').hidden = false;
+  getElement('world-clock').hidden = false;
+  getElement('time-controls').hidden = false;
 
-  getElement('character-name').textContent = character.name;
+  getElement('character-name').textContent =
+    character.name;
 
   if (character.systemLog.length === 0) {
-    addSystemLog(character, 'System integration complete.');
-    addSystemLog(character, '10 skill slots available.');
-    addSystemLog(character, 'Your potential remains undefined.');
-    }
+    addSystemLog(
+      character,
+      'System integration complete.',
+    );
 
-    lastRenderedLog = '';
-    renderSystemLog();
+    addSystemLog(
+      character,
+      '10 skill slots available.',
+    );
 
-    stopAction();
-    resetSimulationClock();
+    addSystemLog(
+      character,
+      'Your potential remains undefined.',
+    );
+  }
+
+  restoreOfflineTime();
+
+  lastRenderedLog = '';
+  lastHistoryLength = character.history.length;
+
+  stopAction();
+  resetSimulationClock();
 
   renderResources();
   updateActiveAction();
+  updateTimeDisplay();
+  renderSystemLog();
   renderTab('Village');
+
+  // Persist newly accumulated time immediately.
+  saveCharacter(true);
 }
 
 // Character creation.
@@ -494,8 +605,8 @@ function renderLocation(locationIndex) {
             <p>${action.description}</p>
 
             <div class="action-details">
-              <span class="muted">
-                ${action.duration / WORLD_TIME_SCALE}s
+              <span class="muted" data-action-duration="${actionId}">
+                ${(action.duration / WORLD_TIME_SCALE / timeSpeed).toFixed(1)}s
               </span>
 
               <span class="stamina-cost">
@@ -554,7 +665,36 @@ getElement('stop-action').addEventListener('click', () => {
   updateActionButtons();
 });
 
-getElement('save').onclick = saveCharacter;
+// Handle changes to the selected time acceleration rate.
+getElement('time-controls').addEventListener(
+  'click',
+  (event) => {
+    const button = event.target.closest('[data-speed]');
+
+    if (!character || !button || button.disabled) {
+      return;
+    }
+
+    // Process elapsed time at the previous speed first.
+    updateSimulation(character);
+
+    const speed = Number(button.dataset.speed);
+
+    setTimeSpeed(character, speed);
+
+    updateTimeDisplay();
+    updateResources();
+    updateActiveAction();
+    updateActionStatistics();
+    updateActionButtons();
+  },
+);
+
+// Saves the current character
+getElement('save').onclick = () => {
+  updateSimulation(character);
+  saveCharacter();
+};
 
 // Resetting removes the saved character and returns to identity creation.
 getElement('reset').onclick = () => {
@@ -574,6 +714,12 @@ getElement('reset').onclick = () => {
   resetSimulationClock();
 
   character = null;
+  timeSpeed = 1;
+  offlineStartedAt = null;
+
+  getElement('world-clock').hidden = true;
+  getElement('time-controls').hidden = true;
+  getElement('save-status').textContent = '';
   getElement('game').hidden = true;
   getElement('creation').hidden = false;
   getElement('name').value = '';
@@ -595,22 +741,28 @@ function gameLoop() {
     return;
   }
 
-    // Refresh the Journal when a new milestone is recorded.
-    if (character.history.length !== lastHistoryLength) {
-        lastHistoryLength = character.history.length;
+  // Refresh the Journal when a new milestone is recorded.
+  if (character.history.length !== lastHistoryLength) {
+    lastHistoryLength = character.history.length;
 
-        const journalButton =
-            document.querySelector('[data-tab="Journal"]');
+    const journalButton =
+      document.querySelector('[data-tab="Journal"]');
 
-        if (journalButton?.getAttribute('aria-current') === 'true') {
-            renderTab('Journal');
-        }
+    if (
+      journalButton?.getAttribute('aria-current')
+      === 'true'
+    ) {
+      renderTab('Journal');
     }
+
+    saveCharacter(true);
+  }
 
   updateResources();
   updateActiveAction();
   updateActionButtons();
   updateActionStatistics();
+  updateTimeDisplay();
   renderSystemLog();
 }
 
@@ -618,6 +770,66 @@ setInterval(gameLoop, GAME_UPDATE_INTERVAL);
 
 // Prevent hidden browser time from being simulated upon return.
 // Offline time will eventually be handled by the Time Bank.
+// Automatically save every 30 real-world seconds.
+const AUTOSAVE_INTERVAL = 30000;
+
+setInterval(() => {
+  if (character && !document.hidden) {
+    saveCharacter(true);
+  }
+}, AUTOSAVE_INTERVAL);
+
+// Pause simulation while the game is not visible.
+// Hidden time accumulates in the Time Bank instead.
 document.addEventListener('visibilitychange', () => {
+  if (!character) {
+    return;
+  }
+
+  if (document.hidden) {
+    offlineStartedAt = Date.now();
+
+    resetSimulationClock();
+    saveCharacter(true);
+
+    return;
+  }
+
+  if (offlineStartedAt !== null) {
+    const offlineSeconds = Math.max(
+      0,
+      (Date.now() - offlineStartedAt) / 1000,
+    );
+
+    const bankedSeconds = accumulateOfflineTime(
+      character,
+      offlineSeconds,
+    );
+
+    if (bankedSeconds >= 1) {
+      addSystemLog(
+        character,
+        `Time Bank increased by ${formatDuration(bankedSeconds)}.`,
+      );
+    }
+
+    offlineStartedAt = null;
+  }
+
+  // Resume at normal speed.
+  timeSpeed = 1;
+
   resetSimulationClock();
+  updateTimeDisplay();
+  renderSystemLog();
+
+  saveCharacter(true);
+});
+
+// Preserve progress when leaving or refreshing the page.
+window.addEventListener('pagehide', () => {
+  if (character && offlineStartedAt === null) {
+    updateSimulation(character);
+    saveCharacter(true);
+  }
 });
