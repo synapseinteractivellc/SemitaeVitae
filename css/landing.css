@@ -1,0 +1,70 @@
+/* Landing-page layout */
+main {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+}
+
+/* Central landing-page content */
+.landing {
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.landing h1 {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-title);
+  word-spacing: .35em;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: var(--space-xs) 0;
+  font-size: var(--font-size-subtitle);
+  letter-spacing: var(--tracking-subtitle);
+  word-spacing: .3em;
+  text-transform: uppercase;
+}
+
+/* Decorative title divider */
+.motif {
+  display: block;
+  width: min(100%, 30rem);
+  height: auto;
+  margin: var(--space-md) auto;
+  color: var(--color-accent);
+}
+
+.creed {
+  margin: 0;
+  font-style: italic;
+}
+
+.creed span {
+  display: block;
+}
+
+/* Introductory copy and call-to-action */
+.intro {
+  max-width: 36rem;
+  margin: var(--space-xl) auto 0;
+}
+
+.intro p {
+  margin: 0 0 var(--space-sm);
+}
+
+.journey {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .65rem 1.5rem;
+  border: 1px solid var(--color-accent);
+  border-radius: .5rem;
+  text-decoration: none;
+}

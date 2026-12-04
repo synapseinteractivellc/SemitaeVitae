@@ -5,47 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A LitRPG-inspired idle adventure where your actions shape who you become.">
   <title>Semitae Vitae: Paths Unwritten — System Integration</title>
+
+  <!-- Shared styles and landing-page layout -->
   <link rel="stylesheet" href="css/root.css">
-  <style>
-    /* Landing-only styles; move to a dedicated stylesheet as the page grows. */
-    main { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; padding: var(--space-xl) var(--space-md); text-align: center; }
-    .landing { max-width: var(--content-width); margin-inline: auto; }
-    h1 { font-size: var(--font-size-title); font-weight: 600; letter-spacing: var(--tracking-title); word-spacing: .35em; line-height: 1.35; margin: 0; text-transform: uppercase; }
-    .subtitle { font-size: var(--font-size-subtitle); letter-spacing: var(--tracking-subtitle); word-spacing: .3em; text-transform: uppercase; margin: var(--space-xs) 0; }
-    .motif { display: block; width: min(100%, 30rem); height: auto; margin: var(--space-md) auto; color: var(--color-accent); }
-    .creed { font-style: italic; margin: 0; }
-    .creed span { display: block; }
-    .intro { max-width: 36rem; margin: var(--space-xl) auto 0; }
-    .intro p { margin: 0 0 var(--space-sm); }
-  .journey { display:inline-block; border:1px solid var(--color-accent); border-radius:.5rem; padding:.65rem 1.5rem; text-decoration:none; margin-top:1rem; }
-  </style>
+  <link rel="stylesheet" href="css/landing.css">
 </head>
+
 <body>
   <main>
+    <!-- Landing-page identity and introduction -->
     <article class="landing" aria-labelledby="game-title">
       <header>
         <h1 id="game-title">Semitae Vitae</h1>
         <p class="subtitle">Paths Unwritten</p>
+
+        <!-- Decorative divider separating the title from the creed -->
         <svg class="motif" viewBox="0 0 300 26" aria-hidden="true" focusable="false">
-          <path d="M5 13 H135 M165 13 H295" stroke="currentColor" stroke-width=".8"/>
-          <path d="M150 5 L158 13 L150 21 L142 13 Z" stroke="currentColor" fill="none" stroke-width="1.2"/>
-          <path d="M150 10 L153 13 L150 16 L147 13 Z" fill="currentColor"/>
+          <path d="M5 13 H135 M165 13 H295" stroke="currentColor" stroke-width=".8"></path>
+          <path d="M150 5 L158 13 L150 21 L142 13 Z" stroke="currentColor" fill="none" stroke-width="1.2"></path>
+          <path d="M150 10 L153 13 L150 16 L147 13 Z" fill="currentColor"></path>
         </svg>
-        <p class="creed"><span>You are not defined by the System.</span><span>The System reflects what you have become.</span></p>
+
+        <p class="creed">
+          <span>You are not defined by the System.</span>
+          <span>The System reflects what you have become.</span>
+        </p>
       </header>
+
       <section class="intro" aria-label="Introduction">
         <p>Your journey begins in a small village. You have only just awakened to the System, and the world beyond is waiting to be discovered.</p>
         <p>No class defines you. No destiny has been chosen for you. Through your actions, you will discover skills, uncover possibilities, and shape the person you become.</p>
         <p>Your path remains unwritten.</p>
-      <p><a class="journey" href="game.html">Begin Your Journey</a></p>
+        <p>
+          <a class="journey" href="game.html">Begin Your Journey</a>
+        </p>
       </section>
     </article>
   </main>
+
   <footer class="site-footer" aria-label="Site information">
     <p>© <span data-copyright-year>2026</span> <a href="https://github.com/synapseinteractivellc/SemitaeVitae">Synapse Interactive LLC</a>. All rights reserved.</p>
     <p class="version">Semitae Vitae: Paths Unwritten · v0.0.2 — System Integration</p>
     <p><a href="docs/principles-of-ascension.html">Principles of Ascension</a></p>
   </footer>
+
   <script src="js/site.js" defer></script>
 </body>
 </html>

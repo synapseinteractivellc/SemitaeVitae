@@ -1,5 +1,120 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>System Integration — Semitae Vitae</title><link rel="stylesheet" href="css/root.css"><link rel="stylesheet" href="css/game.css"><script src="js/game.js" defer></script><script src="js/site.js" defer></script></head><body>
-<header class="top"><a href="index.html">◆ SEMITAE VITAE <small>PATHS UNWRITTEN</small></a><span>v0.0.2</span></header>
-<main><section id="creation" class="awakening"><p class="eyebrow">◆ SYSTEM INTEGRATION ◆</p><h1>Awakening</h1><p>Sixteen years have passed since your birth. Today, the System recognizes your potential.</p><p>A new consciousness has been recognized.<br>System integration complete. Please identify yourself.</p><form id="name-form"><label for="name">Character name</label><input id="name" required maxlength="32" autocomplete="off" placeholder="Enter your name"><button>Confirm Identity</button><p id="error" role="alert"></p></form></section>
-<section id="game" hidden><div class="layout"><aside class="panel"><p class="eyebrow">CHARACTER</p><h2 id="character-name"></h2><p>Human · Age 16</p><p class="red">Red Level 1</p><p>Unclassed</p><nav id="nav" aria-label="Game navigation"><button data-tab="Village">Village</button><button data-tab="Character">Character</button><button data-tab="Skills">Skills</button><button data-tab="Inventory">Inventory</button><button data-tab="Journal">Journal</button></nav><button id="save">Save character</button><button id="reset" class="quiet">Reset character</button></aside><section class="panel content" id="content" aria-live="polite"></section><aside class="panel"><p class="eyebrow">RESOURCES</p><div id="resources"></div><hr><p class="eyebrow">SYSTEM LOG</p><p id="welcome"></p><p>10 skill slots available.</p><p>Your potential remains undefined.</p><p id="save-status" role="status"></p></aside></div></section></main>
-<footer class="site-footer"><p>© <span data-copyright-year>2026</span> Synapse Interactive LLC. All rights reserved.</p><p>Semitae Vitae: Paths Unwritten · v0.0.2 — System Integration</p><p><a href="docs/principles-of-ascension.html">Principles of Ascension</a></p></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Integration — Semitae Vitae</title>
+
+  <!-- Shared and game-specific styles -->
+  <link rel="stylesheet" href="css/root.css">
+  <link rel="stylesheet" href="css/game.css">
+
+  <!-- Scripts run after the document has been parsed. -->
+  <script src="js/game.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+
+<body>
+  <!-- Site header and prototype version -->
+  <header class="top">
+    <a href="index.html">
+      ◆ SEMITAE VITAE
+      <small>PATHS UNWRITTEN</small>
+    </a>
+    <span>v0.0.2</span>
+  </header>
+
+  <main>
+    <!-- Initial character identity screen -->
+    <section id="creation" class="awakening">
+      <p class="eyebrow">◆ SYSTEM INTEGRATION ◆</p>
+      <h1>Awakening</h1>
+      <p>
+        Sixteen years have passed since your birth.
+        Today, the System recognizes your potential.
+      </p>
+      <p>
+        A new consciousness has been recognized.<br>
+        System integration complete. Please identify yourself.
+      </p>
+
+      <form id="name-form">
+        <label for="name">Character name</label>
+        <input
+          id="name"
+          required
+          maxlength="32"
+          autocomplete="off"
+          placeholder="Enter your name"
+        >
+        <button type="submit">Confirm Identity</button>
+        <p id="error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Main game interface; hidden until a character is created or loaded -->
+    <section id="game" hidden>
+      <div class="layout">
+        <!-- Character summary and navigation -->
+        <aside class="panel">
+          <p class="eyebrow">CHARACTER</p>
+          <h2 id="character-name"></h2>
+          <p>Human · Age 16</p>
+          <p class="red">Red Level 1</p>
+          <p>Unclassed</p>
+
+          <nav id="nav" aria-label="Game navigation">
+            <button type="button" data-tab="Village">Village</button>
+            <button type="button" data-tab="Character">Character</button>
+            <button type="button" data-tab="Skills">Skills</button>
+            <button type="button" data-tab="Inventory">Inventory</button>
+            <button type="button" data-tab="Journal">Journal</button>
+          </nav>
+
+          <button type="button" id="save">Save character</button>
+          <button type="button" id="reset" class="quiet">
+            Reset character
+          </button>
+        </aside>
+
+        <!-- Selected tab content is rendered here by js/game.js -->
+        <section
+          class="panel content"
+          id="content"
+          aria-live="polite"
+        ></section>
+
+        <!-- Character resources and system status -->
+        <aside class="panel">
+          <p class="eyebrow">RESOURCES</p>
+          <div id="resources"></div>
+
+          <hr>
+
+          <p class="eyebrow">SYSTEM LOG</p>
+          <p id="welcome"></p>
+          <p>10 skill slots available.</p>
+          <p>Your potential remains undefined.</p>
+          <p id="save-status" role="status"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared site footer -->
+  <footer class="site-footer">
+    <p>
+      © <span data-copyright-year>2026</span>
+      Synapse Interactive LLC. All rights reserved.
+    </p>
+    <p>
+      Semitae Vitae: Paths Unwritten · v0.0.2 — System Integration
+    </p>
+    <p>
+      <a href="docs/principles-of-ascension.html">
+        Principles of Ascension
+      </a>
+    </p>
+  </footer>
+</body>
+</html>

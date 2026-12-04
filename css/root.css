@@ -1,12 +1,21 @@
-/* Shared design tokens, typography, and layout styles. */
+/*
+ * Shared design tokens and global styles.
+ * Page-specific styles are kept in their respective CSS files.
+ */
+
+/* Global theme tokens */
 :root {
   color-scheme: dark;
+
+  /* Colors */
   --color-background: #171E29;
   --color-title: #D8E8F2;
   --color-text: #B8D0DF;
   --color-accent: #B8D0DF;
   --color-muted: #94AABD;
   --color-divider: rgba(184, 208, 223, 0.26);
+
+  /* Typography */
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-title: var(--font-body);
   --font-size-body: 1rem;
@@ -16,27 +25,55 @@
   --line-height-body: 1.75;
   --tracking-title: .18em;
   --tracking-subtitle: .22em;
+
+  /* Spacing */
   --space-xs: .5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
   --space-lg: 2rem;
   --space-xl: 4rem;
+
+  /* Shared shape and width settings */
   --border-width: 1px;
   --radius-md: .5rem;
   --content-width: 44rem;
 }
-*, *::before, *::after { box-sizing: border-box; }
+
+/* Use border-box consistently so widths include padding and borders. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Page-wide type and background */
 body {
   margin: 0;
   min-height: 100vh;
   background: var(--color-background);
   color: var(--color-text);
-  font: var(--font-size-body)/var(--line-height-body) var(--font-body);
+  font:
+    var(--font-size-body)
+    / var(--line-height-body)
+    var(--font-body);
 }
-h1, h2, h3 { color: var(--color-title); font-family: var(--font-title); }
-a { color: var(--color-title); }
 
-/* Shared footer: add <footer class="site-footer"> to every page. */
+/* Headings and links inherit the shared title treatment. */
+h1,
+h2,
+h3 {
+  color: var(--color-title);
+  font-family: var(--font-title);
+}
+
+a {
+  color: var(--color-title);
+}
+
+/*
+ * Shared footer.
+ * Add <footer class="site-footer"> to any page that should use this layout.
+ */
 .site-footer {
   padding: var(--space-md) var(--space-sm) var(--space-lg);
   border-top: var(--border-width) solid var(--color-divider);
@@ -44,7 +81,21 @@ a { color: var(--color-title); }
   font-size: var(--font-size-small);
   text-align: center;
 }
-.site-footer p { margin: .2rem 0; }
-.site-footer a { color: var(--color-text); text-underline-offset: .2em; }
-.site-footer a:hover, .site-footer a:focus-visible { color: var(--color-title); }
-.site-footer .version { letter-spacing: .03em; }
+
+.site-footer p {
+  margin: .2rem 0;
+}
+
+.site-footer a {
+  color: var(--color-text);
+  text-underline-offset: .2em;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--color-title);
+}
+
+.site-footer .version {
+  letter-spacing: .03em;
+}
