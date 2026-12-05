@@ -52,7 +52,7 @@ function accumulateOfflineTime(character, offlineSeconds) {
 }
 
 function setTimeSpeed(character, speed) {
-  if (!TIME_SPEED_OPTIONS.includes(speed) || hasPendingDiscovery(character)) return false;
+  if (!TIME_SPEED_OPTIONS.includes(speed) || (hasPendingDiscovery(character) || growthBlocked(character))) return false;
   if (speed > 1 && character.timeBank <= 0) return false;
   timeSpeed = speed;
   character.manualPause = speed === 0;
@@ -75,7 +75,7 @@ function updateSimulation(character) {
   const realSeconds = Math.max(0, (currentTime - lastUpdateTime) / 1000);
   lastUpdateTime = currentTime;
 
-  if (!character || document.hidden || timeSpeed === 0 || hasPendingDiscovery(character)) return;
+  if (!character || document.hidden || timeSpeed === 0 || (hasPendingDiscovery(character) || growthBlocked(character))) return;
 
   const selectedSpeed = timeSpeed;
   const acceleratedRealSeconds = selectedSpeed > 1
@@ -95,7 +95,7 @@ function updateSimulation(character) {
     addSystemLog(character, 'Time Bank depleted. Normal speed restored.');
   }
 
-  if (hasPendingDiscovery(character)) return;
+  if ((hasPendingDiscovery(character) || growthBlocked(character))) return;
   const normalRealSeconds = realSeconds - acceleratedRealSeconds;
   if (normalRealSeconds > 0) advanceSimulation(character, normalRealSeconds * WORLD_TIME_SCALE);
 }

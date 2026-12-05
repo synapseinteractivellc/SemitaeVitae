@@ -54,6 +54,7 @@ function queueSkillDiscovery(character, skillId) {
 
 // Disabled rediscovery preserves existing progress but earns no new points.
 function processSkillDiscovery(character, actionId, worldSeconds) {
+  processGrowth(character, actionId, worldSeconds);
   const discoveryRates = ACTION_DISCOVERY_RATES[actionId];
   if (!discoveryRates || worldSeconds <= 0) return;
 

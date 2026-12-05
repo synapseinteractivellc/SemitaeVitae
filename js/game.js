@@ -1,7 +1,7 @@
 'use strict';
 
 // Keep the existing save key so earlier characters remain available.
-const SAVE_KEY = 'semitae-vitae.integration.v1';
+const SAVE_KEY = 'semitae-vitae.growth.v1';
 const LOCK_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
 const getElement = (id) => document.getElementById(id);
 const ATTRIBUTE_GROUPS = {
@@ -16,6 +16,7 @@ const RESOURCE_DEFINITIONS = {
 let character = null;
 let lastHistoryLength = 0;
 let lastRenderedLog = '';
+let lastGrowthView = '';
 
 function validName(name) {
   return typeof name === 'string' && name.length >= 1 && name.length <= 32
@@ -85,7 +86,7 @@ function renderSkills() {
         return `<article class="tile skill-acquired">
           <p class="eyebrow">SLOT ${slotNumber}</p>
           <div class="skill-heading"><h3>${definition.name}</h3><span class="skill-rarity">${definition.rarity} · Level ${skill.level}</span></div>
-          <p>${definition.description}</p>
+          <p>${definition.description}</p><p>XP: <span data-growth-xp="${skill.id}"></span> · Effectiveness budget: <span data-growth-budget="${skill.id}"></span></p><p>${(skill.refinements || []).map(r => `Lv. ${r.level}: ${r.choice}`).join(" · ")}</p>
         </article>`;
       }).join('')}
     </div>
@@ -123,9 +124,9 @@ function renderTab(tab) {
           </article>`).join('')}</div>`;
       break;
     case 'Character':
-      html = `<h1>Attributes</h1><p class="muted">Base attributes · Starting values are provisional.</p>
+      html = `<h1>Attributes</h1><p class="muted">Free attribute points: ${character.freePoints}</p>
         <div class="attributes">${Object.entries(ATTRIBUTE_GROUPS).map(([groupName, attributes]) => `
-          <section><h2>${groupName}</h2>${attributes.map((name) => `<div class="stat"><span>${name}</span><strong>${character.attributes[name]}</strong></div>`).join('')}</section>`).join('')}</div>`;
+          <section><h2>${groupName}</h2>${attributes.map((name) => `<div class="stat"><span>${name}</span><strong>${character.attributes[name]}</strong><button data-allocate="${name}" ${character.freePoints ? "" : "disabled"}>+1</button><small>Natural ${character.attributeSources[name].natural}/3 · Racial ${character.attributeSources[name].racial}</small></div>`).join('')}</section>`).join('')}</div>`;
       break;
     case 'Skills':
       html = renderSkills();
@@ -143,6 +144,7 @@ function renderTab(tab) {
             if (!definition) return '';
             milestone = { title: `Skill Acquired: ${definition.name}`, description: 'The System recognized your development and you accepted a new skill.' };
           }
+          if (entry.type === 'growth') milestone = entry;
           if (!milestone) return '';
           return `<article class="tile journal-entry"><p class="eyebrow">AGE ${entry.age} · ${formatWorldTime(entry.worldTime ?? 0)}</p><h3>${milestone.title}</h3><p>${milestone.description}</p></article>`;
         }).join('')}</div>`;
@@ -297,6 +299,7 @@ function enterGame() {
   character.systemLog ??= [];
   initializeTime(character);
   initializeSkills(character);
+  initializeGrowth(character);
   getElement('creation').hidden = true;
   getElement('game').hidden = false;
   getElement('world-clock').hidden = false;
@@ -354,14 +357,17 @@ function renderLocation(locationIndex) {
 // a discovery, the System must be answered before the requested change.
 function settleSimulation() {
   updateSimulation(character);
-  if (hasPendingDiscovery(character)) {
+  if (hasPendingDiscovery(character) || growthBlocked(character)) {
     renderSkillNotification();
+    renderGrowthUI();
     return false;
   }
   return true;
 }
 
 getElement('content').addEventListener('click', (event) => {
+  const allocation = event.target.closest('[data-allocate]');
+  if (allocation && settleSimulation() && allocateGrowthPoint(character, allocation.dataset.allocate)) { renderTab('Character'); saveCharacter(true); return; }
   const actionButton = event.target.closest('[data-action]');
   if (actionButton && !actionButton.disabled) {
     if (!settleSimulation()) return;
@@ -455,6 +461,7 @@ function gameLoop() {
   updateTimeDisplay();
   renderSystemLog();
   renderSkillNotification();
+  renderGrowthUI();
 }
 setInterval(gameLoop, GAME_UPDATE_INTERVAL);
 
@@ -491,3 +498,26 @@ window.addEventListener('pagehide', () => {
     saveCharacter(true);
   }
 });
+
+function renderGrowthUI(){
+ const tab=document.querySelector('[data-tab][aria-current="true"]')?.dataset.tab; const signature=JSON.stringify([character.attributes,character.freePoints,character.skills.map(s=>s&&[s.level,s.refinements])]); if(signature!==lastGrowthView){lastGrowthView=signature;if(tab==='Skills'||tab==='Character')renderTab(tab); }
+ for(const skill of character.skills.filter(Boolean)){const xp=document.querySelector(`[data-growth-xp="${skill.id}"]`);if(xp)xp.textContent=skill.level===100?'Mastered':`${Math.floor(skill.experience)} / ${skillXPRequired(skill.level)}`;const budget=document.querySelector(`[data-growth-budget="${skill.id}"]`);if(budget)budget.textContent=skillBudget(skill).toFixed(2)+'%';}
+ while (growthToasts.length) {
+   let stack = document.getElementById('growth-toast-stack');
+   if (!stack) { stack = document.createElement('div'); stack.id = 'growth-toast-stack'; stack.setAttribute('role', 'status'); stack.setAttribute('aria-live', 'polite'); document.body.append(stack); }
+   const event = growthToasts.shift();
+   const attribute = event.title.endsWith(' +1');
+   const milestone = event.journal && (!attribute || event.message.includes('limits'));
+   const duration = milestone ? 15000 : 10000;
+   const toast = document.createElement('div');
+   toast.className = 'growth-toast ' + (milestone ? 'toast-milestone' : attribute ? 'toast-attribute' : 'toast-skill');
+   toast.style.setProperty('--toast-duration', duration + 'ms');
+   const label = document.createElement('div'); label.className = 'toast-label'; label.textContent = milestone ? '◆ DEVELOPMENT MILESTONE' : attribute ? '◆ ATTRIBUTE INCREASE' : '◆ SKILL ADVANCEMENT';
+   const title = document.createElement('strong'); title.className = 'toast-title'; title.textContent = event.title;
+   const message = document.createElement('div'); message.className = 'toast-message'; message.textContent = event.message;
+   const progress = document.createElement('div'); progress.className = 'toast-countdown'; progress.setAttribute('aria-hidden','true');
+   toast.append(label,title,message,progress); stack.append(toast);
+   setTimeout(() => toast.remove(), duration);
+ }
+ if(growthBlocked(character)&&!hasPendingDiscovery(character)){let d=document.getElementById('refinement-dialog');if(!d){d=document.createElement('dialog');d.id='refinement-dialog';d.addEventListener('cancel',e=>e.preventDefault());document.body.append(d);}if(!d.open){const s=character.skills.find(x=>x?.id===character.pendingRefinements[0]);d.replaceChildren();const h=document.createElement('h2');h.textContent=SKILLS[s.id].name+' — Level '+s.level;d.append(h);for(const choice of refinementOptions(character,s)){const b=document.createElement('button');b.textContent=choice;b.onclick=()=>{resolveRefinement(character,choice);d.close();resetSimulationClock();saveCharacter(true);if(document.querySelector('[data-tab="Skills"]')?.getAttribute('aria-current')==='true')renderTab('Skills');};d.append(b);}saveCharacter(true);d.showModal();}}
+}
