@@ -182,7 +182,7 @@ function updateActiveAction() {
     getElement('stop-action').disabled = true;
     return;
   }
-  const action = ACTIONS[activeAction.id];
+  const action = activeAction.profile;
   const percentage = activeAction.elapsed / action.duration * 100;
   const elapsedSeconds = activeAction.elapsed / WORLD_TIME_SCALE / getDisplayTimeSpeed();
   const durationSeconds = action.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed();
@@ -191,7 +191,7 @@ function updateActiveAction() {
   getElement('action-progress').style.width = `${percentage}%`;
   getElement('action-time').textContent = `${elapsedSeconds.toFixed(1)} / ${durationSeconds.toFixed(1)}s`;
   getElement('action-percent').textContent = `${Math.floor(percentage)}%`;
-  getElement('action-cycles').textContent = `Completed cycles: ${activeAction.completedCycles}`;
+  getElement('action-cycles').textContent = `Completed cycles: ${activeAction.completedCycles}${suspendedAction ? ` · Original activity: ${suspendedAction.completedCycles}` : ""}`;
   getElement('stop-action').disabled = false;
 }
 
@@ -215,8 +215,10 @@ function updateActionStatistics() {
 }
 
 function updateActionDurations() {
+  document.querySelectorAll("[data-action-cost]").forEach(el=>{const id=el.dataset.actionCost;el.textContent=(activeAction?.id===id?activeAction.profile:actionProfile(character,id)).staminaCost.toFixed(2)+" SP";});
+  document.querySelectorAll("[data-action-benefits]").forEach(el=>{const b=contextualBenefits(character,el.dataset.actionBenefits);el.textContent=Object.entries(b).filter(([,v])=>v>0).map(([k,v])=>`${k}: +${(v*100).toFixed(2)}%`).join(" · ");});
   document.querySelectorAll('[data-action-duration]').forEach((element) => {
-    const action = ACTIONS[element.dataset.actionDuration];
+    const action = activeAction?.id === element.dataset.actionDuration ? activeAction.profile : actionProfile(character, element.dataset.actionDuration);
     const duration = action.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed();
     element.textContent = `${Number(duration.toFixed(2))}s`;
   });
@@ -300,6 +302,8 @@ function enterGame() {
   initializeTime(character);
   initializeSkills(character);
   initializeGrowth(character);
+  character.autoRecovery ??= true;
+  getElement("auto-recovery").checked = character.autoRecovery;
   getElement('creation').hidden = true;
   getElement('game').hidden = false;
   getElement('world-clock').hidden = false;
@@ -347,7 +351,7 @@ function renderLocation(locationIndex) {
     <div class="action-list">${availableActions.length ? availableActions.map(([actionId, action]) => `
       <article class="tile action-tile"><div class="action-heading"><h3>${action.name}</h3>
         <div class="action-statistics"><strong data-action-count="${actionId}">${getActionStatistics(character, actionId).completedCycles.toLocaleString()}</strong><span class="muted">Completed</span></div></div>
-        <p>${action.description}</p><div class="action-details"><span class="muted" data-action-duration="${actionId}">${(action.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed()).toFixed(1)}s</span><span class="stamina-cost">${action.staminaCost.toFixed(1)} SP</span><button data-action="${actionId}">Begin</button></div></article>`).join('') : '<p class="muted">Actions will unlock in a future release.</p>'}</div>
+        <p>${action.description}</p><div class="action-details"><span class="muted" data-action-duration="${actionId}">${(action.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed()).toFixed(1)}s</span><span class="stamina-cost" data-action-cost="${actionId}">${actionProfile(character,actionId).staminaCost.toFixed(2)} SP</span><span class="muted" data-action-benefits="${actionId}"></span><button data-action="${actionId}">Begin</button></div></article>`).join('') : '<p class="muted">Actions will unlock in a future release.</p>'}</div>
     <button id="back">Return to village</button>`;
   getElement('back').onclick = () => renderTab('Village');
   updateActionButtons();
@@ -443,6 +447,7 @@ getElement('accept-skill').addEventListener('click', () => resolveSkillNotificat
 getElement('decline-skill').addEventListener('click', () => resolveSkillNotification(false));
 getElement('system-notification').addEventListener('cancel', (event) => event.preventDefault());
 
+getElement('auto-recovery').addEventListener('change',()=>{const desired=getElement('auto-recovery').checked;if(!character||!settleSimulation()){getElement('auto-recovery').checked=character?.autoRecovery!==false;return;}character.autoRecovery=desired;if(!desired&&suspendedAction)stopAction('Automatic recovery disabled.',character);saveCharacter(true);updateActiveAction();});
 character = loadCharacter();
 if (character) enterGame();
 
