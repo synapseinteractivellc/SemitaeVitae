@@ -479,19 +479,19 @@ function updateProgressionDiagnostics(c){
   for(const skill of c.skills.filter(Boolean)){
     const rate=ACTION_DISCOVERY_RATES[id]?.[skill.id]??0;
     const familiar=skill.familiarity?.[id]??0;
-    const multiplier=Math.max(.001,Math.pow(1+familiar/75,-1.5));
-    const base=rate*minutes, xp=base*multiplier*(1+training)*effect;
+    const multiplier=familiarityMultiplier(id,familiar);
+    const base=rate*minutes, xp=growthSkillXP(id,skill.id,minutes,familiar,(1+training)*effect);
     const required=skillXPRequired(skill.level), blocked=c.pendingRefinements.includes(skill.id);
     skills.push('',`${SKILLS[skill.id].name} · Lv. ${skill.level}`,skill.level>=100?'Mastered':`XP: ${fmt(skill.experience,2)} / ${required}`);
     if(blocked){skills.push('Awaiting refinement');continue;}
     if(skill.level>=100||!rate){skills.push('No XP from current activity');continue;}
-    skills.push(`Base XP/cycle: ${fmt(base)}`,`Familiarity: ${fmt(familiar,2)} world min`, `Familiarity multiplier: ${fmt(multiplier,6)}×`, `Fatigue effectiveness: ${fmt(effect*100,2)}%`, `Training bonus: +${fmt(training*100,2)}%`, `Effective XP/cycle: ${fmt(xp,6)}`, `Cycles to next level at current rate: ${xp>0?Math.ceil(Math.max(0,required-skill.experience)/xp).toLocaleString():'—'}`);
+    skills.push(`Base XP/cycle: ${fmt(base)}`,`Familiarity: ${fmt(familiar,2)} world min`, `Familiarity multiplier: ${fmt(multiplier,6)}×`, `XP floor: ${fmt(familiarityFloor(id)*100,1)}%`, `Fatigue effectiveness: ${fmt(effect*100,2)}%`, `Training bonus: +${fmt(training*100,2)}%`, `Effective XP/cycle: ${fmt(xp,6)}`, `Cycles to next level at current rate: ${xp>0?Math.ceil(Math.max(0,required-skill.experience)/xp).toLocaleString():'—'}`);
   }
   if(!c.skills.some(Boolean))skills.push('No acquired skills.');
   render('skill-diagnostics',skills);
   const attributes=['Current activity: '+(action?.name??'None'),'Projected effort per completed cycle'];
   for(const [name,a] of Object.entries(c.attributeSources)){
-    const rate=GROWTH_RATES[id]?.[name]??0, gain=minutes*rate*(1+training)*effect;
+    const rate=GROWTH_RATES[id]?.[name]??0, gain=growthEffort(id,name,minutes,(1+training)*effect);
     attributes.push('',`${name} · ${c.attributes[name]} · Natural +${a.natural}/3`);
     if(a.natural>=3){attributes.push('Natural cap reached');continue;}
     const required=NATURAL_THRESHOLDS[a.natural];
@@ -509,6 +509,9 @@ function updateBiologyUI(){
   const c=character, effect=fatigueEffect(c), bonus=restedBonus(c), status=fatigueStatus(c), sleeping=activeAction?.id==='sleeping';
   getElement('character-status').textContent='Status: '+[status==='Normal'&&bonus>0?'':status==='Normal'?status:`${status} ${(effect*100).toFixed(0)}%`,bonus>0?`Well Rested −${(bonus*100).toFixed(1)}% stamina`:'' ].filter(Boolean).join(' · ');
   getElement('dev-toggle').textContent=c.devView?'Dev View':'Player View';getElement('dev-panel').hidden=!c.devView;
+  getElement('dev-sidebar').hidden=!c.devView;
+  getElement('game').classList.toggle('dev-open',c.devView);
+  getElement('dev-toggle').setAttribute('aria-expanded',String(c.devView));
   getElement('dev-fill-bank').hidden=!c.devView;
   document.querySelector('[data-speed="100"]').hidden=!c.devView;
   if(c.devView)getElement('dev-panel').textContent=`Developer · Fatigue ${c.fatigue.toFixed(2)} / 36 · Effectiveness ${(effect*100).toFixed(2)}% · Biological factor ${biologicalFactor(c).toFixed(4)} · Activity ${activeAction?.profile.fatigueTag|| (sleeping?'sleeping':'idle')}`;

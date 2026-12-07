@@ -21,8 +21,8 @@
 </head>
 <body>
   <header class="top">
-    <button id="dev-toggle" hidden type="button">Player View</button>
     <div class="game-brand">
+      <button id="dev-toggle" hidden type="button" aria-controls="dev-sidebar" aria-expanded="false">Player View</button>
       <a href="index.html">◆ SEMITAE VITAE<small>PATHS UNWRITTEN</small></a>
       <span class="game-version">v0.0.4</span>
     </div>
@@ -59,6 +59,11 @@
       </form>
     </section>
     <section id="game" hidden>
+      <aside id="dev-sidebar" class="panel" aria-label="Developer diagnostics" hidden>
+        <p class="eyebrow">DEVELOPER VIEW</p>
+        <button id="dev-fill-bank" type="button" hidden>Add 24hrs to Time Bank</button>
+        <div id="dev-panel" hidden></div>
+      </aside>
       <div class="layout">
         <aside class="panel">
           <p class="eyebrow">CHARACTER</p>
@@ -67,8 +72,6 @@
           <p class="red">Red Level 1</p>
           <p>Unclassed</p>
           <div id="character-status"></div>
-          <aside id="dev-panel" hidden></aside>
-          <button id="dev-fill-bank" type="button" hidden>Add 24hrs to Time Bank</button>
           <nav id="nav" aria-label="Game navigation">
             <button type="button" data-tab="Village">Village</button>
             <button type="button" data-tab="Character">Character</button>
