@@ -184,8 +184,8 @@ function updateActiveAction() {
   }
   const action = activeAction.profile;
   const percentage = activeAction.elapsed / action.duration * 100;
-  const elapsedSeconds = activeAction.elapsed / WORLD_TIME_SCALE / getDisplayTimeSpeed();
-  const durationSeconds = action.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed();
+  const elapsedSeconds = activeAction.elapsed / WORLD_TIME_SCALE / (activeAction.id==="sleeping"?SLEEP_SPEED:getDisplayTimeSpeed());
+  const durationSeconds = action.duration / WORLD_TIME_SCALE / (activeAction.id==="sleeping"?SLEEP_SPEED:getDisplayTimeSpeed());
   getElement('action-name').textContent = action.name;
   getElement('action-location').textContent = action.location;
   getElement('action-progress').style.width = `${percentage}%`;
@@ -199,7 +199,7 @@ function updateActionButtons() {
   document.querySelectorAll('[data-action]').forEach((button) => {
     const actionId = button.dataset.action;
     const isActive = activeAction?.id === actionId;
-    const canPerform = canPerformAction(character, ACTIONS[actionId]);
+    const canPerform = activeAction?.id!=="sleeping" && canPerformAction(character, ACTIONS[actionId]);
     button.textContent = isActive ? 'Active' : 'Begin';
     button.disabled = isActive || !canPerform;
     button.title = !canPerform && !isActive ? 'Insufficient stamina' : '';
@@ -253,7 +253,8 @@ function updateTimeDisplay() {
   document.querySelectorAll('[data-speed]').forEach((button) => {
     const speed = Number(button.dataset.speed);
     button.setAttribute('aria-pressed', String(speed === timeSpeed));
-    button.disabled = speed > 1 && character.timeBank <= 0;
+    if (speed === 100) button.hidden = !character.devView;
+    button.disabled = (speed === 100 && !character.devView) || (speed > 1 && character.timeBank <= 0);
   });
   updateActionDurations();
 }
@@ -302,6 +303,8 @@ function enterGame() {
   initializeTime(character);
   initializeSkills(character);
   initializeGrowth(character);
+  initializeBiology(character);
+  syncBiologyControls();
   character.autoRecovery ??= true;
   getElement("auto-recovery").checked = character.autoRecovery;
   getElement('creation').hidden = true;
@@ -437,6 +440,7 @@ getElement('reset').onclick = () => {
   getElement('time-controls').hidden = true;
   getElement('save-status').textContent = '';
   getElement('game').hidden = true;
+  getElement('dev-toggle').hidden = true;
   getElement('creation').hidden = false;
   getElement('name').value = '';
   getElement('error').textContent = '';
@@ -448,6 +452,90 @@ getElement('decline-skill').addEventListener('click', () => resolveSkillNotifica
 getElement('system-notification').addEventListener('cancel', (event) => event.preventDefault());
 
 getElement('auto-recovery').addEventListener('change',()=>{const desired=getElement('auto-recovery').checked;if(!character||!settleSimulation()){getElement('auto-recovery').checked=character?.autoRecovery!==false;return;}character.autoRecovery=desired;if(!desired&&suspendedAction)stopAction('Automatic recovery disabled.',character);saveCharacter(true);updateActiveAction();});
+// Recovery controls are initialized before loading the saved character.
+// Read-only diagnostics use the same inputs as the current growth engine.
+function updateProgressionDiagnostics(c){
+  const panel=getElement('dev-panel');
+  let diagnostics=getElement('progression-diagnostics');
+  if(!diagnostics){
+    diagnostics=document.createElement('section');diagnostics.id='progression-diagnostics';
+    diagnostics.style.cssText='font-size:.85rem;overflow-wrap:anywhere';
+    for(const [id,title] of [['skill-diagnostics','Skill progression'],['attribute-diagnostics','Natural attribute progression']]){
+      const details=document.createElement('details');details.open=true;
+      const summary=document.createElement('summary');summary.textContent=title;
+      const body=document.createElement('div');body.id=id;details.append(summary,body);diagnostics.append(details);
+    }
+    panel.after(diagnostics);
+  }
+  diagnostics.hidden=!c.devView;if(!c.devView)return;
+  const session=activeAction?.id==='sleeping'?null:activeAction;
+  const id=session?.id, action=ACTIONS[id];
+  const effect=id==='resting'?1:id==='meditation'?(1+fatigueEffect(c))/2:fatigueEffect(c);
+  const training=session?.profile.training??0;
+  const minutes=action?action.duration/60:0;
+  const fmt=(n,d=4)=>Number(n).toFixed(d);
+  const render=(target,lines)=>{const el=getElement(target);const value=lines.join('\n');if(el.textContent!==value){el.style.whiteSpace='pre-line';el.textContent=value;}};
+  const skills=[`Current activity: ${action?.name??'None'}`, 'Projected next-cycle gains (current modifiers)'];
+  for(const skill of c.skills.filter(Boolean)){
+    const rate=ACTION_DISCOVERY_RATES[id]?.[skill.id]??0;
+    const familiar=skill.familiarity?.[id]??0;
+    const multiplier=Math.max(.001,Math.pow(1+familiar/75,-1.5));
+    const base=rate*minutes, xp=base*multiplier*(1+training)*effect;
+    const required=skillXPRequired(skill.level), blocked=c.pendingRefinements.includes(skill.id);
+    skills.push('',`${SKILLS[skill.id].name} · Lv. ${skill.level}`,skill.level>=100?'Mastered':`XP: ${fmt(skill.experience,2)} / ${required}`);
+    if(blocked){skills.push('Awaiting refinement');continue;}
+    if(skill.level>=100||!rate){skills.push('No XP from current activity');continue;}
+    skills.push(`Base XP/cycle: ${fmt(base)}`,`Familiarity: ${fmt(familiar,2)} world min`, `Familiarity multiplier: ${fmt(multiplier,6)}×`, `Fatigue effectiveness: ${fmt(effect*100,2)}%`, `Training bonus: +${fmt(training*100,2)}%`, `Effective XP/cycle: ${fmt(xp,6)}`, `Cycles to next level at current rate: ${xp>0?Math.ceil(Math.max(0,required-skill.experience)/xp).toLocaleString():'—'}`);
+  }
+  if(!c.skills.some(Boolean))skills.push('No acquired skills.');
+  render('skill-diagnostics',skills);
+  const attributes=['Current activity: '+(action?.name??'None'),'Projected effort per completed cycle'];
+  for(const [name,a] of Object.entries(c.attributeSources)){
+    const rate=GROWTH_RATES[id]?.[name]??0, gain=minutes*rate*(1+training)*effect;
+    attributes.push('',`${name} · ${c.attributes[name]} · Natural +${a.natural}/3`);
+    if(a.natural>=3){attributes.push('Natural cap reached');continue;}
+    const required=NATURAL_THRESHOLDS[a.natural];
+    attributes.push(`Effort: ${fmt(a.effort,2)} / ${required}`,`Effort/cycle: ${fmt(gain)}`,`Cycles to next point: ${gain>0?Math.ceil(Math.max(0,required-a.effort)/gain).toLocaleString():'—'}`);
+  }
+  render('attribute-diagnostics',attributes);
+}
+
+function syncBiologyControls(){
+  for(const [id,key] of Object.entries({'recovery-activity':'recoveryActivity','recovery-threshold':'recoveryThreshold','sleep-threshold':'sleepThreshold','sleep-mode':'sleepMode'}))getElement(id).value=character[key];
+  getElement('auto-sleep').checked=character.autoSleep;getElement('dev-toggle').hidden=false;updateBiologyUI();
+}
+function updateBiologyUI(){
+  if(!character)return;
+  const c=character, effect=fatigueEffect(c), bonus=restedBonus(c), status=fatigueStatus(c), sleeping=activeAction?.id==='sleeping';
+  getElement('character-status').textContent='Status: '+[status==='Normal'&&bonus>0?'':status==='Normal'?status:`${status} ${(effect*100).toFixed(0)}%`,bonus>0?`Well Rested −${(bonus*100).toFixed(1)}% stamina`:'' ].filter(Boolean).join(' · ');
+  getElement('dev-toggle').textContent=c.devView?'Dev View':'Player View';getElement('dev-panel').hidden=!c.devView;
+  getElement('dev-fill-bank').hidden=!c.devView;
+  document.querySelector('[data-speed="100"]').hidden=!c.devView;
+  if(c.devView)getElement('dev-panel').textContent=`Developer · Fatigue ${c.fatigue.toFixed(2)} / 36 · Effectiveness ${(effect*100).toFixed(2)}% · Biological factor ${biologicalFactor(c).toFixed(4)} · Activity ${activeAction?.profile.fatigueTag|| (sleeping?'sleeping':'idle')}`;
+  updateProgressionDiagnostics(c);
+  getElement('recovery-value').textContent=c.recoveryThreshold+'%';getElement('sleep-allowance').textContent='Sleep allowance: '+formatDuration(sleepAllowance(c))+(autoSleepWaiting(c)?' · Waiting for '+formatDuration(fullSleep(c))+' allowance for Full Well Rested.':'');
+  const b=getElement('sleep-button');b.textContent=sleeping?'Wake Up':'Sleep';b.disabled=!sleeping&&!!sleepReason(c);b.title=sleeping?'Wake immediately':sleepReason(c);
+  getElement('stop-action').textContent=sleeping?'Wake Up':'Stop';
+  if(sleeping)getElement('time-status').textContent=timeSpeed===0?'Simulation paused':`Sleeping at ${SLEEP_SPEED}× · free`;
+}
+for(const [id,key] of Object.entries({'recovery-activity':'recoveryActivity','recovery-threshold':'recoveryThreshold','sleep-threshold':'sleepThreshold','sleep-mode':'sleepMode','auto-sleep':'autoSleep'}))getElement(id).addEventListener('change',()=>{if(!character||!settleSimulation())return;const el=getElement(id);character[key]=el.type==='checkbox'?el.checked: ['recoveryThreshold','sleepThreshold'].includes(key)?Number(el.value):el.value;saveCharacter(true);updateBiologyUI();});
+getElement('dev-toggle').onclick=()=>{
+  if(!character || !settleSimulation()) return;
+  character.devView=!character.devView;
+  if(!character.devView && timeSpeed===100) setTimeSpeed(character,1);
+  updateTimeDisplay();updateBiologyUI();saveCharacter(true);
+};
+getElement('dev-fill-bank').onclick=()=>{
+  if(!character?.devView || !settleSimulation()) return;
+  accumulateOfflineTime(character,24*3600);
+  addSystemLog(character,'Developer: Time Bank replenished.');
+  updateTimeDisplay();updateBiologyUI();renderSystemLog();saveCharacter(true);
+};
+function sleepPreview(){const h=Number(getElement('sleep-hours').value), seconds=Math.min(h*3600,sleepAllowance(character));getElement('sleep-preview').textContent=seconds>0?`${formatDuration(seconds)} world time · ${(seconds/(WORLD_TIME_SCALE*SLEEP_SPEED)).toFixed(1)} real seconds · no Time Bank cost`:'No sleep available';}
+getElement('sleep-hours').oninput=sleepPreview;
+getElement('sleep-button').onclick=()=>{if(!character||!settleSimulation())return;if(activeAction?.id==='sleeping'){finishSleep(character);saveCharacter(true);updateBiologyUI();return;}if(sleepReason(character))return;getElement('sleep-hours').value=Math.min(fullSleep(character),sleepAllowance(character))/3600;sleepPreview();getElement('sleep-dialog').showModal();};
+getElement('sleep-cancel').onclick=()=>getElement('sleep-dialog').close();
+getElement('sleep-confirm').onclick=()=>{if(settleSimulation()&&beginSleep(character,Number(getElement('sleep-hours').value)*3600)){getElement('sleep-dialog').close();resetSimulationClock();saveCharacter(true);updateBiologyUI();}};
 character = loadCharacter();
 if (character) enterGame();
 
@@ -461,12 +549,14 @@ function gameLoop() {
   }
   updateResources();
   updateActiveAction();
+  updateBiologyUI();
   updateActionButtons();
   updateActionStatistics();
   updateTimeDisplay();
   renderSystemLog();
   renderSkillNotification();
   renderGrowthUI();
+  updateBiologyUI();
 }
 setInterval(gameLoop, GAME_UPDATE_INTERVAL);
 

@@ -5,7 +5,7 @@ const WORLD_TIME_SCALE = 10;
 const WORLD_DAY_SECONDS = 86400;
 const WORLD_START_TIME = 8 * 3600;
 const TIME_BANK_CAPACITY = 24 * 3600;
-const TIME_SPEED_OPTIONS = [0, 1, 2, 5, 10];
+const TIME_SPEED_OPTIONS = [0, 1, 2, 5, 10, 100];
 
 let timeSpeed = 1;
 let lastUpdateTime = performance.now();
@@ -52,7 +52,7 @@ function accumulateOfflineTime(character, offlineSeconds) {
 }
 
 function setTimeSpeed(character, speed) {
-  if (!TIME_SPEED_OPTIONS.includes(speed) || (hasPendingDiscovery(character) || growthBlocked(character))) return false;
+  if ((speed === 100 && !character.devView) || !TIME_SPEED_OPTIONS.includes(speed) || (hasPendingDiscovery(character) || growthBlocked(character))) return false;
   if (speed > 1 && character.timeBank <= 0) return false;
   timeSpeed = speed;
   character.manualPause = speed === 0;
@@ -77,6 +77,7 @@ function updateSimulation(character) {
 
   if (!character || document.hidden || timeSpeed === 0 || (hasPendingDiscovery(character) || growthBlocked(character))) return;
 
+  if (activeAction?.id === "sleeping") { advanceSleep(character, realSeconds * WORLD_TIME_SCALE * SLEEP_SPEED); return; }
   const selectedSpeed = timeSpeed;
   const acceleratedRealSeconds = selectedSpeed > 1
     ? Math.min(realSeconds, character.timeBank / (selectedSpeed - 1)) : 0;
@@ -95,7 +96,7 @@ function updateSimulation(character) {
     addSystemLog(character, 'Time Bank depleted. Normal speed restored.');
   }
 
-  if ((hasPendingDiscovery(character) || growthBlocked(character))) return;
+  if (activeAction?.id === "sleeping" || hasPendingDiscovery(character) || growthBlocked(character)) return;
   const normalRealSeconds = realSeconds - acceleratedRealSeconds;
   if (normalRealSeconds > 0) advanceSimulation(character, normalRealSeconds * WORLD_TIME_SCALE);
 }

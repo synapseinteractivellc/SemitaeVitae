@@ -12,11 +12,16 @@
   <script src="js/time.js" defer></script>
   <script src="js/actions.js" defer></script>
   <script src="js/growth.js" defer></script>
+  <script src="js/biology.js" defer></script>
   <script src="js/game.js" defer></script>
   <script src="js/site.js" defer></script>
+<style>
+#character-status,#dev-panel{margin:.6rem 0;padding:.6rem;border:1px solid #354454;border-radius:5px;overflow-wrap:anywhere}#dev-panel{color:#d5bf55;font-size:.85rem}#game details label{display:block;margin:.5rem 0}#game details select,#game details input[type=range]{max-width:100%}#sleep-dialog input{max-width:100%}#dev-toggle{white-space:nowrap}
+</style>
 </head>
 <body>
   <header class="top">
+    <button id="dev-toggle" hidden type="button">Player View</button>
     <div class="game-brand">
       <a href="index.html">◆ SEMITAE VITAE<small>PATHS UNWRITTEN</small></a>
       <span class="game-version">v0.0.4</span>
@@ -35,6 +40,7 @@
         <button type="button" data-speed="2">2×</button>
         <button type="button" data-speed="5">5×</button>
         <button type="button" data-speed="10">10×</button>
+        <button type="button" data-speed="100" hidden>100×</button>
       </div>
       <span id="time-status" class="muted">Running at 1×</span>
     </div>
@@ -60,6 +66,9 @@
           <p>Human · Age 16</p>
           <p class="red">Red Level 1</p>
           <p>Unclassed</p>
+          <div id="character-status"></div>
+          <aside id="dev-panel" hidden></aside>
+          <button id="dev-fill-bank" type="button" hidden>Add 24hrs to Time Bank</button>
           <nav id="nav" aria-label="Game navigation">
             <button type="button" data-tab="Village">Village</button>
             <button type="button" data-tab="Character">Character</button>
@@ -80,12 +89,20 @@
             <div class="action-timing muted"><span id="action-time">0.0 / 0.0s</span><span id="action-percent">0%</span></div>
             <p id="action-cycles" class="muted">Completed cycles: 0</p>
             <button id="stop-action" type="button" disabled>Stop</button>
-            <label class="rediscovery-control"><input type="checkbox" id="auto-recovery" checked> Auto Recovery</label>
+            <button id="sleep-button" type="button">Sleep</button>
             <p id="action-status" class="muted" role="status"></p>
           </div>
           <hr>
           <p class="eyebrow">RESOURCES</p>
           <div id="resources"></div>
+          <details><summary>Recovery Settings</summary>
+          <label class="rediscovery-control"><input type="checkbox" id="auto-recovery" checked> Automatic stamina recovery</label>
+          <label>Preferred recovery <select id="recovery-activity"><option value="resting">Rest</option><option value="meditation">Meditation</option></select></label>
+          <label>Resume at <output id="recovery-value">100%</output><input id="recovery-threshold" type="range" min="25" max="100" step="5" value="100"></label>
+          <label class="rediscovery-control"><input type="checkbox" id="auto-sleep"> Automatic sleep</label>
+          <label>Sleep at effectiveness <select id="sleep-threshold"><option>90</option><option>80</option><option>70</option><option>60</option><option>50</option><option>25</option><option>10</option></select>%</label>
+          <label>Sleep duration <select id="sleep-mode"><option value="full">Full Well Rested</option><option value="fatigue">Remove fatigue</option></select></label>
+          <p id="sleep-allowance"></p></details>
           <hr>
           <p class="eyebrow">SYSTEM LOG</p>
           <div id="system-log"></div>
@@ -94,6 +111,7 @@
       </div>
     </section>
   </main>
+  <dialog id="sleep-dialog"><h2>Prepare to Sleep</h2><label>World hours <input id="sleep-hours" type="number" min="0.01" step="0.01" value="8"></label><p id="sleep-preview"></p><button id="sleep-confirm" type="button">Sleep</button><button id="sleep-cancel" type="button">Cancel</button></dialog>
   <dialog id="system-notification" aria-labelledby="notification-title">
     <p class="eyebrow">◆ SYSTEM NOTIFICATION ◆</p>
     <h2 id="notification-title">Skill Discovered</h2>
