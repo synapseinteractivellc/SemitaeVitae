@@ -87,6 +87,7 @@ function renderSkills() {
           <p class="eyebrow">SLOT ${slotNumber}</p>
           <div class="skill-heading"><h3>${definition.name}</h3><span class="skill-rarity">${definition.rarity} · Level ${skill.level}</span></div>
           <p>${definition.description}</p><p>XP: <span data-growth-xp="${skill.id}"></span> · Effectiveness budget: <span data-growth-budget="${skill.id}"></span></p><p>${(skill.refinements || []).map(r => `Lv. ${r.level}: ${r.choice}`).join(" · ")}</p>
+          <div data-breakthrough="${skill.id}"></div>
         </article>`;
       }).join('')}
     </div>
@@ -373,6 +374,8 @@ function settleSimulation() {
 }
 
 getElement('content').addEventListener('click', (event) => {
+  const refinement = event.target.closest('[data-refine]');
+  if(refinement){if(settleSimulation() && resolveRefinement(character,refinement.dataset.refine,refinement.dataset.choice)){renderTab('Skills');saveCharacter(true);}return;}
   const allocation = event.target.closest('[data-allocate]');
   if (allocation && settleSimulation() && allocateGrowthPoint(character, allocation.dataset.allocate)) { renderTab('Character'); saveCharacter(true); return; }
   const actionButton = event.target.closest('[data-action]');
@@ -481,9 +484,9 @@ function updateProgressionDiagnostics(c){
     const familiar=skill.familiarity?.[id]??0;
     const multiplier=familiarityMultiplier(id,familiar);
     const base=rate*minutes, xp=growthSkillXP(id,skill.id,minutes,familiar,(1+training)*effect);
-    const required=skillXPRequired(skill.level), blocked=c.pendingRefinements.includes(skill.id);
+    const required=skillXPRequired(skill.level), blocked=skillBlocked(skill);
     skills.push('',`${SKILLS[skill.id].name} · Lv. ${skill.level}`,skill.level>=100?'Mastered':`XP: ${fmt(skill.experience,2)} / ${required}`);
-    if(blocked){skills.push('Awaiting refinement');continue;}
+    if(blocked){skills.push(`Dedication: ${fmt(skill.breakthrough.effort,2)}`,breakthroughReady(c,skill)?'Refinement available':'Breakthrough required');continue;}
     if(skill.level>=100||!rate){skills.push('No XP from current activity');continue;}
     skills.push(`Base XP/cycle: ${fmt(base)}`,`Familiarity: ${fmt(familiar,2)} world min`, `Familiarity multiplier: ${fmt(multiplier,6)}×`, `XP floor: ${fmt(familiarityFloor(id)*100,1)}%`, `Fatigue effectiveness: ${fmt(effect*100,2)}%`, `Training bonus: +${fmt(training*100,2)}%`, `Effective XP/cycle: ${fmt(xp,6)}`, `Cycles to next level at current rate: ${xp>0?Math.ceil(Math.max(0,required-skill.experience)/xp).toLocaleString():'—'}`);
   }
@@ -599,7 +602,7 @@ window.addEventListener('pagehide', () => {
 
 function renderGrowthUI(){
  const tab=document.querySelector('[data-tab][aria-current="true"]')?.dataset.tab; const signature=JSON.stringify([character.attributes,character.freePoints,character.skills.map(s=>s&&[s.level,s.refinements])]); if(signature!==lastGrowthView){lastGrowthView=signature;if(tab==='Skills'||tab==='Character')renderTab(tab); }
- for(const skill of character.skills.filter(Boolean)){const xp=document.querySelector(`[data-growth-xp="${skill.id}"]`);if(xp)xp.textContent=skill.level===100?'Mastered':`${Math.floor(skill.experience)} / ${skillXPRequired(skill.level)}`;const budget=document.querySelector(`[data-growth-budget="${skill.id}"]`);if(budget)budget.textContent=skillBudget(skill).toFixed(2)+'%';}
+ for(const skill of character.skills.filter(Boolean)){const xp=document.querySelector(`[data-growth-xp="${skill.id}"]`);if(xp)xp.textContent=skill.level===100?'Mastered':skillBlocked(skill)?'Blocked':`${Math.floor(skill.experience)} / ${skillXPRequired(skill.level)}`;const budget=document.querySelector(`[data-growth-budget="${skill.id}"]`);if(budget)budget.textContent=skillBudget(skill).toFixed(2)+'%';}
  while (growthToasts.length) {
    let stack = document.getElementById('growth-toast-stack');
    if (!stack) { stack = document.createElement('div'); stack.id = 'growth-toast-stack'; stack.setAttribute('role', 'status'); stack.setAttribute('aria-live', 'polite'); document.body.append(stack); }
@@ -617,5 +620,11 @@ function renderGrowthUI(){
    toast.append(label,title,message,progress); stack.append(toast);
    setTimeout(() => toast.remove(), duration);
  }
- if(growthBlocked(character)&&!hasPendingDiscovery(character)){let d=document.getElementById('refinement-dialog');if(!d){d=document.createElement('dialog');d.id='refinement-dialog';d.addEventListener('cancel',e=>e.preventDefault());document.body.append(d);}if(!d.open){const s=character.skills.find(x=>x?.id===character.pendingRefinements[0]);d.replaceChildren();const h=document.createElement('h2');h.textContent=SKILLS[s.id].name+' — Level '+s.level;d.append(h);for(const choice of refinementOptions(character,s)){const b=document.createElement('button');b.textContent=choice;b.onclick=()=>{resolveRefinement(character,choice);d.close();resetSimulationClock();saveCharacter(true);if(document.querySelector('[data-tab="Skills"]')?.getAttribute('aria-current')==='true')renderTab('Skills');};d.append(b);}saveCharacter(true);d.showModal();}}
+ for(const skill of character.skills.filter(Boolean)){
+   if(skillBlocked(skill))checkBreakthrough(character,skill);
+   const panel=document.querySelector(`[data-breakthrough="${skill.id}"]`);
+   if(!panel)continue;
+   const html=skillBlocked(skill)?`<h4>${breakthroughReady(character,skill)?'Breakthrough available':'Breakthrough required'}</h4>${breakthroughPaths(skill).map(p=>`<p>${evaluateRequirement(character,p.rule,skill)?'✓':'○'} ${p.name}: ${p.rule.type==='dedication'?Math.min(p.rule.min,Math.floor(skill.breakthrough.effort))+' / '+p.rule.min+' effective minutes':p.description}</p>`).join('')}${refinementOptions(character,skill).map(choice=>`<button data-refine="${skill.id}" data-choice="${choice}">${choice}</button>`).join('')}`:'';
+   if(panel.dataset.rendered!==html){panel.innerHTML=html;panel.dataset.rendered=html;}
+ }
 }
