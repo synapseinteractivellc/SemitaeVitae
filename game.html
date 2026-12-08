@@ -17,6 +17,7 @@
   <script src="js/growth.js" defer></script>
   <script src="js/biology.js" defer></script>
   <script src="js/game.js" defer></script>
+  <script src="js/dev-tools.js" defer></script>
   <script src="js/site.js" defer></script>
 <style>
 #character-status,#dev-panel{margin:.6rem 0;padding:.6rem;border:1px solid #354454;border-radius:5px;overflow-wrap:anywhere}#dev-panel{color:#d5bf55;font-size:.85rem}#game details label{display:block;margin:.5rem 0}#game details select,#game details input[type=range]{max-width:100%}#sleep-dialog input{max-width:100%}#dev-toggle{white-space:nowrap}
@@ -65,6 +66,23 @@
       <aside id="dev-sidebar" class="panel" aria-label="Developer diagnostics" hidden>
         <p class="eyebrow">DEVELOPER VIEW</p>
         <button id="dev-fill-bank" type="button" hidden>Add 24hrs to Time Bank</button>
+        <details id="dev-growth-tools"><summary>Progression Test Tools</summary>
+          <p class="muted">Changes are saved. Use a disposable test character.</p>
+          <label>Skill <select id="dev-skill"></select></label>
+          <button type="button" id="dev-acquire">Grant skill</button>
+          <label>Target level <input id="dev-level" type="number" min="1" max="100" value="49" style="width:100%"></label>
+          <button type="button" id="dev-set-level">Set level</button>
+          <button type="button" id="dev-next-xp">Set XP just below next level</button>
+          <label>Dedication <input id="dev-effort" type="number" min="0" step="any" value="599" style="width:100%"></label>
+          <button type="button" id="dev-set-effort">Set dedication</button>
+          <hr>
+          <label>Attribute <select id="dev-attribute"></select></label>
+          <label>Natural increase <input id="dev-natural" type="number" min="0" max="3" value="2" style="width:100%"></label>
+          <button type="button" id="dev-set-natural">Set natural increase</button>
+          <label>Permanent total <input id="dev-total" type="number" min="10" max="10000" value="20" style="width:100%"></label>
+          <button type="button" id="dev-set-total">Set permanent total</button>
+          <p id="dev-growth-status" role="status"></p>
+        </details>
         <div id="dev-panel" hidden></div>
       </aside>
       <div class="layout">
