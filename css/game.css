@@ -165,3 +165,19 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
 #progression-diagnostics summary { cursor: pointer; color: #D8E8F2; font-weight: 600; }
 #progression-diagnostics details > div { font-variant-numeric: tabular-nums; line-height: 1.55; }
 @media (max-width: 1150px) { #game.dev-open { grid-template-columns: minmax(0, 1fr); } #dev-sidebar { position: static; max-height: 45vh; } }
+
+/* Skills */
+details.skill-acquired { display: block; min-width: 0; overflow-wrap: anywhere; }
+.skill-acquired summary { cursor: pointer; list-style: none; }
+.skill-acquired summary::-webkit-details-marker { display: none; }
+.skill-acquired summary::before { content: '+'; float: right; color: #b8d0df; margin-left: .8rem; }
+.skill-acquired[open] summary::before { content: '\2212'; }
+.skill-acquired[open] { border-color: #92b5cb; }
+.skill-description { display: block; margin: .55rem 0; line-height: 1.5; color: var(--muted); }
+.skill-acquired progress { width: 100%; height: .55rem; accent-color: #92b5cb; }
+.skill-acquired h4 { border-top: 1px solid var(--line); padding-top: .85rem; margin: 1rem 0 .45rem; color: #b8d0df; }
+.skill-acquired p, .skill-acquired ul { margin: .35rem 0; padding: 0; line-height: 1.6; font-size: .92rem; }
+.skill-acquired li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; }
+.skill-acquired .current { color: #efd18c; }
+.skill-acquired .complete { color: #94d4a5; }
+.skill-acquired [data-refine] { display: block; width: 100%; white-space: normal; text-align: left; line-height: 1.55; padding: .7rem; margin-top: .5rem; }

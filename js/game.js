@@ -82,13 +82,7 @@ function renderSkills() {
       ${character.skills.map((skill, index) => {
         const slotNumber = String(index + 1).padStart(2, '0');
         if (!skill) return `<article class="tile skill-empty"><span>Slot ${slotNumber}</span><span class="muted">Awaiting discovery</span></article>`;
-        const definition = SKILLS[skill.id];
-        return `<article class="tile skill-acquired">
-          <p class="eyebrow">SLOT ${slotNumber}</p>
-          <div class="skill-heading"><h3>${definition.name}</h3><span class="skill-rarity">${definition.rarity} · Level ${skill.level}</span></div>
-          <p>${definition.description}</p><p>XP: <span data-growth-xp="${skill.id}"></span> · Effectiveness budget: <span data-growth-budget="${skill.id}"></span></p><p>${(skill.refinements || []).map(r => `Lv. ${r.level}: ${r.choice}`).join(" · ")}</p>
-          <div data-breakthrough="${skill.id}"></div>
-        </article>`;
+        return renderSkillCard(skill, slotNumber);
       }).join('')}
     </div>
     <h2>Declined Skill Bank</h2>
@@ -486,6 +480,16 @@ function updateProgressionDiagnostics(c){
     const base=rate*minutes, xp=growthSkillXP(id,skill.id,minutes,familiar,(1+training)*effect);
     const required=skillXPRequired(skill.level), blocked=skillBlocked(skill);
     skills.push('',`${SKILLS[skill.id].name} · Lv. ${skill.level}`,skill.level>=100?'Mastered':`XP: ${fmt(skill.experience,2)} / ${required}`);
+    const effects = skillEffects(skill);
+    skills.push(`Budget ${fmt(effects.budget)} | inherent ${fmt(effects.inherentBudget)} | refinable ${fmt(effects.refinableBudget)}`,
+      'Weights ' + effects.shares.join(' / '), 'Allocation ' + JSON.stringify(effects.specialization));
+    if (blocked) {
+      for (const path of breakthroughPaths(skill)) skills.push(path.name + ' ' + JSON.stringify(path.rule));
+      for (const option of refinementDefinitions(skill.id)) {
+        skills.push(option.name + (option.exceptional ? ' (exceptional)' : '') + ' ' +
+          JSON.stringify(refinementRule(option, skill.level) ?? 'open'));
+      }
+    }
     if(blocked){skills.push(`Dedication: ${fmt(skill.breakthrough.effort,2)}`,breakthroughReady(c,skill)?'Refinement available':'Breakthrough required');continue;}
     if(skill.level>=100||!rate){skills.push('No XP from current activity');continue;}
     skills.push(`Base XP/cycle: ${fmt(base)}`,`Familiarity: ${fmt(familiar,2)} world min`, `Familiarity multiplier: ${fmt(multiplier,6)}×`, `XP floor: ${fmt(familiarityFloor(id)*100,1)}%`, `Fatigue effectiveness: ${fmt(effect*100,2)}%`, `Training bonus: +${fmt(training*100,2)}%`, `Effective XP/cycle: ${fmt(xp,6)}`, `Cycles to next level at current rate: ${xp>0?Math.ceil(Math.max(0,required-skill.experience)/xp).toLocaleString():'—'}`);
@@ -601,8 +605,17 @@ window.addEventListener('pagehide', () => {
 });
 
 function renderGrowthUI(){
- const tab=document.querySelector('[data-tab][aria-current="true"]')?.dataset.tab; const signature=JSON.stringify([character.attributes,character.freePoints,character.skills.map(s=>s&&[s.level,s.refinements])]); if(signature!==lastGrowthView){lastGrowthView=signature;if(tab==='Skills'||tab==='Character')renderTab(tab); }
- for(const skill of character.skills.filter(Boolean)){const xp=document.querySelector(`[data-growth-xp="${skill.id}"]`);if(xp)xp.textContent=skill.level===100?'Mastered':skillBlocked(skill)?'Blocked':`${Math.floor(skill.experience)} / ${skillXPRequired(skill.level)}`;const budget=document.querySelector(`[data-growth-budget="${skill.id}"]`);if(budget)budget.textContent=skillBudget(skill).toFixed(2)+'%';}
+ const tab = document.querySelector('[data-tab][aria-current="true"]')?.dataset.tab;
+ const signature = JSON.stringify([character.attributes, character.freePoints,
+   character.skills.map(skill => skill && [skill.id, skill.level, skill.refinements])]);
+ if (signature !== lastGrowthView) {
+   lastGrowthView = signature;
+   if (tab === 'Skills' || tab === 'Character') renderTab(tab);
+ }
+ for (const skill of character.skills.filter(Boolean)) {
+   if (skillBlocked(skill)) checkBreakthrough(character, skill);
+   if (tab === 'Skills') updateSkillCard(skill);
+ }
  while (growthToasts.length) {
    let stack = document.getElementById('growth-toast-stack');
    if (!stack) { stack = document.createElement('div'); stack.id = 'growth-toast-stack'; stack.setAttribute('role', 'status'); stack.setAttribute('aria-live', 'polite'); document.body.append(stack); }
@@ -619,12 +632,5 @@ function renderGrowthUI(){
    const progress = document.createElement('div'); progress.className = 'toast-countdown'; progress.setAttribute('aria-hidden','true');
    toast.append(label,title,message,progress); stack.append(toast);
    setTimeout(() => toast.remove(), duration);
- }
- for(const skill of character.skills.filter(Boolean)){
-   if(skillBlocked(skill))checkBreakthrough(character,skill);
-   const panel=document.querySelector(`[data-breakthrough="${skill.id}"]`);
-   if(!panel)continue;
-   const html=skillBlocked(skill)?`<h4>${breakthroughReady(character,skill)?'Breakthrough available':'Breakthrough required'}</h4>${breakthroughPaths(skill).map(p=>`<p>${evaluateRequirement(character,p.rule,skill)?'✓':'○'} ${p.name}: ${p.rule.type==='dedication'?Math.min(p.rule.min,Math.floor(skill.breakthrough.effort))+' / '+p.rule.min+' effective minutes':p.description}</p>`).join('')}${refinementOptions(character,skill).map(choice=>`<button data-refine="${skill.id}" data-choice="${choice}">${choice}</button>`).join('')}`:'';
-   if(panel.dataset.rendered!==html){panel.innerHTML=html;panel.dataset.rendered=html;}
  }
 }

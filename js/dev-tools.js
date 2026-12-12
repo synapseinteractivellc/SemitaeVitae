@@ -8,6 +8,7 @@ function devSetSkillLevel(c,s,level){
   delete s.breakthrough;
   c.pendingRefinements=(c.pendingRefinements||[]).filter(id=>id!==s.id);
   s.level=level;s.experience=0;
+  rememberSkill(c,s);
   if(level===50||level===75)beginBreakthrough(c,s);
   return true;
 }

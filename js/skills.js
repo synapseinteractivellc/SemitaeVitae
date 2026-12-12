@@ -153,8 +153,10 @@ function acquireSkill(character, skillId) {
     experience: 0,
     acquiredAt: character.elapsedWorldTime,
     ancestry: [],
+    familiarity: {}, refinements: [],
   };
 
+  rememberSkill(character, character.skills[availableSlot]);
   delete character.discoveryProgress[skillId];
   delete character.declinedSkills[skillId];
 

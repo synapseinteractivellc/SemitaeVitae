@@ -9,27 +9,75 @@ function familiarityMultiplier(id,minutes){return Math.max(familiarityFloor(id),
 function growthEffort(id,name,minutes,modifier){return (GROWTH_RATES[id]?.[name]??0)*minutes*modifier;}
 function growthSkillXP(id,skillId,minutes,familiarity,modifier){return (ACTION_DISCOVERY_RATES[id]?.[skillId]??0)*minutes*familiarityMultiplier(id,familiarity)*modifier;}
 const growthToasts=[];
-function initializeGrowth(c){c.freePoints??=2;c.attributeSources??=Object.fromEntries(Object.keys(c.attributes).map(n=>[n,{innate:10,natural:0,racial:0,class:0,effort:0}]));c.pendingRefinements??=[];for(const s of c.skills.filter(Boolean)){s.familiarity??={};s.refinements??=[];s.experience??=0;if(c.pendingRefinements.includes(s.id)&&!s.breakthrough&&!s.refinements.some(r=>r.level===s.level)){s.breakthrough={level:s.level,effort:0,reachedAt:c.elapsedWorldTime,announced:false};}}}
+function initializeGrowth(c) {
+  c.freePoints ??= 2;
+  c.attributeSources ??= Object.fromEntries(Object.keys(c.attributes).map(name =>
+    [name, { innate: 10, natural: 0, racial: 0, class: 0, effort: 0 }]));
+  c.pendingRefinements ??= [];
+  c.skillHistory ??= {};
+  c.skillEvents ??= [];
+  c.discoveredRefinements ??= {};
+  for (const skill of c.skills.filter(Boolean)) {
+    skill.familiarity ??= {};
+    skill.refinements ??= [];
+    skill.experience ??= 0;
+    if (skill.level === 100) {
+      skill.experience = 0;
+      delete skill.breakthrough;
+    }
+    if ([50, 75].includes(skill.level) && !skill.breakthrough &&
+        !skill.refinements.some(record => record.level === skill.level)) {
+      skill.breakthrough = { level: skill.level, effort: 0, reachedAt: c.elapsedWorldTime, announced: false };
+    }
+    rememberSkill(c, skill);
+  }
+}
 function growthEvent(c,title,message,journal=false){addSystemLog(c,message);growthToasts.push({title,message,journal});if(journal)c.history.push({type:'growth',title,description:message,age:c.age,worldTime:c.elapsedWorldTime});}
 function allocateGrowthPoint(c,n){if(!c.attributeSources[n]||c.freePoints<1)return false;c.freePoints--;c.attributeSources[n].racial++;c.attributes[n]++;growthEvent(c,`${n} +1`,`${n} increased through racial allocation.`,true);return true;}
 function skillXPRequired(level){return Math.ceil(50*Math.pow(level,1.1));}
 function skillBudget(s){const i=SKILL_RARITIES.indexOf(SKILLS[s.id].rarity);return [0,5,15,35,75,150,300,600][i]+s.level*[.1,.2,.35,.65,1.25,2.5,5,10][i];}
-function processGrowth(c,id,seconds,training=0){initializeGrowth(c);const minutes=seconds/60;for(const [n,rate] of Object.entries(GROWTH_RATES[id]||{})){const a=c.attributeSources[n];if(a.natural>=3)continue;a.effort+=growthEffort(id,n,minutes,1+training);while(a.natural<3&&a.effort>=NATURAL_THRESHOLDS[a.natural]){a.effort-=NATURAL_THRESHOLDS[a.natural];a.natural++;c.attributes[n]++;if(a.natural===3)a.maxedAt=c.elapsedWorldTime;growthEvent(c,`${n} +1`,`Your efforts during ${ACTIONS[id].name} increased your ${n} by 1.${a.natural===3?' You feel as though you have reached the limits of what you can naturally achieve in your current form.':''}`,true);}}
-for(const s of c.skills.filter(Boolean)){const rate=ACTION_DISCOVERY_RATES[id]?.[s.id];if(!rate||s.level>=100)continue;const previous=s.familiarity[id]||0;s.familiarity[id]=previous+minutes;if(skillBlocked(s)){accumulateDedication(c,s,minutes,1+training);continue;}s.experience+=growthSkillXP(id,s.id,minutes,previous,1+training);while(s.level<100&&s.experience>=skillXPRequired(s.level)){s.experience-=skillXPRequired(s.level);s.level++;if(s.level===50||s.level===75){beginBreakthrough(c,s);checkBreakthrough(c,s);break;}growthEvent(c,`${SKILLS[s.id].name} Lv. ${s.level}`,`${SKILLS[s.id].name} reached level ${s.level}.`,s.level===100);if(s.level===100)s.experience=0;}}}
-// Contextual efficiency: relevant skills reduce exertion, never global attributes.
-function growthEfficiency(c,id){let bonus=0;for(const s of c.skills.filter(Boolean)){const rate=ACTION_DISCOVERY_RATES[id]?.[s.id];if(rate)bonus+=skillBudget(s)/100*(rate/10)*.5;}return Math.min(.5,bonus);}
+function processGrowth(c, id, seconds, training = 0) {
+  if (!c.attributeSources || !c.skillHistory) initializeGrowth(c);
+  const minutes = seconds / 60;
+  for (const name of Object.keys(GROWTH_RATES[id] || {})) {
+    const source = c.attributeSources[name];
+    if (source.natural >= NATURAL_THRESHOLDS.length) continue;
+    source.effort += growthEffort(id, name, minutes, 1 + training);
+    while (source.natural < NATURAL_THRESHOLDS.length && source.effort >= NATURAL_THRESHOLDS[source.natural]) {
+      source.effort -= NATURAL_THRESHOLDS[source.natural];
+      source.natural++;
+      c.attributes[name]++;
+      const capped = source.natural === NATURAL_THRESHOLDS.length;
+      if (capped) source.maxedAt = c.elapsedWorldTime;
+      const limit = capped ? ' You feel as though you have reached the limits of what you can naturally achieve in your current form.' : '';
+      growthEvent(c, `${name} +1`, `Your efforts during ${ACTIONS[id].name} increased your ${name} by 1.${limit}`, true);
+    }
+  }
 
-// Each skill has its own budget allocation; only relevant effects apply.
-const CONTEXT_EFFECTS={
- basicSwordsmanship:{swordPractice:{training:.6,efficiency:.4}},
- unarmedCombat:{unarmedPractice:{training:.6,efficiency:.4}},
- footwork:{swordPractice:{efficiency:.6},unarmedPractice:{efficiency:.6},running:{efficiency:.6}},
- conditioning:{swordPractice:{efficiency:1},unarmedPractice:{efficiency:1},running:{efficiency:1}},
- running:{running:{efficiency:.6,training:.4}},
- gathering:{gatherBranches:{speed:.7,efficiency:.3}},
- observation:{gatherBranches:{training:.5}},
- meditation:{meditation:{training:.6,recovery:.4}},
- concentration:{meditation:{training:.7},swordPractice:{training:.3},unarmedPractice:{training:.3}},
- manaSense:{}
-};
-function contextualBenefits(c,id){const b={speed:0,efficiency:0,training:0,recovery:0};for(const s of c.skills.filter(Boolean)){for(const [effect,weight] of Object.entries(CONTEXT_EFFECTS[s.id]?.[id]||{}))b[effect]+=skillBudget(s)/100*weight;}return b;}
+  for (const skill of c.skills) {
+    if (!skill || skill.level >= 100 || !ACTION_DISCOVERY_RATES[id]?.[skill.id]) continue;
+    const previous = skill.familiarity[id] || 0;
+    skill.familiarity[id] = previous + minutes;
+    if (skillBlocked(skill)) {
+      accumulateDedication(c, skill, minutes, 1 + training);
+      continue;
+    }
+    skill.experience += growthSkillXP(id, skill.id, minutes, previous, 1 + training);
+    while (skill.level < 100 && skill.experience >= skillXPRequired(skill.level)) {
+      skill.experience -= skillXPRequired(skill.level);
+      skill.level++;
+      rememberSkill(c, skill);
+      if (skill.level === 100) {
+        skill.experience = 0;
+        break;
+      }
+      if (skill.level === 50 || skill.level === 75) {
+        beginBreakthrough(c, skill);
+        checkBreakthrough(c, skill);
+        break;
+      }
+      const name = SKILLS[skill.id].name;
+      growthEvent(c, `${name} Lv. ${skill.level}`, `${name} reached level ${skill.level}.`);
+    }
+  }
+}

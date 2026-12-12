@@ -19,7 +19,27 @@ registerRequirement('attribute', (c,r) => {
 registerRequirement('skillLevel',(c,r)=>c.skills.some(s=>s?.id===r.skillId && meetsMinimum(s.level,r.min)));
 registerRequirement('dedication',(c,r,s)=>meetsMinimum(s?.breakthrough?.effort,r.min));
 registerRequirement('activityCount',(c,r)=>meetsMinimum(c.actionStatistics?.[r.activityId]?.completedCycles,r.min));
-registerRequirement('refinement',(c,r,s)=>!!s?.refinements?.some(x=>x.choice===r.choice && (!r.level || x.level===r.level)));
+function matchesRefinement(records, rule) {
+  return !!rule.choice && !!records?.some(record => record.choice === rule.choice &&
+    (rule.level === undefined || rule.level === record.level));
+}
+registerRequirement('skill', (c, rule) => hasSkill(c, rule.skillId));
+registerRequirement('refinement', (c, rule, skill) => {
+  const current = rule.skillId ? c.skills.find(item => item?.id === rule.skillId) : skill;
+  return c.skills.includes(current) && matchesRefinement(current?.refinements, rule);
+});
+registerRequirement('highestSkillLevel', (c, rule) =>
+  meetsMinimum(c.skillHistory?.[rule.skillId]?.highestLevel, rule.min));
+registerRequirement('mastery', (c, rule) => !!c.skillHistory?.[rule.skillId]?.mastery);
+registerRequirement('historicalRefinement', (c, rule) =>
+  matchesRefinement(c.skillHistory?.[rule.skillId]?.refinements, rule));
+// Future events identify their recipe, inputs and result. No events are generated here.
+for (const type of ['merger', 'evolution']) {
+  registerRequirement(type, (c, rule) => !!c.skillEvents?.some(event => event.type === type &&
+    (rule.recipeId === undefined || event.recipeId === rule.recipeId) &&
+    (rule.inputId === undefined || event.inputIds?.includes(rule.inputId)) &&
+    (rule.resultId === undefined || event.resultId === rule.resultId)));
+}
 const allRequirements=(...rules)=>({type:'all',rules});
 const anyRequirement=(...rules)=>({type:'any',rules});
 const attributeInsight=(attribute,natural,min)=>anyRequirement({type:'natural',attribute,min:natural},{type:'attribute',attribute,min});

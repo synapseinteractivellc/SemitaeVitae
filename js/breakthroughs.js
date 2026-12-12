@@ -1,10 +1,27 @@
 'use strict';
 // Higher rarities intentionally have no default until their tuning is approved.
 const DEDICATION_REQUIREMENTS={Common:{50:600,75:1800}};
-const BREAKTHROUGH_INSIGHTS={basicSwordsmanship:{
-  50:[{name:'Physical Insight',description:'Strength and Reaction: natural +2 or permanent 20 each.',rule:allRequirements(attributeInsight('Strength',2,20),attributeInsight('Reaction',2,20))},{name:'Complementary Insight',description:'Footwork level 25.',rule:{type:'skillLevel',skillId:'footwork',min:25}}],
-  75:[{name:'Physical Insight',description:'Strength and Reaction: natural +3 or permanent 30 each.',rule:allRequirements(attributeInsight('Strength',3,30),attributeInsight('Reaction',3,30))},{name:'Complementary Insight',description:'Footwork level 50.',rule:{type:'skillLevel',skillId:'footwork',min:50}}]
-}};
+function swordInsights(natural, permanent, footwork, physicalHint, movementHint) {
+  return [
+    {
+      name: 'Physical Insight', hint: physicalHint,
+      rule: allRequirements(attributeInsight('Strength', natural, permanent),
+        attributeInsight('Reaction', natural, permanent)),
+    },
+    {
+      name: 'Complementary Insight', hint: movementHint,
+      rule: { type: 'skillLevel', skillId: 'footwork', min: footwork },
+    },
+  ];
+}
+const BREAKTHROUGH_INSIGHTS = {
+  basicSwordsmanship: {
+    50: swordInsights(2, 20, 25, 'Develop the strength to strike and the reflexes to respond.',
+      'A steady blade begins with sure footing.'),
+    75: swordInsights(3, 30, 50, 'Push your strength and reflexes to greater heights.',
+      'Seek a deeper command of your footwork.'),
+  },
+};
 function breakthroughPaths(s) {
   const min=DEDICATION_REQUIREMENTS[SKILLS[s.id].rarity]?.[s.level];
   return [...(min===undefined?[]:[{name:'Dedication',description:`${min} effective training minutes`,rule:{type:'dedication',min}}]),...(BREAKTHROUGH_INSIGHTS[s.id]?.[s.level]||[])];
