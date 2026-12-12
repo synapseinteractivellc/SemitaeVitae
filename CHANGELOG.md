@@ -1,5 +1,56 @@
 # Changelog
 
+## v0.0.5 — Growth (2026-12-12)
+
+*Power is earned through effort and experience.*
+
+Growth introduces meaningful character development beyond skill discovery. Through practice, discipline and understanding, characters can improve their abilities, overcome limitations and begin shaping their individual paths through the System.
+
+### Skill progression
+
+- Added skill experience and leveling from level 1 through 100.
+- Introduced rarity-based effectiveness scaling and contextual skill benefits.
+- Added activity familiarity and diminishing experience returns.
+- Introduced skill breakthroughs at levels 50 and 75.
+- Added multiple breakthrough qualification paths through dedication, attributes and complementary skills.
+
+### Refinement and mastery
+
+- Introduced hybrid skill refinements, allowing characters to specialize without sacrificing fundamental proficiency.
+- Added protected inherent benefits and configurable specialization effects.
+- Added permanent skill mastery records at level 100.
+- Established historical qualification support for future mergers, evolutions and class opportunities.
+
+### Character development
+
+- Added natural attribute growth through relevant activities.
+- Added attribute point allocation and separate tracking of permanent attribute sources.
+- Introduced racial-tier natural growth limits.
+
+### Fatigue and recovery
+
+- Added biological fatigue and activity-dependent effectiveness.
+- Introduced sleeping and the Well Rested benefit.
+- Added configurable automatic stamina recovery and automatic sleep.
+- Integrated recovery mechanics with world time and time acceleration.
+
+### Interface and development tools
+
+- Added collapsible skill cards with detailed benefits, specialization and progression milestones.
+- Added breakthrough progress displays and contextual qualification hints.
+- Expanded developer diagnostics and progression testing tools.
+- Extended System notifications and Journal milestones.
+
+### Looking ahead
+
+Growth establishes the foundation for v0.0.6 — Synergy, which will introduce skill mergers and evolutions.
+
+Advanced training activities, combat, crafting, gathering expansion and comprehensive progression balancing remain planned for future releases.
+
+**Skill level determines proficiency. Refinement determines expression. Mastery determines opportunity.**
+
+*Your path remains unwritten.*
+
 ## v0.0.4 — Discovery (2026-12-04)
 
 - Added ten Common skills, stable skill IDs and hidden duration-weighted discovery progress.
