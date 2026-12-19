@@ -68,11 +68,11 @@ async function checkVillageAndSave(browser) {
     strength: character.attributes.Strength,
     effort: character.attributeSources.Strength.effort,
     points: character.freePoints,
-    session: activeAction,
+    session: [activeAction.id, activeAction.offeringId, activeAction.completedCycles, activeAction.elapsed],
   }));
   assert.deepEqual(state, {
     paused: true, rediscovery: false, cycles: 10, gate: 599.75, familiarity: 1,
-    xp: 6, strength: 11, effort: 11, points: 1, session: null,
+    xp: 6, strength: 11, effort: 11, points: 1, session: ['swordPractice', 'swordPractice', 10, 0],
   });
   assert.deepEqual(errors, []);
   await page.close();

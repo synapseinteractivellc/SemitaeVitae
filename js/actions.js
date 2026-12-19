@@ -66,7 +66,13 @@ function resumeAction(c) {
 
 function regenerateStamina(c,seconds,exertion){c.resources.Stamina=Math.min(MAX_STAMINA,c.resources.Stamina+STAMINA_RECOVERY[exertion]*seconds/60);}
 function getActionStatistics(c,id){c.actionStatistics??={};return c.actionStatistics[id]??={completedCycles:0,totalWorldSeconds:0};}
-function recordActionCompletion(c,id){getActionStatistics(c,id).completedCycles++;if(!c.history.some(e=>e.type==='firstSteps'))c.history.push({type:'firstSteps',age:c.age,worldTime:c.elapsedWorldTime,actionId:id});}
+function recordActionCompletion(c, id) {
+  getActionStatistics(c, id).completedCycles++;
+  if (!c.firstSteps) {
+    c.firstSteps = { age: c.age, worldTime: c.elapsedWorldTime, actionId: id };
+    c.history.push({ type: 'firstSteps', ...c.firstSteps });
+  }
+}
 
 function advanceSimulation(c, seconds) {
   if (!c || seconds <= 0 || hasPendingDiscovery(c) || growthBlocked(c)) return 0;

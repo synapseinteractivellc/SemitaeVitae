@@ -15,12 +15,7 @@ const scripts = [...read('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
 const setup = `
 globalThis.document = { hidden: false };
 function fixture(ids = []) {
-  const names = 'Vitality Endurance Strength Agility Perception Reaction Resistance Willpower Intelligence Wisdom Control Focus';
-  const c = {
-    age: 16, raceTier: 'Red', attributes: Object.fromEntries(names.split(' ').map(key => [key, 10])),
-    resources: { Health: 110, Stamina: 100, Mana: 80 },
-    elapsedWorldTime: 0, actionStatistics: {}, systemLog: [], history: [{type:'awakening'}],
-  };
+  const c = createCharacter('Tester');
   initializeTime(c);
   initializeSkills(c);
   initializeGrowth(c);

@@ -1,59 +1,76 @@
 'use strict';
 
-// Keep the existing save key so earlier characters remain available.
-const SAVE_KEY = 'semitae-vitae.growth.v1';
 const LOCK_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
 const getElement = (id) => document.getElementById(id);
-const ATTRIBUTE_GROUPS = {
-  Physical: ['Vitality', 'Endurance', 'Strength', 'Agility', 'Perception', 'Reaction'],
-  Mental: ['Resistance', 'Willpower', 'Intelligence', 'Wisdom', 'Control', 'Focus'],
-};
-const RESOURCE_DEFINITIONS = {
-  Health: { maximum: 110, color: '#d87575' },
-  Stamina: { maximum: MAX_STAMINA, color: '#82bc91' },
-  Mana: { maximum: 80, color: '#7ca9df' },
-};
 let character = null;
 let lastHistoryLength = 0;
 let lastRenderedLog = '';
 let lastGrowthView = '';
 
-function validName(name) {
-  return typeof name === 'string' && name.length >= 1 && name.length <= 32
-    && /^[\p{L}\p{M}][\p{L}\p{M} '\-]*$/u.test(name);
-}
+// A failed read must never look like an empty slot to autosave.
+let lastStoredSave;
+let blockedSave = false;
 
 function saveCharacter(silent = false) {
-  if (!character) return false;
+  if (!character || blockedSave) return false;
   try {
-    character.lastSavedAt = Date.now();
-    localStorage.setItem(SAVE_KEY, JSON.stringify(character));
+    const now = Date.now();
+    const raw = encodeSave(character, now);
+    if (localStorage.getItem(SAVE_KEY) !== lastStoredSave) {
+      getElement('save-status').textContent = 'The local save changed in another tab. Reload before continuing.';
+      return false;
+    }
+    localStorage.setItem(SAVE_KEY, raw);
+    lastStoredSave = raw;
+    character.lastSavedAt = now;
     if (!silent) getElement('save-status').textContent = 'Character saved locally.';
     return true;
-  } catch {
-    getElement('save-status').textContent = 'Local saving unavailable. Keep this page open.';
+  } catch (error) {
+    console.warn('Save failed', error);
+    getElement('save-status').textContent = 'Save failed. Previous save unchanged. Keep this page open.';
     return false;
   }
 }
 
 function loadCharacter() {
+  const notice = getElement('save-notice');
   try {
-    const data = JSON.parse(localStorage.getItem(SAVE_KEY));
-    return data?.schema === 1 && validName(data.name) ? data : null;
-  } catch { return null; }
+    lastStoredSave = localStorage.getItem(SAVE_KEY);
+    if (lastStoredSave !== null) return decodeSave(lastStoredSave);
+    if (localStorage.getItem(PREVIOUS_SAVE_KEY) !== null) {
+      notice.hidden = false;
+      notice.textContent = 'Foundations uses a new save format. Your earlier Growth save remains untouched. Create a new test character here.';
+    }
+  } catch (error) {
+    blockedSave = true;
+    getElement('name-form').hidden = true;
+    notice.hidden = false;
+    if (typeof lastStoredSave === 'string') {
+      notice.textContent = (error.message === 'Incompatible save version'
+        ? 'This save uses an incompatible version.' : 'This save is damaged or references unavailable content.') +
+        ' It has been left untouched. Reload to retry or delete it to start over.';
+      getElement('discard-save').hidden = false;
+    } else {
+      notice.textContent = 'Local storage is unavailable. Allow local storage and reload to try again.';
+    }
+  }
+  return null;
 }
 
-function createCharacter(name) {
-  const attributeNames = Object.values(ATTRIBUTE_GROUPS).flat();
-  return {
-    schema: 1, name, age: 16, race: 'Human', raceTier: 'Red', raceLevel: 1, class: null,
-    attributes: Object.fromEntries(attributeNames.map((name) => [name, 10])),
-    skills: Array(10).fill(null), discoveryProgress: {}, declinedSkills: {}, pendingDiscoveries: [],
-    resources: { Health: 110, Stamina: 100, Mana: 80 },
-    elapsedWorldTime: 0, timeBank: 0, manualPause: false, lastSavedAt: Date.now(),
-    actionStatistics: {}, systemLog: [], history: [{ type: 'awakening', age: 16, worldTime: 0 }],
-  };
+function clearLocalSave() {
+  try {
+    if (localStorage.getItem(SAVE_KEY) !== lastStoredSave) return false;
+    localStorage.removeItem(SAVE_KEY);
+    lastStoredSave = null;
+    return true;
+  } catch { return false; }
 }
+
+getElement('discard-save').onclick = () => {
+  if (!blockedSave || !confirm('Permanently delete the unreadable Foundations save?')) return;
+  if (clearLocalSave()) window.location.reload();
+  else getElement('save-notice').textContent = 'Save could not be deleted. Reload to check its current state.';
+};
 
 // Full-width skill cards leave room for future effects and experience bars.
 function renderSkills() {
@@ -278,13 +295,14 @@ function resolveSkillNotification(accept) {
   renderSkillNotification();
 }
 
-function enterGame() {
+function enterGame(session = null) {
   character.actionStatistics ??= {};
   character.systemLog ??= [];
   initializeTime(character);
   initializeSkills(character);
   initializeGrowth(character);
   initializeBiology(character);
+  applySession(session);
   syncBiologyControls();
   character.autoRecovery ??= true;
   getElement("auto-recovery").checked = character.autoRecovery;
@@ -301,20 +319,22 @@ function enterGame() {
   restoreOfflineTime();
   lastRenderedLog = '';
   lastHistoryLength = character.history.length;
-  stopAction();
   resetSimulationClock();
   renderResources();
   updateActiveAction();
   updateTimeDisplay();
   renderSystemLog();
   document.querySelector('[data-tab="Village"]').textContent = WORLD.location(STARTING_LOCATION).name;
+  const locationId = character.locationId;
   renderTab('Village');
+  if (locationId !== STARTING_LOCATION) renderLocation(locationId);
   saveCharacter(true);
   renderSkillNotification();
 }
 
 getElement('name-form').addEventListener('submit', (event) => {
   event.preventDefault();
+  if (blockedSave) return;
   const name = getElement('name').value.trim();
   if (!validName(name)) {
     getElement('error').textContent = 'Use 1–32 letters, spaces, apostrophes or hyphens, beginning with a letter.';
@@ -357,6 +377,7 @@ function offeringTile(offering) {
 function renderLocation(id) {
   const place = WORLD.location(id);
   if (!locationAvailable(character, place)) return;
+  character.locationId = id;
   const parent = WORLD.location(place.data.parent?.id);
   const children = WORLD.children(id);
   const offerings = place.data.offerings;
@@ -443,9 +464,8 @@ getElement('save').onclick = () => {
 
 getElement('reset').onclick = () => {
   if (!confirm('Permanently delete this local character?')) return;
-  try { localStorage.removeItem(SAVE_KEY); }
-  catch { getElement('save-status').textContent = 'Unable to delete local save.'; return; }
-  stopAction();
+  if (!clearLocalSave()) { getElement('save-status').textContent = 'Unable to delete local save. Reload to retry.'; return; }
+  applySession(null);
   resetSimulationClock();
   character = null;
   timeSpeed = 1;
@@ -563,8 +583,14 @@ getElement('sleep-hours').oninput=sleepPreview;
 getElement('sleep-button').onclick=()=>{if(!character||!settleSimulation())return;if(activeAction?.id==='sleeping'){finishSleep(character);saveCharacter(true);updateBiologyUI();return;}if(sleepReason(character))return;getElement('sleep-hours').value=Math.min(fullSleep(character),sleepAllowance(character))/3600;sleepPreview();getElement('sleep-dialog').showModal();};
 getElement('sleep-cancel').onclick=()=>getElement('sleep-dialog').close();
 getElement('sleep-confirm').onclick=()=>{if(settleSimulation()&&beginSleep(character,Number(getElement('sleep-hours').value)*3600)){getElement('sleep-dialog').close();resetSimulationClock();saveCharacter(true);updateBiologyUI();}};
-character = loadCharacter();
-if (character) enterGame();
+function startGame() {
+  const saved = loadCharacter();
+  if (saved) {
+    character = saved.character;
+    enterGame(saved.session);
+  }
+}
+startGame();
 
 function gameLoop() {
   updateSimulation(character);

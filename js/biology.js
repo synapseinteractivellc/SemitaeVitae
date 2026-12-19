@@ -197,6 +197,13 @@ function sleepReason(character) {
   return '';
 }
 
+function sleepSession(duration, elapsed = 0) {
+  return {
+    id: 'sleeping', elapsed, completedCycles: 0,
+    profile: { name: 'Sleeping', location: 'Recovery', duration, staminaCost: 0, recoveryRate: 4 }
+  };
+}
+
 function beginSleep(character, requestedSeconds) {
   if (
     sleepReason(character) ||
@@ -215,18 +222,7 @@ function beginSleep(character, requestedSeconds) {
     suspended: suspendedAction
   };
 
-  activeAction = {
-    id: 'sleeping',
-    elapsed: 0,
-    completedCycles: 0,
-    profile: {
-      name: 'Sleeping',
-      location: 'Recovery',
-      duration,
-      staminaCost: 0,
-      recoveryRate: 4
-    }
-  };
+  activeAction = sleepSession(duration);
 
   suspendedAction = null;
   actionStatus = 'Sleeping · no Time Bank cost';

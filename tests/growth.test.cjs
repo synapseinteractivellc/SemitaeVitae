@@ -129,8 +129,9 @@ scenario('earned breakthroughs, independent XP, familiarity, mastery and archive
   assert.ok(!evaluateRequirement(saved, { type: 'evolution', inputId: 'running' }));
 });
 
-scenario('legacy mastery retains original time and produces no new notification', () => {
-  const c = { history: [{ type: 'growth', title: 'Running Lv. 100', worldTime: 1, age: 16 }],
+scenario('archived mastery retains original time and produces no new notification despite conflicting Journal text', () => {
+  const c = { history: [{ type: 'growth', title: 'Running Lv. 100', worldTime: 40, age: 16 }],
+    skillHistory: { running: { highestLevel: 100, refinements: [], mastery: { worldTime: 1 } } },
     attributes: {}, skills: [{ id: 'running', level: 100 }], elapsedWorldTime: 50 };
   initializeGrowth(c);
   assert.equal(c.skillHistory.running.mastery.worldTime, 1);

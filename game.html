@@ -22,6 +22,8 @@
   <script src="js/skill-cards.js" defer></script>
   <script src="js/growth.js" defer></script>
   <script src="js/biology.js" defer></script>
+  <script src="js/character.js" defer></script>
+  <script src="js/persistence.js" defer></script>
   <script src="js/game.js" defer></script>
   <script src="js/dev-tools.js" defer></script>
   <script src="js/site.js" defer></script>
@@ -61,6 +63,8 @@
       <h1>Awakening</h1>
       <p>Sixteen years have passed since your birth. Today, the System recognizes your potential.</p>
       <p>A new consciousness has been recognized.<br>System integration complete. Please identify yourself.</p>
+      <p id="save-notice" role="alert" hidden></p>
+      <button id="discard-save" type="button" hidden>Delete unreadable save</button>
       <form id="name-form">
         <label for="name">Character name</label>
         <input id="name" required maxlength="32" autocomplete="off" placeholder="Enter your name">
