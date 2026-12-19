@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "exampleAnnex",
+      "name": "Practice Annex",
+      "status": "active",
+      "data": {
+        "description": "Isolated authoring example.",
+        "available": true,
+        "order": 100,
+        "parent": { "type": "location", "id": "gwendon" },
+        "offerings": [
+          {
+            "id": "annexLaps",
+            "activity": { "type": "activity", "id": "running" },
+            "overrides": {
+              "durationSeconds": 60,
+              "staminaCost": 1,
+              "contributions": [
+                { "skill": { "type": "skill", "id": "running" }, "discovery": 0, "experience": 7 },
+                { "skill": { "type": "skill", "id": "footwork" }, "discovery": 3, "experience": 0 }
+              ]
+            }
+          },
+          { "id": "annexDefault", "activity": { "type": "activity", "id": "running" } }
+        ]
+      }
+    }
+  ]
+}

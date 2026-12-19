@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "gwendon",
+      "status": "active",
+      "name": "Gwendon",
+      "data": {
+        "description": "The village is familiar, yet today you see it through new eyes.",
+        "parent": null,
+        "available": true,
+        "order": 0,
+        "offerings": []
+      }
+    }
+  ]
+}

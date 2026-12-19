@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "villageSquare",
+      "status": "active",
+      "name": "Village Square",
+      "data": {
+        "description": "Meet the villagers and learn about the System.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 10,
+        "offerings": []
+      }
+    },
+    {
+      "id": "trainingYard",
+      "status": "active",
+      "name": "Training Yard",
+      "data": {
+        "description": "Practice and martial training.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 20,
+        "offerings": [
+          {
+            "id": "swordPractice",
+            "activity": { "type": "activity", "id": "swordPractice" }
+          },
+          {
+            "id": "unarmedPractice",
+            "activity": { "type": "activity", "id": "unarmedPractice" }
+          },
+          {
+            "id": "running",
+            "activity": { "type": "activity", "id": "running" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "woodlands",
+      "status": "active",
+      "name": "Woodlands",
+      "data": {
+        "description": "Gathering and exploration.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 30,
+        "offerings": [
+          {
+            "id": "gatherBranches",
+            "activity": { "type": "activity", "id": "gatherBranches" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "generalStore",
+      "status": "active",
+      "name": "General Store",
+      "data": {
+        "description": "Tools and supplies.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 40,
+        "offerings": []
+      }
+    },
+    {
+      "id": "yourHome",
+      "status": "active",
+      "name": "Your Home",
+      "data": {
+        "description": "Rest and reflection.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 50,
+        "offerings": [
+          {
+            "id": "meditation",
+            "activity": { "type": "activity", "id": "meditation" }
+          },
+          {
+            "id": "resting",
+            "activity": { "type": "activity", "id": "resting" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "library",
+      "status": "active",
+      "name": "Library",
+      "data": {
+        "description": "Study and knowledge.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": false,
+        "order": 60,
+        "offerings": []
+      }
+    },
+    {
+      "id": "blacksmith",
+      "status": "active",
+      "name": "Blacksmith",
+      "data": {
+        "description": "Metalworking and repairs.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": false,
+        "order": 70,
+        "offerings": []
+      }
+    },
+    {
+      "id": "herbalist",
+      "status": "active",
+      "name": "Herbalist",
+      "data": {
+        "description": "Herbs and remedies.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": false,
+        "order": 80,
+        "offerings": []
+      }
+    },
+    {
+      "id": "outskirts",
+      "status": "active",
+      "name": "Outskirts",
+      "data": {
+        "description": "Adventure beyond the village.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": false,
+        "order": 90,
+        "offerings": []
+      }
+    }
+  ]
+}

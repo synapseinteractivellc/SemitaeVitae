@@ -139,35 +139,64 @@
         "requirement": { "$ref": "#/definitions/rule" }
       }
     },
+    "description": { "type": "string", "pattern": "\\S" },
+    "duration": { "type": "number", "exclusiveMinimum": 0 },
+    "cost": { "type": "number", "minimum": 0 },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["skill", "discovery", "experience"],
+        "properties": {
+          "skill": { "$ref": "#/definitions/reference" },
+          "discovery": { "type": "number", "minimum": 0 },
+          "experience": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
     "activity": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["durationSeconds", "staminaCost", "contributions"],
+      "required": ["description", "durationSeconds", "staminaCost", "exertion", "fatigueTag", "familiarityFloor", "contributions", "attributeEffort"],
       "properties": {
         "tags": { "$ref": "#/definitions/ids" },
         "requirement": { "$ref": "#/definitions/rule" },
-        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 },
-        "staminaCost": { "type": "number", "minimum": 0 },
-        "contributions": {
+        "description": { "$ref": "#/definitions/description" },
+        "durationSeconds": { "$ref": "#/definitions/duration" },
+        "staminaCost": { "$ref": "#/definitions/cost" },
+        "exertion": { "enum": ["strenuous", "light", "resting"] },
+        "fatigueTag": { "enum": ["strenuous", "light", "meditation", "resting"] },
+        "familiarityFloor": { "type": "number", "minimum": 0, "maximum": 1 },
+        "contributions": { "$ref": "#/definitions/contributions" },
+        "attributeEffort": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["skill", "discovery", "experience"],
+            "type": "object", "additionalProperties": false,
+            "required": ["attribute", "perMinute"],
             "properties": {
-              "skill": { "$ref": "#/definitions/reference" },
-              "discovery": { "type": "number", "minimum": 0 },
-              "experience": { "type": "number", "minimum": 0 }
+              "attribute": { "$ref": "#/definitions/recordId" },
+              "perMinute": { "type": "number", "minimum": 0 }
             }
           }
         }
       }
     },
+    "overrides": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": {
+        "durationSeconds": { "$ref": "#/definitions/duration" },
+        "staminaCost": { "$ref": "#/definitions/cost" },
+        "contributions": { "$ref": "#/definitions/contributions" }
+      }
+    },
     "location": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["parent", "offerings"],
+      "required": ["description", "available", "order", "parent", "offerings"],
       "properties": {
+        "description": { "$ref": "#/definitions/description" },
+        "available": { "type": "boolean" },
+        "order": { "type": "integer", "minimum": 0 },
         "tags": { "$ref": "#/definitions/ids" },
         "requirement": { "$ref": "#/definitions/rule" },
         "parent": { "anyOf": [{ "type": "null" }, { "$ref": "#/definitions/reference" }] },
@@ -179,7 +208,8 @@
             "required": ["id", "activity"],
             "properties": {
               "id": { "$ref": "#/definitions/id" },
-              "activity": { "$ref": "#/definitions/reference" }
+              "activity": { "$ref": "#/definitions/reference" },
+              "overrides": { "$ref": "#/definitions/overrides" }
             }
           }
         }

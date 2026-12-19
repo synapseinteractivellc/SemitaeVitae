@@ -55,19 +55,6 @@ function createCharacter(name) {
   };
 }
 
-// Entries after index 4 are locked for now.
-const LOCATIONS = [
-  ['Village Square', 'Meet the villagers and learn about the System.'],
-  ['Training Yard', 'Practice and martial training.'],
-  ['Woodlands', 'Gathering and exploration.'],
-  ['General Store', 'Tools and supplies.'],
-  ['Your Home', 'Rest and reflection.'],
-  ['Library', 'Study and knowledge.'],
-  ['Blacksmith', 'Metalworking and repairs.'],
-  ['Herbalist', 'Herbs and remedies.'],
-  ['Outskirts', 'Adventure beyond the village.'],
-];
-
 // Full-width skill cards leave room for future effects and experience bars.
 function renderSkills() {
   const occupied = getOccupiedSkillSlots(character);
@@ -111,13 +98,8 @@ function renderTab(tab) {
   let html = '';
   switch (tab) {
     case 'Village':
-      html = `<p class="eyebrow">YOUR JOURNEY BEGINS</p><h1>Starting Village</h1>
-        <p>The village is familiar, yet today you see it through new eyes.</p>
-        <div class="tiles">${LOCATIONS.map(([name, description], index) => `
-          <article class="tile"><h3>${name}</h3><p>${description}</p>
-            <button data-location="${index}" ${index >= 5 ? 'disabled title="Not yet available" aria-label="Not yet available"' : ''}>${index >= 5 ? LOCK_ICON : 'Visit'}</button>
-          </article>`).join('')}</div>`;
-      break;
+      renderLocation(STARTING_LOCATION);
+      return;
     case 'Character':
       html = `<h1>Attributes</h1><p class="muted">Free attribute points: ${character.freePoints}</p>
         <div class="attributes">${Object.entries(ATTRIBUTE_GROUPS).map(([groupName, attributes]) => `
@@ -141,7 +123,7 @@ function renderTab(tab) {
           }
           if (entry.type === 'growth') milestone = entry;
           if (!milestone) return '';
-          return `<article class="tile journal-entry"><p class="eyebrow">AGE ${entry.age} · ${formatWorldTime(entry.worldTime ?? 0)}</p><h3>${milestone.title}</h3><p>${milestone.description}</p></article>`;
+          return `<article class="tile journal-entry"><p class="eyebrow">AGE ${entry.age} · ${formatWorldTime(entry.worldTime ?? 0)}</p><h3>${milestone.title}</h3><p>${escapeContent(milestone.description)}</p></article>`;
         }).join('')}</div>`;
       break;
   }
@@ -192,12 +174,12 @@ function updateActiveAction() {
 
 function updateActionButtons() {
   document.querySelectorAll('[data-action]').forEach((button) => {
-    const actionId = button.dataset.action;
-    const isActive = activeAction?.id === actionId;
-    const canPerform = activeAction?.id!=="sleeping" && canPerformAction(character, ACTIONS[actionId]);
+    const action = WORLD.offering(button.dataset.offering);
+    const isActive = activeAction?.offeringId === action.offeringId;
+    const canPerform = activeAction?.id !== 'sleeping' && canPerformAction(character, action);
     button.textContent = isActive ? 'Active' : 'Begin';
     button.disabled = isActive || !canPerform;
-    button.title = !canPerform && !isActive ? 'Insufficient stamina' : '';
+    button.title = !offeringAvailable(character, action) ? 'Not yet available' : !canPerform && !isActive ? 'Insufficient stamina' : '';
   });
 }
 
@@ -210,13 +192,17 @@ function updateActionStatistics() {
 }
 
 function updateActionDurations() {
-  document.querySelectorAll("[data-action-cost]").forEach(el=>{const id=el.dataset.actionCost;el.textContent=(activeAction?.id===id?activeAction.profile:actionProfile(character,id)).staminaCost.toFixed(2)+" SP";});
-  document.querySelectorAll("[data-action-benefits]").forEach(el=>{const b=contextualBenefits(character,el.dataset.actionBenefits);el.textContent=Object.entries(b).filter(([,v])=>v>0).map(([k,v])=>`${k}: +${(v*100).toFixed(2)}%`).join(" · ");});
-  document.querySelectorAll('[data-action-duration]').forEach((element) => {
-    const action = activeAction?.id === element.dataset.actionDuration ? activeAction.profile : actionProfile(character, element.dataset.actionDuration);
-    const duration = action.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed();
-    element.textContent = `${Number(duration.toFixed(2))}s`;
-  });
+  for (const button of document.querySelectorAll('[data-offering]')) {
+    const { action: id, offering } = button.dataset;
+    const tile = button.closest('.action-tile');
+    const profile = activeAction?.offeringId === offering ? activeAction.profile : actionProfile(character, id, offering);
+    tile.querySelector('[data-action-cost]').textContent = profile.staminaCost.toFixed(2) + ' SP';
+    const duration = profile.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed();
+    tile.querySelector('[data-action-duration]').textContent = Number(duration.toFixed(2)) + 's';
+    tile.querySelector('[data-action-benefits]').textContent = Object.entries(contextualBenefits(character, id))
+      .filter(([, value]) => value > 0)
+      .map(([key, value]) => `${key}: +${(value * 100).toFixed(2)}%`).join(' · ');
+  }
 }
 
 function renderSystemLog() {
@@ -321,6 +307,7 @@ function enterGame() {
   updateActiveAction();
   updateTimeDisplay();
   renderSystemLog();
+  document.querySelector('[data-tab="Village"]').textContent = WORLD.location(STARTING_LOCATION).name;
   renderTab('Village');
   saveCharacter(true);
   renderSkillNotification();
@@ -342,17 +329,47 @@ getElement('nav').addEventListener('click', (event) => {
   if (event.target.dataset.tab) renderTab(event.target.dataset.tab);
 });
 
-function renderLocation(locationIndex) {
-  const [name, description] = LOCATIONS[locationIndex];
-  const availableActions = getLocationActions(name);
-  getElement('content').innerHTML = `<p class="eyebrow">STARTING VILLAGE</p><h1>${name}</h1><p>${description}</p>
-    <div class="action-list">${availableActions.length ? availableActions.map(([actionId, action]) => `
-      <article class="tile action-tile"><div class="action-heading"><h3>${action.name}</h3>
-        <div class="action-statistics"><strong data-action-count="${actionId}">${getActionStatistics(character, actionId).completedCycles.toLocaleString()}</strong><span class="muted">Completed</span></div></div>
-        <p>${action.description}</p><div class="action-details"><span class="muted" data-action-duration="${actionId}">${(action.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed()).toFixed(1)}s</span><span class="stamina-cost" data-action-cost="${actionId}">${actionProfile(character,actionId).staminaCost.toFixed(2)} SP</span><span class="muted" data-action-benefits="${actionId}"></span><button data-action="${actionId}">Begin</button></div></article>`).join('') : '<p class="muted">Actions will unlock in a future release.</p>'}</div>
-    <button id="back">Return to village</button>`;
-  getElement('back').onclick = () => renderTab('Village');
+function locationTile(place) {
+  const locked = !locationAvailable(character, place);
+  return `<article class="tile"><h3>${escapeContent(place.name)}</h3><p>${escapeContent(place.data.description)}</p>
+    <button data-location="${place.id}" ${locked ? 'disabled title="Not yet available" aria-label="Not yet available"' : ''}>${locked ? LOCK_ICON : 'Visit'}</button>
+  </article>`;
+}
+
+function offeringTile(offering) {
+  const action = WORLD.offering(offering.id);
+  const count = getActionStatistics(character, action.id).completedCycles;
+  return `<article class="tile action-tile">
+    <div class="action-heading"><h3>${escapeContent(action.name)}</h3>
+      <div class="action-statistics"><strong data-action-count="${action.id}">${count.toLocaleString()}</strong>
+        <span class="muted">Completed</span></div>
+    </div>
+    <p>${escapeContent(action.description)}</p>
+    <div class="action-details">
+      <span class="muted" data-action-duration="${action.id}"></span>
+      <span class="stamina-cost" data-action-cost="${action.id}"></span>
+      <span class="muted" data-action-benefits="${action.id}"></span>
+      <button data-action="${action.id}" data-offering="${offering.id}">Begin</button>
+    </div>
+  </article>`;
+}
+
+function renderLocation(id) {
+  const place = WORLD.location(id);
+  if (!locationAvailable(character, place)) return;
+  const parent = WORLD.location(place.data.parent?.id);
+  const children = WORLD.children(id);
+  const offerings = place.data.offerings;
+  const heading = id === STARTING_LOCATION ? 'YOUR JOURNEY BEGINS' : parent?.name.toUpperCase();
+  getElement('content').innerHTML = `
+    ${heading ? `<p class="eyebrow">${escapeContent(heading)}</p>` : ''}
+    <h1>${escapeContent(place.name)}</h1><p>${escapeContent(place.data.description)}</p>
+    ${children.length ? `<div class="tiles">${children.map(locationTile).join('')}</div>` : ''}
+    ${offerings.length ? `<div class="action-list">${offerings.map(offeringTile).join('')}</div>` : ''}
+    ${!children.length && !offerings.length ? '<p class="muted">Actions will unlock in a future release.</p>' : ''}
+    ${parent && id !== STARTING_LOCATION ? `<button id="back" data-location="${parent.id}">Return to ${escapeContent(parent.name)}</button>` : ''}`;
   updateActionButtons();
+  updateActionDurations();
 }
 
 // Flush elapsed simulation before changing gameplay state. If that creates
@@ -375,13 +392,13 @@ getElement('content').addEventListener('click', (event) => {
   const actionButton = event.target.closest('[data-action]');
   if (actionButton && !actionButton.disabled) {
     if (!settleSimulation()) return;
-    startAction(character, actionButton.dataset.action);
+    startAction(character, actionButton.dataset.action, actionButton.dataset.offering);
     updateActiveAction();
     updateActionButtons();
     return;
   }
   const locationButton = event.target.closest('[data-location]');
-  if (locationButton && !locationButton.disabled) renderLocation(Number(locationButton.dataset.location));
+  if (locationButton && !locationButton.disabled) renderLocation(locationButton.dataset.location);
 });
 
 // Delegation keeps the checkbox functional after the Skills tab is rerendered.
@@ -466,18 +483,18 @@ function updateProgressionDiagnostics(c){
   }
   diagnostics.hidden=!c.devView;if(!c.devView)return;
   const session=activeAction?.id==='sleeping'?null:activeAction;
-  const id=session?.id, action=ACTIONS[id];
-  const effect=id==='resting'?1:id==='meditation'?(1+fatigueEffect(c))/2:fatigueEffect(c);
+  const id=session?.id, action=WORLD.offering(session?.offeringId);
+  const effect=action ? activityEffectiveness(c, action) : fatigueEffect(c);
   const training=session?.profile.training??0;
   const minutes=action?action.duration/60:0;
   const fmt=(n,d=4)=>Number(n).toFixed(d);
   const render=(target,lines)=>{const el=getElement(target);const value=lines.join('\n');if(el.textContent!==value){el.style.whiteSpace='pre-line';el.textContent=value;}};
   const skills=[`Current activity: ${action?.name??'None'}`, 'Projected next-cycle gains (current modifiers)'];
   for(const skill of c.skills.filter(Boolean)){
-    const rate=ACTION_DISCOVERY_RATES[id]?.[skill.id]??0;
+    const rate=action?.experience[skill.id]??0;
     const familiar=skill.familiarity?.[id]??0;
     const multiplier=familiarityMultiplier(id,familiar);
-    const base=rate*minutes, xp=growthSkillXP(id,skill.id,minutes,familiar,(1+training)*effect);
+    const base=rate*minutes, xp=growthSkillXP(id,skill.id,minutes,familiar,(1+training)*effect,action);
     const required=skillXPRequired(skill.level), blocked=skillBlocked(skill);
     skills.push('',`${SKILLS[skill.id].name} · Lv. ${skill.level}`,skill.level>=100?'Mastered':`XP: ${fmt(skill.experience,2)} / ${required}`);
     const effects = skillEffects(skill);
@@ -498,7 +515,7 @@ function updateProgressionDiagnostics(c){
   render('skill-diagnostics',skills);
   const attributes=['Current activity: '+(action?.name??'None'),'Projected effort per completed cycle'];
   for(const [name,a] of Object.entries(c.attributeSources)){
-    const rate=GROWTH_RATES[id]?.[name]??0, gain=growthEffort(id,name,minutes,(1+training)*effect);
+    const rate=action?.effort[name]??0, gain=growthEffort(id,name,minutes,(1+training)*effect);
     attributes.push('',`${name} · ${c.attributes[name]} · Natural +${a.natural}/3`);
     if(a.natural>=3){attributes.push('Natural cap reached');continue;}
     const required=NATURAL_THRESHOLDS[a.natural];

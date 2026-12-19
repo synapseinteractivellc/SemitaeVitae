@@ -5,7 +5,7 @@
     "content:validate": "node tools/content.mjs validate",
     "content:build": "node tools/content.mjs build",
     "content:check": "node tools/content.mjs check",
-    "test": "node --test tests/growth.test.cjs tests/growth-baseline.test.cjs tests/content.test.mjs tests/registries.test.mjs",
+    "test": "node --test tests/growth.test.cjs tests/growth-baseline.test.cjs tests/content.test.mjs tests/registries.test.mjs tests/world.test.mjs",
     "check": "npm run content:check && npm test && node tests/growth-benchmark.cjs"
   },
   "devDependencies": {

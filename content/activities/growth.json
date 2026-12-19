@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "swordPractice",
+      "status": "active",
+      "name": "Practice Swordsmanship",
+      "data": {
+        "description": "Practice fundamental strikes with a wooden training sword.",
+        "durationSeconds": 60,
+        "staminaCost": 1.7,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicSwordsmanship" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "conditioning" },
+            "discovery": 6,
+            "experience": 6
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 2,
+            "experience": 2
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 3,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.6 },
+          { "attribute": "Reaction", "perMinute": 0.6 },
+          { "attribute": "Endurance", "perMinute": 0.5 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "unarmedPractice",
+      "status": "active",
+      "name": "Practice Unarmed Strikes",
+      "data": {
+        "description": "Develop familiarity with unarmed fighting.",
+        "durationSeconds": 60,
+        "staminaCost": 1.5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "unarmedCombat" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 8,
+            "experience": 8
+          },
+          {
+            "skill": { "type": "skill", "id": "conditioning" },
+            "discovery": 6,
+            "experience": 6
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 2,
+            "experience": 2
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 0.8 },
+          { "attribute": "Vitality", "perMinute": 0.5 },
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Reaction", "perMinute": 0.8 },
+          { "attribute": "Control", "perMinute": 0.5 }
+        ]
+      }
+    },
+    {
+      "id": "running",
+      "status": "active",
+      "name": "Run Laps",
+      "data": {
+        "description": "Build physical endurance around the training yard.",
+        "durationSeconds": 120,
+        "staminaCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "running" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "conditioning" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 4
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Endurance", "perMinute": 1 },
+          { "attribute": "Vitality", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.5 },
+          { "attribute": "Willpower", "perMinute": 0.5 }
+        ]
+      }
+    },
+    {
+      "id": "gatherBranches",
+      "status": "active",
+      "name": "Gather Fallen Branches",
+      "data": {
+        "description": "Search the forest floor for usable wood.",
+        "durationSeconds": 30,
+        "staminaCost": 0.5,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.001,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "gathering" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 10,
+            "experience": 10
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Strength", "perMinute": 0.3 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "meditation",
+      "status": "active",
+      "name": "Meditate",
+      "data": {
+        "description": "Quiet your thoughts and focus your mind.",
+        "durationSeconds": 120,
+        "staminaCost": 0,
+        "exertion": "light",
+        "fatigueTag": "meditation",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "meditation" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "manaSense" },
+            "discovery": 10,
+            "experience": 10
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Focus", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Willpower", "perMinute": 0.7 },
+          { "attribute": "Resistance", "perMinute": 0.6 },
+          { "attribute": "Wisdom", "perMinute": 0.5 },
+          { "attribute": "Intelligence", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "resting",
+      "status": "active",
+      "name": "Rest",
+      "data": {
+        "description": "Allow your body to recover from exertion.",
+        "durationSeconds": 60,
+        "staminaCost": 0,
+        "exertion": "resting",
+        "fatigueTag": "resting",
+        "familiarityFloor": 0.001,
+        "contributions": [],
+        "attributeEffort": []
+      }
+    }
+  ]
+}

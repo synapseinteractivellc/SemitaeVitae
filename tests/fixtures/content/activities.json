@@ -6,6 +6,11 @@
     {
       "id": "exampleActivity", "status": "active", "name": "Example Activity",
       "data": {
+        "description": "An isolated activity.",
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "attributeEffort": [],
         "durationSeconds": 60,
         "staminaCost": 1,
         "contributions": [

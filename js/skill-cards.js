@@ -6,7 +6,7 @@ const BENEFIT_LABELS = {
 };
 function benefitText(effects, section) {
   return effects.benefits.filter(effect => effect.section === section).map(effect => {
-    const activities = effect.actions.map(id => ACTIONS[id].name).join(', ');
+    const activities = effect.actions.map(id => escapeContent(ACTIONS[id].name)).join(', ');
     const amount = Number(effect.percent.toFixed(4));
     return `+${amount}% ${BENEFIT_LABELS[effect.stat]} · ${activities}`;
   }).join('<br>');

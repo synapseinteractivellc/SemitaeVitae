@@ -59,11 +59,11 @@ function sample() {
   return files;
 }
 
-test('registry metadata covers Growth without adding playable content or handlers', () => {
+test('registry metadata covers Growth without adding skills or handlers', () => {
   harness.run(() => {
     assert.deepEqual(SemitaeContent.list('skill'), []);
-    assert.deepEqual(SemitaeContent.list('activity'), []);
-    assert.deepEqual(SemitaeContent.list('location'), []);
+    assert.equal(SemitaeContent.list('activity').length, 6);
+    assert.equal(SemitaeContent.list('location').length, 10);
     const registered = SemitaeContent.list('qualification').map(q => q.id).sort();
     assert.deepEqual(registered, ['any', 'all', ...requirementHandlers.keys()].sort());
     for (const [id, skill] of Object.entries(SKILLS)) {

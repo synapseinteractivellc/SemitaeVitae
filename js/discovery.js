@@ -4,15 +4,6 @@
 const REDISCOVERY_MULTIPLIER = 0.5;
 const AUTOMATIC_DECLINE_LIMIT = 2;
 
-// Discovery contributions per completed world minute.
-const ACTION_DISCOVERY_RATES = {
-  swordPractice: { basicSwordsmanship: 10, footwork: 10, conditioning: 6, observation: 2, concentration: 3 },
-  unarmedPractice: { unarmedCombat: 10, footwork: 8, conditioning: 6, concentration: 2 },
-  running: { running: 10, conditioning: 10, footwork: 4 },
-  gatherBranches: { gathering: 10, observation: 10 },
-  meditation: { meditation: 10, concentration: 10, manaSense: 10 },
-};
-
 function hasPendingDiscovery(character) {
   return (character?.pendingDiscoveries?.length ?? 0) > 0;
 }
@@ -53,8 +44,8 @@ function queueSkillDiscovery(character, skillId) {
 }
 
 // Disabled rediscovery preserves existing progress but earns no new points.
-function processSkillDiscovery(character, actionId, worldSeconds) {
-  const discoveryRates = ACTION_DISCOVERY_RATES[actionId];
+function processSkillDiscovery(character, actionId, worldSeconds, action = ACTIONS[actionId]) {
+  const discoveryRates = action?.discovery;
   if (!discoveryRates || worldSeconds <= 0) return;
 
   const worldMinutes = worldSeconds / 60;

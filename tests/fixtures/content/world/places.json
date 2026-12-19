@@ -5,11 +5,12 @@
   "definitions": [
     {
       "id": "exampleTown", "status": "active", "name": "Example Town",
-      "data": { "parent": null, "offerings": [] }
+      "data": { "description": "Example town.", "available": true, "order": 0, "parent": null, "offerings": [] }
     },
     {
       "id": "exampleYard", "status": "active", "name": "Example Yard",
       "data": {
+        "description": "Example yard.", "available": true, "order": 10,
         "parent": { "type": "location", "id": "exampleTown" },
         "offerings": [
           { "id": "yardPractice", "activity": { "type": "activity", "id": "exampleActivity" } }

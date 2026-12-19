@@ -273,7 +273,7 @@ function finishSleep(character) {
 
   if (activeAction && activeAction.elapsed === 0) {
     activeAction.profile =
-      actionProfile(character, activeAction.id);
+      actionProfile(character, activeAction.id, activeAction.offeringId);
   }
 }
 

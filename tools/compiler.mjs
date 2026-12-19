@@ -91,6 +91,13 @@ function resolveRecord(records, status, reject, type, id, path) {
   return target.record;
 }
 
+// Only contribution targets can still live in Growth's JS skill catalog.
+// Remove this bridge when Milestone 6 migrates the ten definitions.
+export const growthSkillIds = Object.freeze([
+  'basicSwordsmanship', 'unarmedCombat', 'footwork', 'running', 'conditioning',
+  'gathering', 'observation', 'meditation', 'concentration', 'manaSense',
+]);
+
 function checkRelationships(records) {
   const parents = new Map();
   const offerings = new Map();
@@ -100,14 +107,26 @@ function checkRelationships(records) {
       if (ref.type !== type) reject(path + '/type', 'Expected ' + type + ', received ' + ref.type);
       resolveRecord(records, record.status, reject, type, ref.id, path + '/id');
     }
-    const data = record.data;
-    if (record.type === 'activity') {
+    function checkContributions(contributions, base) {
       const skills = new Set();
-      data.contributions.forEach(({ skill }, i) => {
-        const path = 'contributions/' + i + '/skill';
-        resolve(skill, 'skill', path);
+      contributions.forEach(({ skill }, i) => {
+        const path = base + '/' + i + '/skill';
+        if (skill.type !== 'skill' || records.has(key(skill)) || !growthSkillIds.includes(skill.id)) {
+          resolve(skill, 'skill', path);
+        }
         if (skills.has(skill.id)) reject(path + '/id', 'Duplicate contribution to ' + key(skill));
         skills.add(skill.id);
+      });
+    }
+    const data = record.data;
+    if (record.type === 'activity') {
+      checkContributions(data.contributions, 'contributions');
+      const attributes = new Set();
+      data.attributeEffort.forEach(({ attribute }, i) => {
+        const path = 'attributeEffort/' + i + '/attribute';
+        resolveRecord(records, record.status, reject, 'attribute', attribute, path);
+        if (attributes.has(attribute)) reject(path, 'Duplicate attribute effort for ' + attribute);
+        attributes.add(attribute);
       });
     }
     if (record.type === 'location') {
@@ -115,9 +134,10 @@ function checkRelationships(records) {
         resolve(data.parent, 'location', 'parent');
         parents.set(source, key(data.parent));
       }
-      data.offerings.forEach(({ id, activity }, i) => {
+      data.offerings.forEach(({ id, activity, overrides }, i) => {
         const path = 'offerings/' + i;
         resolve(activity, 'activity', path + '/activity');
+        if (overrides?.contributions) checkContributions(overrides.contributions, path + '/overrides/contributions');
         if (offerings.has(id)) reject(path + '/id', 'Duplicate offering ' + id + ' in ' + offerings.get(id));
         offerings.set(id, source);
       });

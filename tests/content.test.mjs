@@ -173,8 +173,10 @@ test('production bundle matches reviewed inputs and excludes fixture data', () =
   const code = readFileSync(path('js/generated/content.bundle.js'), 'utf8');
   assert.equal(code, bundle(data));
   assert.ok(data.length > 0);
-  assert.ok(data.every(item => !['skill', 'activity', 'location'].includes(item.type)),
-    'Growth is still the sole gameplay content source in Milestone 4');
+  assert.equal(data.filter(r => r.type === 'skill').length, 0);
+  assert.ok(!data.some(r => r.id.startsWith('example')));
+  assert.equal(data.filter(r => r.type === 'activity').length, 6);
+  assert.equal(data.filter(r => r.type === 'location').length, 10);
 });
 
 test('CLI rebuilds reproducibly, refuses stale bundles and preserves output on failure', t => {

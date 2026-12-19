@@ -1,25 +1,113 @@
 'use strict';
 const STAMINA_RECOVERY={strenuous:.1,light:.5,idle:1,resting:2.5,sleeping:4};
-const ACTIONS={
- swordPractice:{name:'Practice Swordsmanship',description:'Practice fundamental strikes with a wooden training sword.',location:'Training Yard',duration:60,staminaCost:1.7,exertion:'strenuous'},
- unarmedPractice:{name:'Practice Unarmed Strikes',description:'Develop familiarity with unarmed fighting.',location:'Training Yard',duration:60,staminaCost:1.5,exertion:'strenuous'},
- running:{name:'Run Laps',description:'Build physical endurance around the training yard.',location:'Training Yard',duration:120,staminaCost:4,exertion:'strenuous'},
- gatherBranches:{name:'Gather Fallen Branches',description:'Search the forest floor for usable wood.',location:'Woodlands',duration:30,staminaCost:.5,exertion:'light'},
- meditation:{name:'Meditate',description:'Quiet your thoughts and focus your mind.',location:'Your Home',duration:120,staminaCost:0,exertion:'light'},
- resting:{name:'Rest',description:'Allow your body to recover from exertion.',location:'Your Home',duration:60,staminaCost:0,exertion:'resting'}
-};
-for(const [id,a] of Object.entries(ACTIONS)) a.fatigueTag=id==='meditation'?'meditation':a.exertion;
 const GAME_UPDATE_INTERVAL=100,MAX_STAMINA=100,RESOURCE_EPSILON=.000001;
 let activeAction=null, suspendedAction=null, actionStatus='';
-function getLocationActions(location){return Object.entries(ACTIONS).filter(([,a])=>a.location===location);}
-function actionProfile(c,id){const a=ACTIONS[id],b=contextualBenefits(c,id);return {...a,duration:a.duration/(1+b.speed),staminaCost:a.staminaCost/(1+b.efficiency)*(1-restedBonus(c)),recoveryRate:STAMINA_RECOVERY[a.exertion]*(1+b.recovery),training:b.training};}
-function canPerformAction(c,a){const id=Object.keys(ACTIONS).find(k=>ACTIONS[k]===a);return c.resources.Stamina+RESOURCE_EPSILON >= (id?actionProfile(c,id).staminaCost:a.staminaCost);}
-function makeSession(c,id){return {id,elapsed:0,completedCycles:0,profile:actionProfile(c,id)};}
-function startAction(c,id){if(activeAction?.id==='sleeping'||hasPendingDiscovery(c)||growthBlocked(c)||!ACTIONS[id])return false;if(activeAction?.id===id&&!suspendedAction)return true;if(!canPerformAction(c,ACTIONS[id]))return false;stopAction('Switched activity.',c);activeAction=makeSession(c,id);actionStatus='';addSystemLog(c,`Started: ${ACTIONS[id].name}.`);return true;}
+
+function actionProfile(c, id, offeringId = id) {
+  const action = WORLD.offering(offeringId);
+  if (!action || action.id !== id) throw new Error('Invalid offering for ' + id + ': ' + offeringId);
+  const benefits = contextualBenefits(c, id);
+  return {
+    ...action,
+    duration: action.duration / (1 + benefits.speed),
+    staminaCost: action.staminaCost / (1 + benefits.efficiency) * (1 - restedBonus(c)),
+    recoveryRate: STAMINA_RECOVERY[action.exertion] * (1 + benefits.recovery),
+    training: benefits.training,
+  };
+}
+
+function activityEffectiveness(c, action) {
+  if (action.fatigueTag === 'resting') return 1;
+  if (action.fatigueTag === 'meditation') return (1 + fatigueEffect(c)) / 2;
+  return fatigueEffect(c);
+}
+
+function canPerformAction(c, action) {
+  return offeringAvailable(c, action) && c.resources.Stamina + RESOURCE_EPSILON >=
+    actionProfile(c, action.id, action.offeringId).staminaCost;
+}
+
+function makeSession(c, id, offeringId = id) {
+  return { id, offeringId, elapsed: 0, completedCycles: 0, profile: actionProfile(c, id, offeringId) };
+}
+
+function startAction(c, id, offeringId = id) {
+  const action = WORLD.offering(offeringId);
+  if (activeAction?.id === 'sleeping' || hasPendingDiscovery(c) || growthBlocked(c) || action?.id !== id) return false;
+  if (activeAction?.offeringId === offeringId && !suspendedAction) return true;
+  if (!canPerformAction(c, action)) return false;
+  stopAction('Switched activity.', c);
+  activeAction = makeSession(c, id, offeringId);
+  actionStatus = '';
+  addSystemLog(c, `Started: ${action.name}.`);
+  return true;
+}
+
 function stopAction(reason='',c=null){if(activeAction?.id==='sleeping'){if(c){finishSleep(c);return;}beforeSleep=null;}if(c&&activeAction){const s=suspendedAction||activeAction;addSystemLog(c,`${ACTIONS[s.id].name} ended. ${s.completedCycles} cycles completed. ${reason}`.trim());}activeAction=null;suspendedAction=null;actionStatus=reason;}
-function beginRecovery(c){if(c.autoRecovery===false||!ACTIONS.resting||['resting','meditation'].includes(activeAction.id))return false;suspendedAction=activeAction;activeAction=makeSession(c,c.recoveryActivity==='meditation'?'meditation':'resting');actionStatus=`Recovering before resuming ${ACTIONS[suspendedAction.id].name}.`;addSystemLog(c,actionStatus);return true;}
-function resumeAction(c){activeAction=suspendedAction;suspendedAction=null;activeAction.profile=actionProfile(c,activeAction.id);actionStatus='';addSystemLog(c,`Stamina restored. Resumed: ${ACTIONS[activeAction.id].name}.`);}
+
+function beginRecovery(c) {
+  const id = c.recoveryActivity === 'meditation' ? 'meditation' : 'resting';
+  if (c.autoRecovery === false || ['resting', 'meditation'].includes(activeAction.id)
+      || !canPerformAction(c, WORLD.offering(id))) return false;
+  suspendedAction = activeAction;
+  activeAction = makeSession(c, id);
+  actionStatus = `Recovering before resuming ${ACTIONS[suspendedAction.id].name}.`;
+  addSystemLog(c, actionStatus);
+  return true;
+}
+
+function resumeAction(c) {
+  activeAction = suspendedAction;
+  suspendedAction = null;
+  activeAction.profile = actionProfile(c, activeAction.id, activeAction.offeringId);
+  actionStatus = '';
+  addSystemLog(c, `Stamina restored. Resumed: ${activeAction.profile.name}.`);
+}
+
 function regenerateStamina(c,seconds,exertion){c.resources.Stamina=Math.min(MAX_STAMINA,c.resources.Stamina+STAMINA_RECOVERY[exertion]*seconds/60);}
 function getActionStatistics(c,id){c.actionStatistics??={};return c.actionStatistics[id]??={completedCycles:0,totalWorldSeconds:0};}
 function recordActionCompletion(c,id){getActionStatistics(c,id).completedCycles++;if(!c.history.some(e=>e.type==='firstSteps'))c.history.push({type:'firstSteps',age:c.age,worldTime:c.elapsedWorldTime,actionId:id});}
-function advanceSimulation(c,seconds){if(!c||seconds<=0||hasPendingDiscovery(c)||growthBlocked(c))return 0;const start=c.elapsedWorldTime;let remaining=seconds;while(remaining>RESOURCE_EPSILON){if(activeAction?.id==='sleeping'||maybeAutoSleep(c))break;if(!activeAction){regenerateStamina(c,remaining,'idle');updateFatigue(c,'idle',remaining);c.elapsedWorldTime+=remaining;break;}const s=activeAction,a=s.profile;const dt=Math.min(remaining,a.duration-s.elapsed);c.resources.Stamina=Math.max(0,Math.min(MAX_STAMINA,c.resources.Stamina+(a.recoveryRate/60-a.staminaCost/a.duration)*dt));updateFatigue(c,a.fatigueTag,dt);s.elapsed+=dt;c.elapsedWorldTime+=dt;remaining-=dt;getActionStatistics(c,s.id).totalWorldSeconds+=dt;if(s.elapsed+RESOURCE_EPSILON<a.duration)continue;s.completedCycles++;s.elapsed=0;recordActionCompletion(c,s.id);const effect=s.id==='resting'?1:s.id==='meditation'?(1+fatigueEffect(c))/2:fatigueEffect(c);processGrowth(c,s.id,ACTIONS[s.id].duration,(1+a.training)*effect-1);processSkillDiscovery(c,s.id,ACTIONS[s.id].duration*effect);if(suspendedAction&&c.resources.Stamina>=Math.max(MAX_STAMINA*c.recoveryThreshold/100,actionProfile(c,suspendedAction.id).staminaCost)-RESOURCE_EPSILON)resumeAction(c);else {s.profile=actionProfile(c,s.id);if(!canPerformAction(c,ACTIONS[s.id])&&!beginRecovery(c))stopAction('Insufficient stamina.',c);}if(hasPendingDiscovery(c)||growthBlocked(c))break;}return c.elapsedWorldTime-start;}
+
+function advanceSimulation(c, seconds) {
+  if (!c || seconds <= 0 || hasPendingDiscovery(c) || growthBlocked(c)) return 0;
+  const start = c.elapsedWorldTime;
+  let remaining = seconds;
+  while (remaining > RESOURCE_EPSILON) {
+    if (activeAction?.id === 'sleeping' || maybeAutoSleep(c)) break;
+    if (!activeAction) {
+      regenerateStamina(c, remaining, 'idle');
+      updateFatigue(c, 'idle', remaining);
+      c.elapsedWorldTime += remaining;
+      break;
+    }
+    const session = activeAction;
+    const profile = session.profile;
+    const dt = Math.min(remaining, profile.duration - session.elapsed);
+    const netRate = profile.recoveryRate / 60 - profile.staminaCost / profile.duration;
+    c.resources.Stamina = Math.max(0, Math.min(MAX_STAMINA, c.resources.Stamina + netRate * dt));
+    updateFatigue(c, profile.fatigueTag, dt);
+    session.elapsed += dt;
+    c.elapsedWorldTime += dt;
+    remaining -= dt;
+    getActionStatistics(c, session.id).totalWorldSeconds += dt;
+    if (session.elapsed + RESOURCE_EPSILON < profile.duration) continue;
+
+    session.completedCycles++;
+    session.elapsed = 0;
+    recordActionCompletion(c, session.id);
+    // Growth credits the nominal cycle before skill speed adjustments.
+    const action = WORLD.offering(session.offeringId);
+    const effect = activityEffectiveness(c, action);
+    processGrowth(c, session.id, action.duration, (1 + profile.training) * effect - 1, action);
+    processSkillDiscovery(c, session.id, action.duration * effect, action);
+    if (suspendedAction && c.resources.Stamina >= Math.max(MAX_STAMINA * c.recoveryThreshold / 100,
+        actionProfile(c, suspendedAction.id, suspendedAction.offeringId).staminaCost) - RESOURCE_EPSILON) {
+      resumeAction(c);
+    } else {
+      session.profile = actionProfile(c, session.id, session.offeringId);
+      if (!canPerformAction(c, action) && !beginRecovery(c)) stopAction('Insufficient stamina.', c);
+    }
+    if (hasPendingDiscovery(c) || growthBlocked(c)) break;
+  }
+  return c.elapsedWorldTime - start;
+}
