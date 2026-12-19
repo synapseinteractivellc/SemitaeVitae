@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "conditioning",
+      "status": "active",
+      "name": "Conditioning",
+      "data": {
+        "order": 50,
+        "description": "The ability to sustain physical exertion more efficiently.",
+        "classification": {
+          "primary": "physical"
+        },
+        "tags": [
+          "physical",
+          "endurance"
+        ],
+        "rarity": "common",
+        "discoveryThreshold": 450,
+        "effects": [
+          "efficiency",
+          "practiceEfficiency",
+          "runningEfficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "swordPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "unarmedPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "running",
+            "rate": 1
+          },
+          {
+            "effectId": "practiceEfficiency",
+            "activityId": "swordPractice",
+            "rate": 2
+          },
+          {
+            "effectId": "practiceEfficiency",
+            "activityId": "unarmedPractice",
+            "rate": 2
+          },
+          {
+            "effectId": "runningEfficiency",
+            "activityId": "running",
+            "rate": 2
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": {
+            "efficiency": 1
+          },
+          "original": {
+            "practiceEfficiency": 0.5,
+            "runningEfficiency": 0.5
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "martialEndurance",
+            "name": "Martial Endurance",
+            "exceptional": false,
+            "weights": {
+              "practiceEfficiency": 0.8,
+              "runningEfficiency": 0.2
+            }
+          },
+          {
+            "id": "distanceEndurance",
+            "name": "Distance Endurance",
+            "exceptional": false,
+            "weights": {
+              "practiceEfficiency": 0.2,
+              "runningEfficiency": 0.8
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

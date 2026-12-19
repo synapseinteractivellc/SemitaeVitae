@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { bundle, compile, growthSkillIds, readSources } from '../tools/compiler.mjs';
+import { bundle, compile, readSources } from '../tools/compiler.mjs';
 import { projectFile, sampleWorld } from './world-sample.mjs';
 
 const source = file => readFileSync(projectFile(file), 'utf8');
@@ -24,8 +24,7 @@ test('Gwendon contains just the Growth sites and original canonical offerings', 
     assert.equal(w.offering(id).locationId, locationId);
     assert.equal(w.offering(id).id, id);
   }
-  const skills = runInNewContext(source('js/skills.js') + '\nSKILLS');
-  assert.deepEqual([...growthSkillIds].sort(), Object.keys(skills).sort());
+  assert.equal(compile(files).filter(r => r.type === 'skill').length, 10);
 });
 
 test('local contributions replace both channels independently and never mutate shared defaults', () => {

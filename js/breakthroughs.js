@@ -1,30 +1,15 @@
 'use strict';
-// Higher rarities intentionally have no default until their tuning is approved.
-const DEDICATION_REQUIREMENTS={Common:{50:600,75:1800}};
-function swordInsights(natural, permanent, footwork, physicalHint, movementHint) {
-  return [
-    {
-      name: 'Physical Insight', hint: physicalHint,
-      rule: allRequirements(attributeInsight('Strength', natural, permanent),
-        attributeInsight('Reaction', natural, permanent)),
-    },
-    {
-      name: 'Complementary Insight', hint: movementHint,
-      rule: { type: 'skillLevel', skillId: 'footwork', min: footwork },
-    },
-  ];
+function dedicationTarget(skill) {
+  return RARITY_PROFILES.get(SKILLS[skill.id].rarity).dedication?.[skill.level];
 }
-const BREAKTHROUGH_INSIGHTS = {
-  basicSwordsmanship: {
-    50: swordInsights(2, 20, 25, 'Develop the strength to strike and the reflexes to respond.',
-      'A steady blade begins with sure footing.'),
-    75: swordInsights(3, 30, 50, 'Push your strength and reflexes to greater heights.',
-      'Seek a deeper command of your footwork.'),
-  },
-};
-function breakthroughPaths(s) {
-  const min=DEDICATION_REQUIREMENTS[SKILLS[s.id].rarity]?.[s.level];
-  return [...(min===undefined?[]:[{name:'Dedication',description:`${min} effective training minutes`,rule:{type:'dedication',min}}]),...(BREAKTHROUGH_INSIGHTS[s.id]?.[s.level]||[])];
+function breakthroughPaths(skill) {
+  const min = dedicationTarget(skill);
+  const paths = SKILLS[skill.id].insights[skill.level] ?? [];
+  if (min === undefined) return paths;
+  return [{
+    name: 'Dedication', description: `${min} effective training minutes`,
+    rule: { type: 'dedication', min },
+  }, ...paths];
 }
 function skillBlocked(s){return !!s.breakthrough && s.breakthrough.level===s.level;}
 function breakthroughReady(c,s){return skillBlocked(s)&&breakthroughPaths(s).some(p=>evaluateRequirement(c,p.rule,s));}

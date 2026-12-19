@@ -4,8 +4,33 @@
   "type": "skill",
   "definitions": [
     {
-      "id": "exampleSkill", "status": "active", "name": "Example Skill",
-      "data": { "discoveryThreshold": 100, "classification": { "primary": "exampleClass" } }
+      "id": "exampleSkill",
+      "status": "active",
+      "name": "Example Skill",
+      "data": {
+        "discoveryThreshold": 100,
+        "classification": {
+          "primary": "exampleClass"
+        },
+        "order": 1,
+        "description": "Isolated example.",
+        "rarity": "sampleRarity",
+        "effects": [
+          "sampleEffect"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": {
+            "sampleEffect": 1
+          },
+          "original": {
+            "sampleEffect": 1
+          }
+        },
+        "insights": {},
+        "refinements": []
+      }
     }
   ]
 }

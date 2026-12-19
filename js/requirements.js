@@ -20,7 +20,7 @@ registerRequirement('skillLevel',(c,r)=>c.skills.some(s=>s?.id===r.skillId && me
 registerRequirement('dedication',(c,r,s)=>meetsMinimum(s?.breakthrough?.effort,r.min));
 registerRequirement('activityCount',(c,r)=>meetsMinimum(c.actionStatistics?.[r.activityId]?.completedCycles,r.min));
 function matchesRefinement(records, rule) {
-  return !!rule.choice && !!records?.some(record => record.choice === rule.choice &&
+  return !!rule.choice && !!records?.some(record => (record.choice === rule.choice || record.refinementId === rule.choice) &&
     (rule.level === undefined || rule.level === record.level));
 }
 registerRequirement('skill', (c, rule) => hasSkill(c, rule.skillId));

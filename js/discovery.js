@@ -53,6 +53,8 @@ function processSkillDiscovery(character, actionId, worldSeconds, action = ACTIO
     if (hasSkill(character, skillId) || character.pendingDiscoveries.includes(skillId)
         || !isRediscoveryEnabled(character, skillId)) return;
 
+    const requirement = SKILLS[skillId].requirement;
+    if (requirement && !evaluateRequirement(character, requirement)) return;
     character.discoveryProgress[skillId] ??= 0;
     character.discoveryProgress[skillId] += rate * worldMinutes;
     if (character.discoveryProgress[skillId] >= getDiscoveryThreshold(character, skillId)) {

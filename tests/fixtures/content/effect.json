@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "effect",
+  "definitions": [
+    {
+      "id": "sampleEffect",
+      "name": "sampleEffect",
+      "status": "active",
+      "data": {
+        "implementation": "inactive"
+      }
+    }
+  ]
+}

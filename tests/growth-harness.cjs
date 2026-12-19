@@ -12,7 +12,7 @@ const scripts = [...read('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
 
 // A fresh VM isolates session globals and the simulated clock for each case.
 // Install the visibility stub after loading the non-DOM game scripts.
-const source = scripts.map(read).join('\n') + `
+const setup = `
 globalThis.document = { hidden: false };
 function fixture(ids = []) {
   const names = 'Vitality Endurance Strength Agility Perception Reaction Resistance Willpower Intelligence Wisdom Control Focus';
@@ -39,7 +39,9 @@ function close(actual, expected, label = '') {
     `${label}: expected ${expected}, got ${actual}`);
 }
 
-function run(scenario, input) {
+function run(scenario, input, testBundle) {
+  const source = scripts.map(name => name === 'js/generated/content.bundle.js' && testBundle
+    ? testBundle : read(name)).join('\n') + setup;
   const clock = { ms: 0 };
   return runInNewContext(source + '\n(' + scenario.toString() + ')(input)', {
     clock, performance: { now: () => clock.ms }, assert, close, structuredClone,

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "rarity",
+  "definitions": [
+    {
+      "id": "sampleRarity",
+      "name": "sampleRarity",
+      "status": "active",
+      "data": {
+        "rank": 9,
+        "baseBudget": 0,
+        "perLevel": 0.1,
+        "dedication": {
+          "50": 600,
+          "75": 1800
+        }
+      }
+    }
+  ]
+}

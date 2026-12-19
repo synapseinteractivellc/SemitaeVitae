@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "concentration",
+      "status": "active",
+      "name": "Concentration",
+      "data": {
+        "order": 90,
+        "description": "The ability to maintain deliberate attention despite distractions.",
+        "classification": {
+          "primary": "mental"
+        },
+        "tags": [
+          "mental",
+          "discipline"
+        ],
+        "rarity": "common",
+        "discoveryThreshold": 600,
+        "effects": [
+          "training",
+          "practiceFocus",
+          "attention",
+          "persistence"
+        ],
+        "contexts": [
+          {
+            "effectId": "training",
+            "activityId": "meditation",
+            "rate": 2
+          },
+          {
+            "effectId": "practiceFocus",
+            "activityId": "swordPractice",
+            "rate": 2
+          },
+          {
+            "effectId": "practiceFocus",
+            "activityId": "unarmedPractice",
+            "rate": 2
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": {
+            "training": 0.7,
+            "practiceFocus": 0.3
+          },
+          "original": {
+            "attention": 0.5,
+            "persistence": 0.5
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "attention",
+            "name": "Attention",
+            "exceptional": false,
+            "weights": {
+              "attention": 0.8,
+              "persistence": 0.2
+            }
+          },
+          {
+            "id": "persistence",
+            "name": "Persistence",
+            "exceptional": false,
+            "weights": {
+              "attention": 0.2,
+              "persistence": 0.8
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

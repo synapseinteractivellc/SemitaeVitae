@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "unarmedCombat",
+      "status": "active",
+      "name": "Unarmed Combat",
+      "data": {
+        "order": 20,
+        "description": "An understanding of how to use your own body as a weapon.",
+        "classification": {
+          "primary": "martial"
+        },
+        "tags": [
+          "martial",
+          "unarmed"
+        ],
+        "rarity": "common",
+        "discoveryThreshold": 100,
+        "effects": [
+          "training",
+          "efficiency",
+          "accuracy",
+          "strikePower",
+          "defense"
+        ],
+        "contexts": [
+          {
+            "effectId": "training",
+            "activityId": "unarmedPractice",
+            "rate": 2
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "unarmedPractice",
+            "rate": 2
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": {
+            "training": 0.6,
+            "efficiency": 0.4
+          },
+          "original": {
+            "accuracy": 0.3,
+            "strikePower": 0.4,
+            "defense": 0.3
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "precision",
+            "name": "Precision",
+            "exceptional": false,
+            "weights": {
+              "accuracy": 0.6,
+              "strikePower": 0.2,
+              "defense": 0.2
+            }
+          },
+          {
+            "id": "power",
+            "name": "Power",
+            "exceptional": false,
+            "weights": {
+              "accuracy": 0.15,
+              "strikePower": 0.7,
+              "defense": 0.15
+            }
+          },
+          {
+            "id": "guard",
+            "name": "Guard",
+            "exceptional": false,
+            "weights": {
+              "accuracy": 0.2,
+              "strikePower": 0.2,
+              "defense": 0.6
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

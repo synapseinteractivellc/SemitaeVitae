@@ -1,6 +1,16 @@
 {
   "schemaVersion": 1,
   "include": [
+    { "type": "skill", "id": "basicSwordsmanship" },
+    { "type": "skill", "id": "unarmedCombat" },
+    { "type": "skill", "id": "footwork" },
+    { "type": "skill", "id": "running" },
+    { "type": "skill", "id": "conditioning" },
+    { "type": "skill", "id": "gathering" },
+    { "type": "skill", "id": "observation" },
+    { "type": "skill", "id": "meditation" },
+    { "type": "skill", "id": "concentration" },
+    { "type": "skill", "id": "manaSense" },
     { "type": "activity", "id": "swordPractice" },
     { "type": "activity", "id": "unarmedPractice" },
     { "type": "activity", "id": "running" },

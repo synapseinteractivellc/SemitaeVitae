@@ -28,18 +28,16 @@ function sample() {
   }
   files.set('release.json', JSON.stringify(release));
   edit(files, skillFile, ([skill]) => {
-    skill.id = 'running';
     Object.assign(skill.data, {
       classification: { primary: 'physical', secondary: ['survival'] },
       tags: ['mobility', 'speed'], rarity: 'common',
       attributeInfluence: { primary: ['Endurance'], secondary: ['Agility'], tertiary: [] },
       effects: ['efficiency', 'accuracy'],
-      contexts: [{ effectId: 'efficiency', activityId: 'exampleActivity' }],
-      refinementChoices: ['Sprint', 'Distance', 'Balanced'],
+      contexts: [{ effectId: 'efficiency', activityId: 'exampleActivity', rate: 1 }],
+      allocation: { inherentShare: 0.5, inherent: { efficiency: 1 }, original: { accuracy: 1 } },
     });
   });
   edit(files, 'activities.json', ([activity]) => {
-    activity.data.contributions[0].skill.id = 'running';
     activity.data.requirement = {
       type: 'all', rules: [
         { type: 'any', rules: [
@@ -55,13 +53,12 @@ function sample() {
       ],
     };
   });
-  edit(files, 'release.json', (_, doc) => { doc.include.find(r => r.type === 'skill').id = 'running'; });
   return files;
 }
 
 test('registry metadata covers Growth without adding skills or handlers', () => {
   harness.run(() => {
-    assert.deepEqual(SemitaeContent.list('skill'), []);
+    assert.equal(SemitaeContent.list('skill').length, 10);
     assert.equal(SemitaeContent.list('activity').length, 6);
     assert.equal(SemitaeContent.list('location').length, 10);
     const registered = SemitaeContent.list('qualification').map(q => q.id).sort();
@@ -97,7 +94,7 @@ test('all eight Growth rarity curves match the engine at levels 1 through 100', 
 });
 
 test('nested rules distinguish current, archived, natural and permanent development', () => {
-  const rule = compile(sample()).find(r => r.type === 'activity').data.requirement;
+  const rule = compile(sample()).find(r => r.type === 'activity' && r.id === 'exampleActivity').data.requirement;
   harness.run(rule => {
     const c = fixture(['running']);
     const skill = c.skills[0];
@@ -125,7 +122,7 @@ test('nested rules distinguish current, archived, natural and permanent developm
 
 test('tags neither bind an effect nor substitute for a skill or qualification', () => {
   const files = sample();
-  const data = compile(files).find(r => r.type === 'skill').data;
+  const data = compile(files).find(r => r.type === 'skill' && r.id === 'exampleSkill').data;
   assert.deepEqual(data.effects, ['efficiency', 'accuracy']);
   assert.equal(data.contexts.length, 1);
   assert.ok(data.tags.includes('speed'));
@@ -166,7 +163,7 @@ function reject(name, file, change, definition, property, reason) {
   });
 }
 function badSkill(name, change, property, reason) {
-  reject(name, skillFile, ([skill]) => change(skill.data), 'skill:running', property, reason);
+  reject(name, skillFile, ([skill]) => change(skill.data), 'skill:exampleSkill', property, reason);
 }
 badSkill('missing primary', d => delete d.classification.primary, '/classification/primary', /required/);
 badSkill('unknown primary', d => { d.classification.primary = 'speed'; }, '/primary', /classification:speed/);

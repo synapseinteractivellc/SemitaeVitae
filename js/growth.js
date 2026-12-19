@@ -1,6 +1,5 @@
 'use strict';
 // Growth tuning is intentionally separate from character presentation.
-const GROWTH_RATES = {swordPractice:{Strength:1,Agility:.6,Reaction:.6,Endurance:.5,Focus:.4},unarmedPractice:{Strength:.8,Vitality:.5,Agility:1,Reaction:.8,Control:.5},running:{Endurance:1,Vitality:.7,Agility:.5,Willpower:.5},gatherBranches:{Perception:1,Strength:.3,Wisdom:.4,Intelligence:.3},meditation:{Focus:1,Control:1,Willpower:.7,Resistance:.6,Wisdom:.5,Intelligence:.4}};
 const NATURAL_THRESHOLDS=[200,2400,9000];
 // Familiarity is measured in world minutes, with activity-specific floors.
 function familiarityFloor(id) { return ACTIONS[id]?.familiarityFloor ?? 0; }
@@ -34,7 +33,10 @@ function initializeGrowth(c) {
 function growthEvent(c,title,message,journal=false){addSystemLog(c,message);growthToasts.push({title,message,journal});if(journal)c.history.push({type:'growth',title,description:message,age:c.age,worldTime:c.elapsedWorldTime});}
 function allocateGrowthPoint(c,n){if(!c.attributeSources[n]||c.freePoints<1)return false;c.freePoints--;c.attributeSources[n].racial++;c.attributes[n]++;growthEvent(c,`${n} +1`,`${n} increased through racial allocation.`,true);return true;}
 function skillXPRequired(level){return Math.ceil(50*Math.pow(level,1.1));}
-function skillBudget(s){const i=SKILL_RARITIES.indexOf(SKILLS[s.id].rarity);return [0,5,15,35,75,150,300,600][i]+s.level*[.1,.2,.35,.65,1.25,2.5,5,10][i];}
+function skillBudget(skill) {
+  const { baseBudget, perLevel } = RARITY_PROFILES.get(SKILLS[skill.id].rarity);
+  return baseBudget + skill.level * perLevel;
+}
 function processGrowth(c, id, seconds, training = 0, action = ACTIONS[id]) {
   if (!c.attributeSources || !c.skillHistory) initializeGrowth(c);
   const minutes = seconds / 60;

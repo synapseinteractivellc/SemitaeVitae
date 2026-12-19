@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "basicSwordsmanship",
+      "status": "active",
+      "name": "Basic Swordsmanship",
+      "data": {
+        "order": 10,
+        "description": "An understanding of fundamental sword strikes and weapon handling.",
+        "classification": {
+          "primary": "martial"
+        },
+        "tags": [
+          "martial",
+          "weapon",
+          "sword"
+        ],
+        "rarity": "common",
+        "discoveryThreshold": 100,
+        "effects": [
+          "training",
+          "efficiency",
+          "accuracy",
+          "strikePower",
+          "parry",
+          "criticalChance"
+        ],
+        "contexts": [
+          {
+            "effectId": "training",
+            "activityId": "swordPractice",
+            "rate": 2
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "swordPractice",
+            "rate": 2
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": {
+            "training": 0.6,
+            "efficiency": 0.4
+          },
+          "original": {
+            "accuracy": 0.25,
+            "strikePower": 0.25,
+            "parry": 0.25,
+            "criticalChance": 0.25
+          }
+        },
+        "insights": {
+          "50": [
+            {
+              "name": "Physical Insight",
+              "hint": "Develop the strength to strike and the reflexes to respond.",
+              "rule": {
+                "type": "all",
+                "rules": [
+                  {
+                    "type": "any",
+                    "rules": [
+                      {
+                        "type": "natural",
+                        "attribute": "Strength",
+                        "min": 2
+                      },
+                      {
+                        "type": "attribute",
+                        "attribute": "Strength",
+                        "min": 20
+                      }
+                    ]
+                  },
+                  {
+                    "type": "any",
+                    "rules": [
+                      {
+                        "type": "natural",
+                        "attribute": "Reaction",
+                        "min": 2
+                      },
+                      {
+                        "type": "attribute",
+                        "attribute": "Reaction",
+                        "min": 20
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Complementary Insight",
+              "hint": "A steady blade begins with sure footing.",
+              "rule": {
+                "type": "skillLevel",
+                "skillId": "footwork",
+                "min": 25
+              }
+            }
+          ],
+          "75": [
+            {
+              "name": "Physical Insight",
+              "hint": "Push your strength and reflexes to greater heights.",
+              "rule": {
+                "type": "all",
+                "rules": [
+                  {
+                    "type": "any",
+                    "rules": [
+                      {
+                        "type": "natural",
+                        "attribute": "Strength",
+                        "min": 3
+                      },
+                      {
+                        "type": "attribute",
+                        "attribute": "Strength",
+                        "min": 30
+                      }
+                    ]
+                  },
+                  {
+                    "type": "any",
+                    "rules": [
+                      {
+                        "type": "natural",
+                        "attribute": "Reaction",
+                        "min": 3
+                      },
+                      {
+                        "type": "attribute",
+                        "attribute": "Reaction",
+                        "min": 30
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Complementary Insight",
+              "hint": "Seek a deeper command of your footwork.",
+              "rule": {
+                "type": "skillLevel",
+                "skillId": "footwork",
+                "min": 50
+              }
+            }
+          ]
+        },
+        "refinements": [
+          {
+            "id": "precision",
+            "name": "Precision",
+            "exceptional": false,
+            "weights": {
+              "accuracy": 0.45,
+              "strikePower": 0.1,
+              "parry": 0.1,
+              "criticalChance": 0.35
+            },
+            "requirements": {
+              "50": {
+                "type": "skillLevel",
+                "skillId": "footwork",
+                "min": 25
+              },
+              "75": {
+                "type": "skillLevel",
+                "skillId": "footwork",
+                "min": 50
+              }
+            }
+          },
+          {
+            "id": "power",
+            "name": "Power",
+            "exceptional": false,
+            "weights": {
+              "accuracy": 0.1,
+              "strikePower": 0.65,
+              "parry": 0.15,
+              "criticalChance": 0.1
+            },
+            "requirements": {
+              "50": {
+                "type": "any",
+                "rules": [
+                  {
+                    "type": "natural",
+                    "attribute": "Strength",
+                    "min": 2
+                  },
+                  {
+                    "type": "attribute",
+                    "attribute": "Strength",
+                    "min": 20
+                  }
+                ]
+              },
+              "75": {
+                "type": "any",
+                "rules": [
+                  {
+                    "type": "natural",
+                    "attribute": "Strength",
+                    "min": 3
+                  },
+                  {
+                    "type": "attribute",
+                    "attribute": "Strength",
+                    "min": 30
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "defensive",
+            "name": "Defensive",
+            "exceptional": false,
+            "weights": {
+              "accuracy": 0.2,
+              "strikePower": 0.1,
+              "parry": 0.6,
+              "criticalChance": 0.1
+            },
+            "requirements": {
+              "50": {
+                "type": "all",
+                "rules": [
+                  {
+                    "type": "any",
+                    "rules": [
+                      {
+                        "type": "natural",
+                        "attribute": "Reaction",
+                        "min": 2
+                      },
+                      {
+                        "type": "attribute",
+                        "attribute": "Reaction",
+                        "min": 20
+                      }
+                    ]
+                  },
+                  {
+                    "type": "any",
+                    "rules": [
+                      {
+                        "type": "natural",
+                        "attribute": "Endurance",
+                        "min": 2
+                      },
+                      {
+                        "type": "attribute",
+                        "attribute": "Endurance",
+                        "min": 20
+                      }
+                    ]
+                  }
+                ]
+              },
+              "75": {
+                "type": "all",
+                "rules": [
+                  {
+                    "type": "any",
+                    "rules": [
+                      {
+                        "type": "natural",
+                        "attribute": "Reaction",
+                        "min": 3
+                      },
+                      {
+                        "type": "attribute",
+                        "attribute": "Reaction",
+                        "min": 30
+                      }
+                    ]
+                  },
+                  {
+                    "type": "any",
+                    "rules": [
+                      {
+                        "type": "natural",
+                        "attribute": "Endurance",
+                        "min": 3
+                      },
+                      {
+                        "type": "attribute",
+                        "attribute": "Endurance",
+                        "min": 30
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

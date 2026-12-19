@@ -49,7 +49,7 @@ function developmentPath(skill) {
     const state = complete ? 'Completed' : current ? skillStatus(skill) : 'Locked';
     const label = choice || ['First breakthrough', 'Second breakthrough', 'Mastery'][index];
     const style = complete ? 'complete' : current ? 'current' : 'muted';
-    return `<li class="${style}">Lv. ${level} · ${label} <small>${state}</small></li>`;
+    return `<li class="${style}">Lv. ${level} · ${escapeContent(label)} <small>${state}</small></li>`;
   }).join('');
 }
 
@@ -58,27 +58,33 @@ function choiceButtons(skill, choices) {
   return '<p>Choose a permanent refinement. Each option shows the resulting specialization.</p>' +
     choices.map(choice => {
       const preview = calculateSkillEffects({ ...skill, refinements: [...skill.refinements, { level: skill.level, choice }] });
-      return `<button type="button" data-refine="${skill.id}" data-choice="${choice}">
-        <strong>${choice}</strong><br>${specializationText(skill, preview)}</button>`;
+      return `<button type="button" data-refine="${skill.id}" data-choice="${escapeContent(choice)}">
+        <strong>${escapeContent(choice)}</strong><br>${specializationText(skill, preview)}</button>`;
     }).join('');
 }
 
 function dedicationText(skill) {
-  const target = DEDICATION_REQUIREMENTS[SKILLS[skill.id].rarity]?.[skill.level];
+  const target = dedicationTarget(skill);
   if (!target) return '';
   const display = Math.min(target, Math.floor(skill.breakthrough.effort));
   return `Dedication · ${display} / ${target} effective minutes`;
 }
 
+function breakthroughHints(skill, choices) {
+  const paths = breakthroughPaths(skill).filter(path => path.hint &&
+    (!path.hintRule || evaluateRequirement(character, path.hintRule, skill)));
+  const options = REFINEMENTS[skill.id].filter(option => option.hint &&
+    refinementDiscovered(character, skill, option) && !choices.includes(option.name));
+  return [...paths, ...options].map(item => `<p class="muted">${escapeContent(item.hint)}</p>`).join('');
+}
+
 function breakthroughPanel(skill) {
   if (!skillBlocked(skill)) return '';
   const choices = refinementOptions(character, skill);
-  const hints = breakthroughPaths(skill).filter(path => path.hint &&
-    (!path.hintRule || evaluateRequirement(character, path.hintRule, skill)));
   return `<section class="skill-breakthrough"><h4>Breakthrough</h4>
     <p data-effort>${dedicationText(skill)}</p>
-    ${hints.map(path => `<p class="muted">${path.hint}</p>`).join('')}
-    <div data-options="${choices.join('|')}">${choiceButtons(skill, choices)}</div></section>`;
+    <div data-hints>${breakthroughHints(skill, choices)}</div>
+    <div data-options="${escapeContent(JSON.stringify(choices))}">${choiceButtons(skill, choices)}</div></section>`;
 }
 
 function xpText(skill) {
@@ -93,11 +99,11 @@ function renderSkillCard(skill, slotNumber) {
   const max = skillXPRequired(skill.level);
   return `<details class="tile skill-acquired" data-skill="${skill.id}" ${open ? 'open' : ''}>
     <summary>
-      <span class="skill-heading"><strong>${definition.name}</strong>
-        <span class="skill-rarity">Slot ${slotNumber} · ${definition.rarity} · Level ${skill.level}</span></span>
-      <span class="skill-description">${definition.description}</span>
+      <span class="skill-heading"><strong>${escapeContent(definition.name)}</strong>
+        <span class="skill-rarity">Slot ${slotNumber} · ${escapeContent(definition.rarity)} · Level ${skill.level}</span></span>
+      <span class="skill-description">${escapeContent(definition.description)}</span>
       <span class="skill-heading"><span data-xp>${xpText(skill)}</span><strong class="current" data-status>${skillStatus(skill)}</strong></span>
-      <progress aria-label="${definition.name} experience" max="${max}" value="${skill.level === 100 ? max : skill.experience}"></progress>
+      <progress aria-label="${escapeContent(definition.name)} experience" max="${max}" value="${skill.level === 100 ? max : skill.experience}"></progress>
     </summary>
     <h4>Inherent Benefits</h4><p>${benefitText(effects, 'inherent') || 'No active benefits yet.'}</p>
     <h4>Specialization</h4><p>${specializationText(skill, effects)}</p>
@@ -118,8 +124,11 @@ function updateSkillCard(skill) {
   if (effort.textContent !== dedicationText(skill)) effort.textContent = dedicationText(skill);
   const options = card.querySelector('[data-options]');
   const choices = refinementOptions(character, skill);
-  if (options.dataset.options !== choices.join('|')) {
-    options.dataset.options = choices.join('|');
+  const hints = card.querySelector('[data-hints]');
+  const html = breakthroughHints(skill, choices);
+  if (hints.innerHTML !== html) hints.innerHTML = html;
+  if (options.dataset.options !== JSON.stringify(choices)) {
+    options.dataset.options = JSON.stringify(choices);
     options.innerHTML = choiceButtons(skill, choices);
     card.querySelector('[data-status]').textContent = skillStatus(skill);
     card.querySelector('ul').innerHTML = developmentPath(skill);

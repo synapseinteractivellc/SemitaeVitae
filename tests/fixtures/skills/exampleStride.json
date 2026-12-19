@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "skill",
+  "definitions": [{
+    "id": "exampleStride",
+    "name": "Test Stride",
+    "status": "active",
+    "data": {
+      "order": 110,
+      "description": "An isolated skill for the authoring review.",
+      "classification": { "primary": "physical" },
+      "tags": ["movement"],
+      "rarity": "common",
+      "discoveryThreshold": 6,
+      "effects": ["efficiency", "speed"],
+      "contexts": [
+        { "effectId": "efficiency", "activityId": "running", "rate": 1 },
+        { "effectId": "speed", "activityId": "running", "rate": 1 }
+      ],
+      "allocation": {
+        "inherentShare": 0.5,
+        "inherent": { "efficiency": 1 },
+        "original": { "efficiency": 0.5, "speed": 0.5 }
+      },
+      "insights": {
+        "50": [{
+          "name": "Field Practice",
+          "hint": "An experienced runner knows the way.",
+          "rule": {
+            "type": "all",
+            "rules": [
+              { "type": "skill", "skillId": "running" },
+              { "type": "any", "rules": [
+                { "type": "activityCount", "activityId": "running", "min": 3 },
+                { "type": "mastery", "skillId": "footwork" }
+              ] }
+            ]
+          }
+        }]
+      },
+      "refinements": [
+        {
+          "id": "steady", "name": "Steady Pace", "exceptional": false,
+          "weights": { "efficiency": 1 },
+          "requirements": {
+            "50": { "type": "attribute", "attribute": "Strength", "min": 10 },
+            "75": { "type": "attribute", "attribute": "Strength", "min": 12 }
+          }
+        },
+        {
+          "id": "swift", "name": "Swift Pace", "exceptional": true,
+          "hint": "A swifter pace takes more than practice.",
+          "weights": { "speed": 1 },
+          "requirements": {
+            "50": {
+              "type": "all",
+              "rules": [
+                { "type": "skill", "skillId": "running" },
+                { "type": "any", "rules": [
+                  { "type": "natural", "attribute": "Agility", "min": 1 },
+                  { "type": "attribute", "attribute": "Strength", "min": 12 }
+                ] }
+              ]
+            },
+            "75": { "type": "refinement", "skillId": "exampleStride", "choice": "swift", "level": 50 }
+          }
+        }
+      ]
+    }
+  }]
+}

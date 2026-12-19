@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { bundle, compile } from '../tools/compiler.mjs';
-import { projectFile, sampleWorld } from './world-sample.mjs';
+import { openSample } from './browser-sample.mjs';
+import { sampleWorld } from './world-sample.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
@@ -18,17 +19,7 @@ try {
     page.setDefaultTimeout(4000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    // No server, production files or browser saves are changed. Only substitute the bundle.
-    await page.route('**/*', route => {
-      const url = new URL(route.request().url());
-      if (url.origin !== 'https://world.invalid') return route.abort();
-      if (url.pathname === '/js/generated/content.bundle.js') {
-        return route.fulfill({ contentType: 'application/javascript', body });
-      }
-      if (!/^\/(game\.html|(?:js|css)\/[\w./-]+\.(?:js|css))$/.test(url.pathname)) return route.abort();
-      return route.fulfill({ path: projectFile(url.pathname.slice(1)) });
-    });
-    await page.goto('https://world.invalid/game.html');
+    await openSample(page, body);
     await page.fill('#name', 'Traveler');
     await page.press('#name', 'Enter');
     await page.click('[data-speed="0"]');

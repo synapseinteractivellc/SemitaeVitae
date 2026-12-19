@@ -1,110 +1,29 @@
 'use strict';
 
-// Skill rarity hierarchy, ordered from lowest to highest.
-const SKILL_RARITIES = [
-  'Common',
-  'Uncommon',
-  'Scarce',
-  'Rare',
-  'Epic',
-  'Legendary',
-  'Mythic',
-  'Pinnacle',
-];
+// Index immutable catalog records once. Character slots hold only development state.
+const RARITY_PROFILES = new Map(SemitaeContent.list('rarity')
+  .sort((a, b) => a.data.rank - b.data.rank).map(r => [r.name, r.data]));
+const SKILL_RARITIES = [...RARITY_PROFILES.keys()];
+const SKILLS = Object.create(null);
+const SKILL_EFFECTS = Object.create(null);
+const REFINEMENTS = Object.create(null);
 
-// Skill definitions use permanent IDs.
-// Names and descriptions may change without breaking saved characters.
-const SKILLS = {
-  basicSwordsmanship: {
-    name: 'Basic Swordsmanship',
-    rarity: 'Common',
-    description:
-      'An understanding of fundamental sword strikes and weapon handling.',
-    tags: ['martial', 'weapon', 'sword'],
-    discoveryThreshold: 100,
-  },
-
-  unarmedCombat: {
-    name: 'Unarmed Combat',
-    rarity: 'Common',
-    description:
-      'An understanding of how to use your own body as a weapon.',
-    tags: ['martial', 'unarmed'],
-    discoveryThreshold: 100,
-  },
-
-  footwork: {
-    name: 'Footwork',
-    rarity: 'Common',
-    description:
-      'The ability to maintain balance, positioning and control while moving.',
-    tags: ['martial', 'movement'],
-    discoveryThreshold: 300,
-  },
-
-  running: {
-    name: 'Running',
-    rarity: 'Common',
-    description:
-      'An understanding of efficient stride, breathing and sustained movement.',
-    tags: ['physical', 'movement'],
-    discoveryThreshold: 100,
-  },
-
-  conditioning: {
-    name: 'Conditioning',
-    rarity: 'Common',
-    description:
-      'The ability to sustain physical exertion more efficiently.',
-    tags: ['physical', 'endurance'],
-    discoveryThreshold: 450,
-  },
-
-  gathering: {
-    name: 'Gathering',
-    rarity: 'Common',
-    description:
-      'The ability to recognize and collect useful natural resources.',
-    tags: ['survival', 'acquisition'],
-    discoveryThreshold: 150,
-  },
-
-  observation: {
-    name: 'Observation',
-    rarity: 'Common',
-    description:
-      'The ability to notice meaningful details that others might overlook.',
-    tags: ['awareness', 'knowledge'],
-    discoveryThreshold: 400,
-  },
-
-  meditation: {
-    name: 'Meditation',
-    rarity: 'Common',
-    description:
-      'The ability to quiet the mind and establish inner equilibrium.',
-    tags: ['mental', 'recovery'],
-    discoveryThreshold: 200,
-  },
-
-  concentration: {
-    name: 'Concentration',
-    rarity: 'Common',
-    description:
-      'The ability to maintain deliberate attention despite distractions.',
-    tags: ['mental', 'discipline'],
-    discoveryThreshold: 600,
-  },
-
-  manaSense: {
-    name: 'Mana Sense',
-    rarity: 'Common',
-    description:
-      'The ability to perceive the subtle presence and movement of mana.',
-    tags: ['magical', 'awareness'],
-    discoveryThreshold: 900,
-  },
-};
+for (const { id, name, data } of SemitaeContent.list('skill').sort((a, b) => a.data.order - b.data.order)) {
+  const rarity = SemitaeContent.get('rarity', data.rarity).name;
+  SKILLS[id] = { ...data, name, rarity };
+  REFINEMENTS[id] = [...data.refinements];
+  const bindings = Object.create(null);
+  for (const { effectId, activityId, rate } of data.contexts) {
+    const stat = SemitaeContent.get('effect', effectId).data.handler;
+    const binding = bindings[effectId] ??= { stat, actions: [], rate };
+    binding.actions.push(activityId);
+  }
+  // The compiler sorts JSON keys. Preserve authored benefit order on cards.
+  const ordered = weights => Object.fromEntries(data.effects
+    .filter(key => Object.hasOwn(weights, key)).map(key => [key, weights[key]]));
+  const { inherentShare, inherent, original } = data.allocation;
+  SKILL_EFFECTS[id] = { inherentShare, inherent: ordered(inherent), original: ordered(original), bindings };
+}
 
 // Initialize skill-related character data.
 // Existing characters retain their original skill slots.

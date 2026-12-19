@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "observation",
+      "status": "active",
+      "name": "Observation",
+      "data": {
+        "order": 70,
+        "description": "The ability to notice meaningful details that others might overlook.",
+        "classification": {
+          "primary": "perceptual"
+        },
+        "tags": [
+          "awareness",
+          "knowledge"
+        ],
+        "rarity": "common",
+        "discoveryThreshold": 400,
+        "effects": [
+          "training",
+          "detection",
+          "appraisal"
+        ],
+        "contexts": [
+          {
+            "effectId": "training",
+            "activityId": "gatherBranches",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": {
+            "training": 1
+          },
+          "original": {
+            "detection": 0.5,
+            "appraisal": 0.5
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "detection",
+            "name": "Detection",
+            "exceptional": false,
+            "weights": {
+              "detection": 0.8,
+              "appraisal": 0.2
+            }
+          },
+          {
+            "id": "appraisal",
+            "name": "Appraisal",
+            "exceptional": false,
+            "weights": {
+              "detection": 0.2,
+              "appraisal": 0.8
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

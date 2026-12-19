@@ -91,13 +91,6 @@ function resolveRecord(records, status, reject, type, id, path) {
   return target.record;
 }
 
-// Only contribution targets can still live in Growth's JS skill catalog.
-// Remove this bridge when Milestone 6 migrates the ten definitions.
-export const growthSkillIds = Object.freeze([
-  'basicSwordsmanship', 'unarmedCombat', 'footwork', 'running', 'conditioning',
-  'gathering', 'observation', 'meditation', 'concentration', 'manaSense',
-]);
-
 function checkRelationships(records) {
   const parents = new Map();
   const offerings = new Map();
@@ -111,9 +104,7 @@ function checkRelationships(records) {
       const skills = new Set();
       contributions.forEach(({ skill }, i) => {
         const path = base + '/' + i + '/skill';
-        if (skill.type !== 'skill' || records.has(key(skill)) || !growthSkillIds.includes(skill.id)) {
-          resolve(skill, 'skill', path);
-        }
+        resolve(skill, 'skill', path);
         if (skills.has(skill.id)) reject(path + '/id', 'Duplicate contribution to ' + key(skill));
         skills.add(skill.id);
       });

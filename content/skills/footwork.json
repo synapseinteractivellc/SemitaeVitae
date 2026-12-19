@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "footwork",
+      "status": "active",
+      "name": "Footwork",
+      "data": {
+        "order": 30,
+        "description": "The ability to maintain balance, positioning and control while moving.",
+        "classification": {
+          "primary": "martial"
+        },
+        "tags": [
+          "martial",
+          "movement"
+        ],
+        "rarity": "common",
+        "discoveryThreshold": 300,
+        "effects": [
+          "efficiency",
+          "balance",
+          "evasion"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "swordPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "unarmedPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "running",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.6,
+          "inherent": {
+            "efficiency": 1
+          },
+          "original": {
+            "balance": 0.5,
+            "evasion": 0.5
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "balance",
+            "name": "Balance",
+            "exceptional": false,
+            "weights": {
+              "balance": 0.8,
+              "evasion": 0.2
+            }
+          },
+          {
+            "id": "evasion",
+            "name": "Evasion",
+            "exceptional": false,
+            "weights": {
+              "balance": 0.2,
+              "evasion": 0.8
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

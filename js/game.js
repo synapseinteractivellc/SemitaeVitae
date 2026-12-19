@@ -78,7 +78,7 @@ function renderSkills() {
       ${Object.entries(character.declinedSkills).map(([skillId, record]) => {
         const enabled = isRediscoveryEnabled(character, skillId);
         return `<article class="tile">
-          <div class="skill-heading"><h3>${SKILLS[skillId].name}</h3><span class="skill-rarity">${SKILLS[skillId].rarity}</span></div>
+          <div class="skill-heading"><h3>${escapeContent(SKILLS[skillId].name)}</h3><span class="skill-rarity">${escapeContent(SKILLS[skillId].rarity)}</span></div>
           <p class="muted">Declined ${record.timesDeclined} ${record.timesDeclined === 1 ? 'time' : 'times'}</p>
           <label class="rediscovery-control"><input type="checkbox" data-rediscovery="${skillId}" ${enabled ? 'checked' : ''}> Allow rediscovery</label>
           <p class="muted" data-rediscovery-status="${skillId}">${rediscoveryStatus(enabled)}</p>
@@ -123,7 +123,7 @@ function renderTab(tab) {
           }
           if (entry.type === 'growth') milestone = entry;
           if (!milestone) return '';
-          return `<article class="tile journal-entry"><p class="eyebrow">AGE ${entry.age} · ${formatWorldTime(entry.worldTime ?? 0)}</p><h3>${milestone.title}</h3><p>${escapeContent(milestone.description)}</p></article>`;
+          return `<article class="tile journal-entry"><p class="eyebrow">AGE ${entry.age} · ${formatWorldTime(entry.worldTime ?? 0)}</p><h3>${escapeContent(milestone.title)}</h3><p>${escapeContent(milestone.description)}</p></article>`;
         }).join('')}</div>`;
       break;
   }

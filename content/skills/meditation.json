@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "meditation",
+      "status": "active",
+      "name": "Meditation",
+      "data": {
+        "order": 80,
+        "description": "The ability to quiet the mind and establish inner equilibrium.",
+        "classification": {
+          "primary": "mental"
+        },
+        "tags": [
+          "mental",
+          "recovery"
+        ],
+        "rarity": "common",
+        "discoveryThreshold": 200,
+        "effects": [
+          "training",
+          "recovery",
+          "clarity",
+          "composure"
+        ],
+        "contexts": [
+          {
+            "effectId": "training",
+            "activityId": "meditation",
+            "rate": 2
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "meditation",
+            "rate": 2
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": {
+            "training": 0.6,
+            "recovery": 0.4
+          },
+          "original": {
+            "clarity": 0.5,
+            "composure": 0.5
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "clarity",
+            "name": "Clarity",
+            "exceptional": false,
+            "weights": {
+              "clarity": 0.8,
+              "composure": 0.2
+            }
+          },
+          {
+            "id": "composure",
+            "name": "Composure",
+            "exceptional": false,
+            "weights": {
+              "clarity": 0.2,
+              "composure": 0.8
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

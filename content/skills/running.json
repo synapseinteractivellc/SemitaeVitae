@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "running",
+      "status": "active",
+      "name": "Running",
+      "data": {
+        "order": 40,
+        "description": "An understanding of efficient stride, breathing and sustained movement.",
+        "classification": {
+          "primary": "physical"
+        },
+        "tags": [
+          "physical",
+          "movement"
+        ],
+        "rarity": "common",
+        "discoveryThreshold": 100,
+        "effects": [
+          "efficiency",
+          "training",
+          "sprint",
+          "distance"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "running",
+            "rate": 2
+          },
+          {
+            "effectId": "training",
+            "activityId": "running",
+            "rate": 2
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": {
+            "efficiency": 0.6,
+            "training": 0.4
+          },
+          "original": {
+            "sprint": 0.5,
+            "distance": 0.5
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "sprint",
+            "name": "Sprint",
+            "exceptional": false,
+            "weights": {
+              "sprint": 0.8,
+              "distance": 0.2
+            }
+          },
+          {
+            "id": "distance",
+            "name": "Distance",
+            "exceptional": false,
+            "weights": {
+              "sprint": 0.2,
+              "distance": 0.8
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

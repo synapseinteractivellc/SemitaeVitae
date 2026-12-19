@@ -65,7 +65,14 @@
       "properties": {
         "rank": { "type": "integer", "minimum": 1 },
         "baseBudget": { "type": "number", "minimum": 0 },
-        "perLevel": { "type": "number", "exclusiveMinimum": 0 }
+        "perLevel": { "type": "number", "exclusiveMinimum": 0 },
+        "dedication": {
+          "type": "object", "additionalProperties": false, "required": ["50", "75"],
+          "properties": {
+            "50": { "type": "number", "exclusiveMinimum": 0 },
+            "75": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
       }
     },
     "effect": {
@@ -101,11 +108,61 @@
         "min": { "type": "number", "minimum": 0 }
       }
     },
+    "weights": {
+      "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/definitions/id" },
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "insightPaths": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "hint", "rule"],
+        "properties": {
+          "name": { "$ref": "#/definitions/description" },
+          "hint": { "$ref": "#/definitions/description" },
+          "hintRule": { "$ref": "#/definitions/rule" },
+          "rule": { "$ref": "#/definitions/rule" }
+        }
+      }
+    },
+    "refinement": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "exceptional", "weights"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/description" },
+        "exceptional": { "type": "boolean" },
+        "hint": { "$ref": "#/definitions/description" },
+        "weights": { "$ref": "#/definitions/weights" },
+        "requirements": {
+          "type": "object", "additionalProperties": false, "required": ["50", "75"],
+          "properties": {
+            "50": { "$ref": "#/definitions/rule" },
+            "75": { "$ref": "#/definitions/rule" }
+          }
+        }
+      }
+    },
     "skill": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["discoveryThreshold", "classification"],
+      "required": ["discoveryThreshold", "classification", "order", "description", "rarity", "effects", "contexts", "allocation", "insights", "refinements"],
       "properties": {
+        "order": { "type": "integer", "minimum": 0 },
+        "description": { "$ref": "#/definitions/description" },
+        "allocation": {
+          "type": "object", "additionalProperties": false, "required": ["inherentShare", "inherent", "original"],
+          "properties": {
+            "inherentShare": { "type": "number", "minimum": 0, "maximum": 1 },
+            "inherent": { "$ref": "#/definitions/weights" },
+            "original": { "$ref": "#/definitions/weights" }
+          }
+        },
+        "insights": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "50": { "$ref": "#/definitions/insightPaths" },
+            "75": { "$ref": "#/definitions/insightPaths" }
+          }
+        },
         "discoveryThreshold": { "type": "number", "exclusiveMinimum": 0 },
         "classification": {
           "type": "object", "additionalProperties": false, "required": ["primary"],
@@ -128,14 +185,15 @@
         "contexts": {
           "type": "array", "uniqueItems": true,
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["effectId", "activityId"],
+            "type": "object", "additionalProperties": false, "required": ["effectId", "activityId", "rate"],
             "properties": {
               "effectId": { "$ref": "#/definitions/id" },
-              "activityId": { "$ref": "#/definitions/id" }
+              "activityId": { "$ref": "#/definitions/id" },
+              "rate": { "type": "number", "exclusiveMinimum": 0 }
             }
           }
         },
-        "refinementChoices": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "\\S" } },
+        "refinements": { "type": "array", "items": { "$ref": "#/definitions/refinement" } },
         "requirement": { "$ref": "#/definitions/rule" }
       }
     },

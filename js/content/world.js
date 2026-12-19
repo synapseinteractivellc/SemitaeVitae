@@ -5,7 +5,7 @@
 const STARTING_LOCATION = 'gwendon';
 
 function escapeContent(text) {
-  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
 
 function contributionRates(contributions) {

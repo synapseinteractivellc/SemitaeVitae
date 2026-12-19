@@ -3,7 +3,7 @@
   "purpose": "game",
   "type": "rarity",
   "definitions": [
-    {"id": "common", "status": "active", "name": "Common", "data": {"rank": 1, "baseBudget": 0, "perLevel": 0.1}},
+    {"id": "common", "status": "active", "name": "Common", "data": {"rank": 1, "baseBudget": 0, "perLevel": 0.1, "dedication": {"50": 600, "75": 1800}}},
     {"id": "uncommon", "status": "active", "name": "Uncommon", "data": {"rank": 2, "baseBudget": 5, "perLevel": 0.2}},
     {"id": "scarce", "status": "active", "name": "Scarce", "data": {"rank": 3, "baseBudget": 15, "perLevel": 0.35}},
     {"id": "rare", "status": "active", "name": "Rare", "data": {"rank": 4, "baseBudget": 35, "perLevel": 0.65}},

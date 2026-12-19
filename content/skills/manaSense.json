@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "manaSense",
+      "status": "active",
+      "name": "Mana Sense",
+      "data": {
+        "order": 100,
+        "description": "The ability to perceive the subtle presence and movement of mana.",
+        "classification": {
+          "primary": "magical"
+        },
+        "tags": [
+          "magical",
+          "awareness"
+        ],
+        "rarity": "common",
+        "discoveryThreshold": 900,
+        "effects": [
+          "sensitivity",
+          "range",
+          "resolution"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": {
+            "sensitivity": 1
+          },
+          "original": {
+            "range": 0.5,
+            "resolution": 0.5
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "range",
+            "name": "Range",
+            "exceptional": false,
+            "weights": {
+              "range": 0.8,
+              "resolution": 0.2
+            }
+          },
+          {
+            "id": "resolution",
+            "name": "Resolution",
+            "exceptional": false,
+            "weights": {
+              "range": 0.2,
+              "resolution": 0.8
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

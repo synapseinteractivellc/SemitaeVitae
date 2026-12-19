@@ -43,7 +43,8 @@ function checkRule(rule, path, lookup, reject) {
   for (const field of ['inputId', 'resultId', 'skillId']) {
     if (!rule[field]) continue;
     const skill = lookup('skill', rule[field], path + '/' + field);
-    if (rule.choice && !skill.data.refinementChoices?.includes(rule.choice)) {
+    if (rule.choice && !['Balanced', 'balanced'].includes(rule.choice) &&
+        !skill.data.refinements.some(r => r.name === rule.choice || r.id === rule.choice)) {
       reject(path + '/choice', 'Unknown refinement ' + rule.choice + ' for ' + skill.id);
     }
   }
@@ -54,6 +55,58 @@ function checkRule(rule, path, lookup, reject) {
   if (rule.type === 'activityCount' && !Number.isInteger(rule.min)) {
     reject(path + '/min', 'Activity count must be an integer');
   }
+}
+
+function checkProgression(data, lookup, reject) {
+  const rarity = lookup('rarity', data.rarity, 'rarity');
+  const bindings = new Map();
+  data.contexts.forEach(({ effectId, activityId, rate }, i) => {
+    const path = 'contexts/' + i;
+    if (!bindings.has(effectId)) bindings.set(effectId, { rate, activities: new Set() });
+    const binding = bindings.get(effectId);
+    if (binding.rate !== rate) reject(path + '/rate', 'One conversion rate is required per effect');
+    if (binding.activities.has(activityId)) reject(path + '/activityId', 'Duplicate activity binding');
+    binding.activities.add(activityId);
+  });
+  function distribution(weights, path) {
+    let total = 0;
+    for (const [id, weight] of Object.entries(weights)) {
+      const effect = lookup('effect', id, path + '/' + id);
+      if (!data.effects.includes(id)) reject(path + '/' + id, 'Effect must be listed on this skill');
+      if (effect.data.implementation === 'growth' && !bindings.has(id)) {
+        reject(path + '/' + id, 'Growth effect requires an activity context');
+      }
+      total += weight;
+    }
+    if (Math.abs(total - 1) > 1e-12) reject(path, 'Effect weights must sum to 1');
+  }
+  distribution(data.allocation.inherent, 'allocation/inherent');
+  distribution(data.allocation.original, 'allocation/original');
+  for (const level of [50, 75]) {
+    if (!rarity.data.dedication && !data.insights[level]) reject('insights/' + level, 'Missing breakthrough path');
+    const names = new Set(['Dedication']);
+    data.insights[level]?.forEach((item, i) => {
+      const path = 'insights/' + level + '/' + i;
+      if (names.has(item.name)) reject(path + '/name', 'Duplicate breakthrough path');
+      names.add(item.name);
+      checkRule(item.rule, path + '/rule', lookup, reject);
+      if (item.hintRule) checkRule(item.hintRule, path + '/hintRule', lookup, reject);
+    });
+  }
+  const identities = new Set(['Balanced', 'balanced']);
+  data.refinements.forEach((option, i) => {
+    const path = 'refinements/' + i;
+    for (const field of ['id', 'name']) {
+      if (identities.has(option[field])) reject(path + '/' + field, 'Duplicate or reserved refinement ' + option[field]);
+    }
+    identities.add(option.id);
+    identities.add(option.name);
+    distribution(option.weights, path + '/weights');
+    if (option.exceptional && !option.requirements) reject(path + '/requirements', 'Exceptional refinement requires qualifications');
+    for (const [level, rule] of Object.entries(option.requirements ?? {})) {
+      checkRule(rule, path + '/requirements/' + level, lookup, reject);
+    }
+  });
 }
 
 export function checkRegistries(records, fail, resolveRecord) {
@@ -70,6 +123,10 @@ export function checkRegistries(records, fail, resolveRecord) {
       unique.set(key, label);
     }
     if (type === 'tier' || type === 'rarity') reserve('rank');
+    if (type === 'rarity') {
+      if (unique.has('rarityName:' + record.name)) fail(file, label, prefix + '/name', 'Duplicate rarity name');
+      unique.set('rarityName:' + record.name, label);
+    }
     if (type === 'attribute') reserve('abbreviation');
     if (type === 'effect') {
       const handler = growthBindings.get(id);
@@ -90,7 +147,6 @@ export function checkRegistries(records, fail, resolveRecord) {
     data.tags?.forEach((tag, i) => lookup('tag', tag, 'tags/' + i));
     if (data.requirement) checkRule(data.requirement, 'requirement', lookup, reject);
     if (type !== 'skill') continue;
-    if (data.rarity) lookup('rarity', data.rarity, 'rarity');
     if (data.classification) {
       const { primary, secondary } = data.classification;
       lookup('classification', primary, 'classification/primary');
@@ -117,5 +173,6 @@ export function checkRegistries(records, fail, resolveRecord) {
       if (!data.effects?.includes(effectId)) reject(path + '/effectId', 'Effect must be listed on this skill');
       if (effect.data.implementation === 'inactive') reject(path + '/effectId', 'Inactive effect cannot bind to an activity');
     });
+    checkProgression(data, lookup, reject);
   }
 }
