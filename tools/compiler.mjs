@@ -1,6 +1,7 @@
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import Ajv from 'ajv';
+import { checkRegistries } from './registries.mjs';
 import { parseTree, getLocation, findNodeAtLocation, printParseErrorCode } from 'jsonc-parser';
 
 const schema = JSON.parse(readFileSync(new URL('../schemas/content.schema.json', import.meta.url), 'utf8'));
@@ -80,6 +81,16 @@ export function readSources(root) {
   return sources;
 }
 
+function resolveRecord(records, status, reject, type, id, path) {
+  const label = type + ':' + id;
+  const target = records.get(label);
+  if (!target) reject(path, 'Unknown reference ' + label);
+  if (status === 'active' && target.record.status !== 'active') {
+    reject(path, label + ' is ' + target.record.status + ', expected active');
+  }
+  return target.record;
+}
+
 function checkRelationships(records) {
   const parents = new Map();
   const offerings = new Map();
@@ -87,11 +98,7 @@ function checkRelationships(records) {
     const reject = (path, message) => fail(file, source, prefix + '/data/' + path, message);
     function resolve(ref, type, path) {
       if (ref.type !== type) reject(path + '/type', 'Expected ' + type + ', received ' + ref.type);
-      const target = records.get(key(ref));
-      if (!target) reject(path + '/id', 'Unknown reference ' + key(ref));
-      if (record.status === 'active' && target.record.status !== 'active') {
-        reject(path + '/id', key(ref) + ' is ' + target.record.status + ', expected active');
-      }
+      resolveRecord(records, record.status, reject, type, ref.id, path + '/id');
     }
     const data = record.data;
     if (record.type === 'activity') {
@@ -151,12 +158,15 @@ export function compile(sources) {
       const prefix = '/definitions/' + index;
       const label = module.type + ':' + (entry.id ?? '#' + index);
       validate('definition', entry, file, label, prefix);
+      // Growth's permanent attribute keys use their original capitalisation.
+      if (module.type !== 'attribute') validate('id', entry.id, file, label, prefix + '/id');
       validate(module.type, entry.data, file, label, prefix + '/data');
       if (records.has(label)) fail(file, label, prefix + '/id', 'Duplicate ID, first in ' + records.get(label).file);
       records.set(label, { file, prefix, record: { type: module.type, ...entry } });
     });
   }
   checkRelationships(records);
+  checkRegistries(records, fail, resolveRecord);
   const included = new Set();
   release.include.forEach((ref, i) => {
     const label = key(ref);

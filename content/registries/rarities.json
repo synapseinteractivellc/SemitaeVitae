@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "rarity",
+  "definitions": [
+    {"id": "common", "status": "active", "name": "Common", "data": {"rank": 1, "baseBudget": 0, "perLevel": 0.1}},
+    {"id": "uncommon", "status": "active", "name": "Uncommon", "data": {"rank": 2, "baseBudget": 5, "perLevel": 0.2}},
+    {"id": "scarce", "status": "active", "name": "Scarce", "data": {"rank": 3, "baseBudget": 15, "perLevel": 0.35}},
+    {"id": "rare", "status": "active", "name": "Rare", "data": {"rank": 4, "baseBudget": 35, "perLevel": 0.65}},
+    {"id": "epic", "status": "active", "name": "Epic", "data": {"rank": 5, "baseBudget": 75, "perLevel": 1.25}},
+    {"id": "legendary", "status": "active", "name": "Legendary", "data": {"rank": 6, "baseBudget": 150, "perLevel": 2.5}},
+    {"id": "mythic", "status": "active", "name": "Mythic", "data": {"rank": 7, "baseBudget": 300, "perLevel": 5}},
+    {"id": "pinnacle", "status": "active", "name": "Pinnacle", "data": {"rank": 8, "baseBudget": 600, "perLevel": 10}}
+  ]
+}

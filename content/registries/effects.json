@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "effect",
+  "definitions": [
+    {"id": "training", "status": "active", "name": "Training", "data": {"implementation": "growth", "handler": "training"}},
+    {"id": "efficiency", "status": "active", "name": "Efficiency", "data": {"implementation": "growth", "handler": "efficiency"}},
+    {"id": "speed", "status": "active", "name": "Speed", "data": {"implementation": "growth", "handler": "speed"}},
+    {"id": "recovery", "status": "active", "name": "Recovery", "data": {"implementation": "growth", "handler": "recovery"}},
+    {"id": "practiceFocus", "status": "active", "name": "Practice Focus", "data": {"implementation": "growth", "handler": "training"}},
+    {"id": "practiceEfficiency", "status": "active", "name": "Practice Efficiency", "data": {"implementation": "growth", "handler": "efficiency"}},
+    {"id": "runningEfficiency", "status": "active", "name": "Running Efficiency", "data": {"implementation": "growth", "handler": "efficiency"}},
+    {"id": "accuracy", "status": "active", "name": "Accuracy", "data": {"implementation": "inactive"}},
+    {"id": "strikePower", "status": "active", "name": "Strike Power", "data": {"implementation": "inactive"}},
+    {"id": "parry", "status": "active", "name": "Parry", "data": {"implementation": "inactive"}},
+    {"id": "criticalChance", "status": "active", "name": "Critical Chance", "data": {"implementation": "inactive"}},
+    {"id": "defense", "status": "active", "name": "Defense", "data": {"implementation": "inactive"}},
+    {"id": "balance", "status": "active", "name": "Balance", "data": {"implementation": "inactive"}},
+    {"id": "evasion", "status": "active", "name": "Evasion", "data": {"implementation": "inactive"}},
+    {"id": "sprint", "status": "active", "name": "Sprint", "data": {"implementation": "inactive"}},
+    {"id": "distance", "status": "active", "name": "Distance", "data": {"implementation": "inactive"}},
+    {"id": "detection", "status": "active", "name": "Detection", "data": {"implementation": "inactive"}},
+    {"id": "appraisal", "status": "active", "name": "Appraisal", "data": {"implementation": "inactive"}},
+    {"id": "clarity", "status": "active", "name": "Clarity", "data": {"implementation": "inactive"}},
+    {"id": "composure", "status": "active", "name": "Composure", "data": {"implementation": "inactive"}},
+    {"id": "attention", "status": "active", "name": "Attention", "data": {"implementation": "inactive"}},
+    {"id": "persistence", "status": "active", "name": "Persistence", "data": {"implementation": "inactive"}},
+    {"id": "sensitivity", "status": "active", "name": "Sensitivity", "data": {"implementation": "inactive"}},
+    {"id": "range", "status": "active", "name": "Range", "data": {"implementation": "inactive"}},
+    {"id": "resolution", "status": "active", "name": "Resolution", "data": {"implementation": "inactive"}}
+  ]
+}

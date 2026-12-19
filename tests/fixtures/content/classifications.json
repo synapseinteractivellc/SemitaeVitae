@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "classification",
+  "definitions": [
+    { "id": "exampleClass", "status": "active", "name": "Example Classification", "data": {} }
+  ]
+}

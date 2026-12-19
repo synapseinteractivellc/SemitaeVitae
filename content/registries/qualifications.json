@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "qualification",
+  "definitions": [
+    {"id": "all", "status": "active", "name": "All", "data": {"basis": "logical"}},
+    {"id": "any", "status": "active", "name": "Any", "data": {"basis": "logical"}},
+    {"id": "natural", "status": "active", "name": "Natural Attribute Growth", "data": {"basis": "natural"}},
+    {"id": "attribute", "status": "active", "name": "Permanent Attribute Total", "data": {"basis": "permanent"}},
+    {"id": "skill", "status": "active", "name": "Current Skill", "data": {"basis": "current"}},
+    {"id": "skillLevel", "status": "active", "name": "Skill Level", "data": {"basis": "current"}},
+    {"id": "dedication", "status": "active", "name": "Dedication", "data": {"basis": "current"}},
+    {"id": "refinement", "status": "active", "name": "Current Refinement", "data": {"basis": "current"}},
+    {"id": "highestSkillLevel", "status": "active", "name": "Highest Skill Level", "data": {"basis": "historical"}},
+    {"id": "historicalRefinement", "status": "active", "name": "Historical Refinement", "data": {"basis": "historical"}},
+    {"id": "mastery", "status": "active", "name": "Mastery", "data": {"basis": "historical"}},
+    {"id": "activityCount", "status": "active", "name": "Activity Count", "data": {"basis": "historical"}},
+    {"id": "merger", "status": "active", "name": "Merger History", "data": {"basis": "historical"}},
+    {"id": "evolution", "status": "active", "name": "Evolution History", "data": {"basis": "historical"}}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "classification",
+  "definitions": [
+    {"id": "martial", "status": "active", "name": "Martial", "data": {}},
+    {"id": "physical", "status": "active", "name": "Physical", "data": {}},
+    {"id": "mental", "status": "active", "name": "Mental", "data": {}},
+    {"id": "perceptual", "status": "active", "name": "Perceptual", "data": {}},
+    {"id": "survival", "status": "active", "name": "Survival", "data": {}},
+    {"id": "gathering", "status": "active", "name": "Gathering", "data": {}},
+    {"id": "spiritual", "status": "active", "name": "Spiritual", "data": {}},
+    {"id": "crafting", "status": "active", "name": "Crafting", "data": {}},
+    {"id": "magical", "status": "active", "name": "Magical", "data": {}}
+  ]
+}

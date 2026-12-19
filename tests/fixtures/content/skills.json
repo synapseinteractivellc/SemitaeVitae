@@ -5,7 +5,7 @@
   "definitions": [
     {
       "id": "exampleSkill", "status": "active", "name": "Example Skill",
-      "data": { "discoveryThreshold": 100 }
+      "data": { "discoveryThreshold": 100, "classification": { "primary": "exampleClass" } }
     }
   ]
 }

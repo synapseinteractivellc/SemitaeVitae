@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "attribute",
+  "definitions": [
+    {"id": "Vitality", "status": "active", "name": "Vitality", "data": {"group": "physical", "abbreviation": "VIT"}},
+    {"id": "Endurance", "status": "active", "name": "Endurance", "data": {"group": "physical", "abbreviation": "END"}},
+    {"id": "Strength", "status": "active", "name": "Strength", "data": {"group": "physical", "abbreviation": "STR"}},
+    {"id": "Agility", "status": "active", "name": "Agility", "data": {"group": "physical", "abbreviation": "AGI"}},
+    {"id": "Perception", "status": "active", "name": "Perception", "data": {"group": "physical", "abbreviation": "PER"}},
+    {"id": "Reaction", "status": "active", "name": "Reaction", "data": {"group": "physical", "abbreviation": "REA"}},
+    {"id": "Resistance", "status": "active", "name": "Resistance", "data": {"group": "mental", "abbreviation": "RES"}},
+    {"id": "Willpower", "status": "active", "name": "Willpower", "data": {"group": "mental", "abbreviation": "WIL"}},
+    {"id": "Intelligence", "status": "active", "name": "Intelligence", "data": {"group": "mental", "abbreviation": "INT"}},
+    {"id": "Wisdom", "status": "active", "name": "Wisdom", "data": {"group": "mental", "abbreviation": "WIS"}},
+    {"id": "Control", "status": "active", "name": "Control", "data": {"group": "mental", "abbreviation": "CON"}},
+    {"id": "Focus", "status": "active", "name": "Focus", "data": {"group": "mental", "abbreviation": "FOC"}}
+  ]
+}

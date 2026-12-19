@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "tier",
+  "definitions": [
+    {"id": "red", "status": "active", "name": "Red", "data": {"rank": 1}},
+    {"id": "orange", "status": "active", "name": "Orange", "data": {"rank": 2}},
+    {"id": "yellow", "status": "active", "name": "Yellow", "data": {"rank": 3}},
+    {"id": "green", "status": "active", "name": "Green", "data": {"rank": 4}},
+    {"id": "blue", "status": "active", "name": "Blue", "data": {"rank": 5}},
+    {"id": "indigo", "status": "active", "name": "Indigo", "data": {"rank": 6}},
+    {"id": "violet", "status": "active", "name": "Violet", "data": {"rank": 7}},
+    {"id": "white", "status": "active", "name": "White", "data": {"rank": 8}}
+  ]
+}

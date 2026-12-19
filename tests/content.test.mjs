@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -48,7 +48,7 @@ const places = 'world/places.json';
 test('location → offering → activity → skill resolves through a read-only catalog', () => {
   const code = bundle(compile(sample()));
   const catalog = runInNewContext(runtime + '\n' + code + 'SemitaeContent');
-  assert.equal(catalog.size, 4);
+  assert.equal(catalog.size, 5);
   const yard = catalog.get('location', 'exampleYard');
   const offering = yard.data.offerings[0];
   const activity = catalog.get(offering.activity.type, offering.activity.id);
@@ -172,7 +172,9 @@ test('production bundle matches reviewed inputs and excludes fixture data', () =
   const data = compile(readSources(path('content')));
   const code = readFileSync(path('js/generated/content.bundle.js'), 'utf8');
   assert.equal(code, bundle(data));
-  assert.equal(data.length, 0, 'Growth is still the sole gameplay content source in Milestone 3');
+  assert.ok(data.length > 0);
+  assert.ok(data.every(item => !['skill', 'activity', 'location'].includes(item.type)),
+    'Growth is still the sole gameplay content source in Milestone 4');
 });
 
 test('CLI rebuilds reproducibly, refuses stale bundles and preserves output on failure', t => {
@@ -182,7 +184,7 @@ test('CLI rebuilds reproducibly, refuses stale bundles and preserves output on f
   t.after(() => {
     if (dirname(root) === path('tests')) rmSync(root, { recursive: true, force: true });
   });
-  for (const file of ['tools/compiler.mjs', 'tools/content.mjs', 'schemas/content.schema.json']) {
+  for (const file of ['tools/compiler.mjs', 'tools/content.mjs', 'tools/registries.mjs', 'tools/stage-pages.mjs', 'schemas/content.schema.json']) {
     mkdirSync(dirname(join(root, file)), { recursive: true });
     copyFileSync(path(file), join(root, file));
   }
@@ -193,7 +195,8 @@ test('CLI rebuilds reproducibly, refuses stale bundles and preserves output on f
   }
   const output = join(root, 'js/generated/content.bundle.js');
   function cli(mode, status = 0) {
-    const result = spawnSync(process.execPath, ['tools/content.mjs', mode], { cwd: root, encoding: 'utf8' });
+    const args = mode === 'stage' ? ['tools/stage-pages.mjs'] : ['tools/content.mjs', mode];
+    const result = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8' });
     assert.equal(result.status, status, result.stderr);
     return result.stderr;
   }
@@ -205,8 +208,30 @@ test('CLI rebuilds reproducibly, refuses stale bundles and preserves output on f
   cli('check');
   writeFileSync(output, 'stale');
   assert.match(cli('check', 1), /differs from source/);
+  assert.match(cli('stage', 1), /stale content bundle/);
   cli('build');
   writeFileSync(join(root, 'content', activities), sample().get(activities).replace('exampleSkill', 'missing'));
   assert.match(cli('build', 1), /activities.json .*activity:exampleActivity .*skill\/id .*Unknown reference/);
   assert.deepEqual(readFileSync(output), first);
+  assert.match(cli('check', 1), /Unknown reference skill:missing/);
+  assert.match(cli('stage', 1), /Unknown reference skill:missing/);
+  assert.ok(!existsSync(join(root, '_site')));
+
+  // Restore the activity but leave a dangling registry reference. The old
+  // bundle still matches the last valid build and cannot authorise staging.
+  writeFileSync(join(root, 'content', activities), sample().get(activities));
+  writeFileSync(join(root, 'content', skills), sample().get(skills).replace('exampleClass', 'missingClass'));
+  assert.match(cli('build', 1), /Unknown reference classification:missingClass/);
+  assert.match(cli('stage', 1), /Unknown reference classification:missingClass/);
+  assert.deepEqual(readFileSync(output), first);
+  assert.ok(!existsSync(join(root, '_site')));
+
+  writeFileSync(join(root, 'content', skills), sample().get(skills));
+  mkdirSync(join(root, 'docs'));
+  writeFileSync(join(root, 'index.html'), '<main>Test</main>');
+  writeFileSync(join(root, 'docs/principles-of-ascension.html'), '<main>Test</main>');
+  writeFileSync(join(root, 'game.html'), '<script src="js/generated/content.bundle.js" defer></script>');
+  cli('stage');
+  assert.deepEqual(readFileSync(join(root, '_site/js/generated/content.bundle.js')), first);
+  assert.ok(!existsSync(join(root, '_site/content')));
 });

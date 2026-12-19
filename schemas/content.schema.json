@@ -2,14 +2,15 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "definitions": {
     "id": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*(?:[.][a-zA-Z0-9]+)*$" },
-    "kind": { "enum": ["skill", "activity", "location"] },
+    "recordId": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*(?:[.][a-zA-Z0-9]+)*$" },
+    "kind": { "enum": ["skill", "activity", "location", "classification", "tag", "attribute", "rarity", "tier", "effect", "qualification"] },
     "reference": {
       "type": "object",
       "additionalProperties": false,
       "required": ["type", "id"],
       "properties": {
         "type": { "$ref": "#/definitions/kind" },
-        "id": { "$ref": "#/definitions/id" }
+        "id": { "$ref": "#/definitions/recordId" }
       }
     },
     "release": {
@@ -37,18 +38,105 @@
       "additionalProperties": false,
       "required": ["id", "status", "name", "data"],
       "properties": {
-        "id": { "$ref": "#/definitions/id" },
+        "id": { "$ref": "#/definitions/recordId" },
         "status": { "enum": ["draft", "approved", "active"] },
         "name": { "type": "string", "pattern": "\\S" },
         "data": { "type": "object" }
       }
     },
+    "classification": { "type": "object", "additionalProperties": false },
+    "tag": { "type": "object", "additionalProperties": false },
+    "attribute": {
+      "type": "object", "additionalProperties": false,
+      "required": ["group", "abbreviation"],
+      "properties": {
+        "group": { "enum": ["physical", "mental"] },
+        "abbreviation": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      }
+    },
+    "tier": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rank"],
+      "properties": { "rank": { "type": "integer", "minimum": 1 } }
+    },
+    "rarity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rank", "baseBudget", "perLevel"],
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1 },
+        "baseBudget": { "type": "number", "minimum": 0 },
+        "perLevel": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "effect": {
+      "type": "object", "additionalProperties": false,
+      "required": ["implementation"],
+      "properties": {
+        "implementation": { "enum": ["growth", "inactive"] },
+        "handler": { "$ref": "#/definitions/id" }
+      }
+    },
+    "qualification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["basis"],
+      "properties": {
+        "basis": { "enum": ["logical", "current", "historical", "natural", "permanent"] }
+      }
+    },
+    "ids": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true },
+    "attributes": { "type": "array", "items": { "$ref": "#/definitions/recordId" }, "uniqueItems": true },
+    "rule": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "$ref": "#/definitions/id" },
+        "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/rule" } },
+        "skillId": { "$ref": "#/definitions/id" },
+        "activityId": { "$ref": "#/definitions/id" },
+        "inputId": { "$ref": "#/definitions/id" },
+        "resultId": { "$ref": "#/definitions/id" },
+        "attribute": { "$ref": "#/definitions/recordId" },
+        "choice": { "type": "string", "pattern": "\\S" },
+        "level": { "enum": [50, 75] },
+        "min": { "type": "number", "minimum": 0 }
+      }
+    },
     "skill": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["discoveryThreshold"],
+      "required": ["discoveryThreshold", "classification"],
       "properties": {
-        "discoveryThreshold": { "type": "number", "exclusiveMinimum": 0 }
+        "discoveryThreshold": { "type": "number", "exclusiveMinimum": 0 },
+        "classification": {
+          "type": "object", "additionalProperties": false, "required": ["primary"],
+          "properties": {
+            "primary": { "$ref": "#/definitions/id" },
+            "secondary": { "$ref": "#/definitions/ids" }
+          }
+        },
+        "tags": { "$ref": "#/definitions/ids" },
+        "rarity": { "$ref": "#/definitions/id" },
+        "attributeInfluence": {
+          "type": "object", "additionalProperties": false, "required": ["primary"],
+          "properties": {
+            "primary": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/recordId" }, "uniqueItems": true },
+            "secondary": { "$ref": "#/definitions/attributes" },
+            "tertiary": { "$ref": "#/definitions/attributes" }
+          }
+        },
+        "effects": { "$ref": "#/definitions/ids" },
+        "contexts": {
+          "type": "array", "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["effectId", "activityId"],
+            "properties": {
+              "effectId": { "$ref": "#/definitions/id" },
+              "activityId": { "$ref": "#/definitions/id" }
+            }
+          }
+        },
+        "refinementChoices": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "\\S" } },
+        "requirement": { "$ref": "#/definitions/rule" }
       }
     },
     "activity": {
@@ -56,6 +144,8 @@
       "additionalProperties": false,
       "required": ["durationSeconds", "staminaCost", "contributions"],
       "properties": {
+        "tags": { "$ref": "#/definitions/ids" },
+        "requirement": { "$ref": "#/definitions/rule" },
         "durationSeconds": { "type": "number", "exclusiveMinimum": 0 },
         "staminaCost": { "type": "number", "minimum": 0 },
         "contributions": {
@@ -78,6 +168,8 @@
       "additionalProperties": false,
       "required": ["parent", "offerings"],
       "properties": {
+        "tags": { "$ref": "#/definitions/ids" },
+        "requirement": { "$ref": "#/definitions/rule" },
         "parent": { "anyOf": [{ "type": "null" }, { "$ref": "#/definitions/reference" }] },
         "offerings": {
           "type": "array",
