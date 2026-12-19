@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "exampleActivity", "status": "active", "name": "Example Activity",
+      "data": {
+        "durationSeconds": 60,
+        "staminaCost": 1,
+        "contributions": [
+          { "skill": { "type": "skill", "id": "exampleSkill" }, "discovery": 2, "experience": 0 }
+        ]
+      }
+    }
+  ]
+}

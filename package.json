@@ -1,0 +1,15 @@
+{
+  "name": "semitae-vitae",
+  "private": true,
+  "scripts": {
+    "content:validate": "node tools/content.mjs validate",
+    "content:build": "node tools/content.mjs build",
+    "content:check": "node tools/content.mjs check",
+    "test": "node --test tests/growth.test.cjs tests/growth-baseline.test.cjs tests/content.test.mjs",
+    "check": "npm run content:check && npm test && node tests/growth-benchmark.cjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "jsonc-parser": "3.3.1"
+  }
+}

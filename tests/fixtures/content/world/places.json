@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "exampleTown", "status": "active", "name": "Example Town",
+      "data": { "parent": null, "offerings": [] }
+    },
+    {
+      "id": "exampleYard", "status": "active", "name": "Example Yard",
+      "data": {
+        "parent": { "type": "location", "id": "exampleTown" },
+        "offerings": [
+          { "id": "yardPractice", "activity": { "type": "activity", "id": "exampleActivity" } }
+        ]
+      }
+    }
+  ]
+}

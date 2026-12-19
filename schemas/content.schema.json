@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*(?:[.][a-zA-Z0-9]+)*$" },
+    "kind": { "enum": ["skill", "activity", "location"] },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "$ref": "#/definitions/kind" },
+        "id": { "$ref": "#/definitions/id" }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "include"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "include": { "type": "array", "items": { "$ref": "#/definitions/reference" } }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "purpose", "type", "definitions"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "purpose": { "enum": ["game", "demonstration", "synthetic"] },
+        "type": { "$ref": "#/definitions/kind" },
+        "definitions": { "type": "array", "minItems": 1, "items": { "type": "object" } }
+      }
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "name", "data"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "status": { "enum": ["draft", "approved", "active"] },
+        "name": { "type": "string", "pattern": "\\S" },
+        "data": { "type": "object" }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["discoveryThreshold"],
+      "properties": {
+        "discoveryThreshold": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["durationSeconds", "staminaCost", "contributions"],
+      "properties": {
+        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "staminaCost": { "type": "number", "minimum": 0 },
+        "contributions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["skill", "discovery", "experience"],
+            "properties": {
+              "skill": { "$ref": "#/definitions/reference" },
+              "discovery": { "type": "number", "minimum": 0 },
+              "experience": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parent", "offerings"],
+      "properties": {
+        "parent": { "anyOf": [{ "type": "null" }, { "$ref": "#/definitions/reference" }] },
+        "offerings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "activity"],
+            "properties": {
+              "id": { "$ref": "#/definitions/id" },
+              "activity": { "$ref": "#/definitions/reference" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

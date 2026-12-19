@@ -23,13 +23,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - name: Verify content and Growth baseline
+        run: npm run check
+      - name: Stage public assets
+        run: node tools/stage-pages.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: '.'
+          path: '_site'
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4

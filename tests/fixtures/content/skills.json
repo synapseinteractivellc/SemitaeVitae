@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "exampleSkill", "status": "active", "name": "Example Skill",
+      "data": { "discoveryThreshold": 100 }
+    }
+  ]
+}
