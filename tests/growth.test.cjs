@@ -1,19 +1,9 @@
 'use strict';
-const { readFileSync } = require('node:fs');
-const { join } = require('node:path');
-const { runInNewContext } = require('node:vm');
 const test = require('node:test');
-const assert = require('node:assert/strict');
+const { run } = require('./growth-harness.cjs');
 
-const read = name => readFileSync(join(__dirname, '..', name), 'utf8');
-const source = [...read('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
-  .map(match => match[1]).filter(name => !['js/game.js', 'js/site.js'].includes(name)).map(read).join('\n');
-
-function scenario(name, run) {
-  test(name, () => {
-    const context = { assert, structuredClone, performance: { now: () => 0 } };
-    runInNewContext(source + '\n(' + run.toString() + ')()', context);
-  });
+function scenario(name, check) {
+  test(name, () => run(check));
 }
 
 scenario('all ordinary combinations conserve points at every rarity', () => {

@@ -1,0 +1,248 @@
+{
+  "release": "9583000",
+  "skills": {
+    "basicSwordsmanship": {
+      "name": "Basic Swordsmanship",
+      "rarity": "Common",
+      "threshold": 100,
+      "inherentShare": 0.5,
+      "inherent": { "training": 0.6, "efficiency": 0.4 },
+      "original": { "accuracy": 0.25, "strikePower": 0.25, "parry": 0.25, "criticalChance": 0.25 },
+      "choices": {
+        "Balanced": { "accuracy": 0.25, "strikePower": 0.25, "parry": 0.25, "criticalChance": 0.25 },
+        "Precision": { "accuracy": 0.45, "strikePower": 0.1, "parry": 0.1, "criticalChance": 0.35 },
+        "Power": { "accuracy": 0.1, "strikePower": 0.65, "parry": 0.15, "criticalChance": 0.1 },
+        "Defensive": { "accuracy": 0.2, "strikePower": 0.1, "parry": 0.6, "criticalChance": 0.1 }
+      },
+      "level100Benefits": {
+        "swordPractice": { "efficiency": 0.04, "training": 0.06 }
+      }
+    },
+    "unarmedCombat": {
+      "name": "Unarmed Combat",
+      "rarity": "Common",
+      "threshold": 100,
+      "inherentShare": 0.5,
+      "inherent": { "training": 0.6, "efficiency": 0.4 },
+      "original": { "accuracy": 0.3, "strikePower": 0.4, "defense": 0.3 },
+      "choices": {
+        "Balanced": { "accuracy": 0.3, "strikePower": 0.4, "defense": 0.3 },
+        "Precision": { "accuracy": 0.6, "strikePower": 0.2, "defense": 0.2 },
+        "Power": { "accuracy": 0.15, "strikePower": 0.7, "defense": 0.15 },
+        "Guard": { "accuracy": 0.2, "strikePower": 0.2, "defense": 0.6 }
+      },
+      "level100Benefits": {
+        "unarmedPractice": { "efficiency": 0.04, "training": 0.06 }
+      }
+    },
+    "footwork": {
+      "name": "Footwork",
+      "rarity": "Common",
+      "threshold": 300,
+      "inherentShare": 0.6,
+      "inherent": { "efficiency": 1 },
+      "original": { "balance": 0.5, "evasion": 0.5 },
+      "choices": {
+        "Balanced": { "balance": 0.5, "evasion": 0.5 },
+        "Balance": { "balance": 0.8, "evasion": 0.2 },
+        "Evasion": { "balance": 0.2, "evasion": 0.8 }
+      },
+      "level100Benefits": {
+        "swordPractice": { "efficiency": 0.06 },
+        "unarmedPractice": { "efficiency": 0.06 },
+        "running": { "efficiency": 0.06 }
+      }
+    },
+    "running": {
+      "name": "Running",
+      "rarity": "Common",
+      "threshold": 100,
+      "inherentShare": 0.5,
+      "inherent": { "efficiency": 0.6, "training": 0.4 },
+      "original": { "sprint": 0.5, "distance": 0.5 },
+      "choices": {
+        "Balanced": { "sprint": 0.5, "distance": 0.5 },
+        "Sprint": { "sprint": 0.8, "distance": 0.2 },
+        "Distance": { "sprint": 0.2, "distance": 0.8 }
+      },
+      "level100Benefits": {
+        "running": { "efficiency": 0.06, "training": 0.04 }
+      }
+    },
+    "conditioning": {
+      "name": "Conditioning",
+      "rarity": "Common",
+      "threshold": 450,
+      "inherentShare": 0.5,
+      "inherent": { "efficiency": 1 },
+      "original": { "practiceEfficiency": 0.5, "runningEfficiency": 0.5 },
+      "choices": {
+        "Balanced": { "practiceEfficiency": 0.5, "runningEfficiency": 0.5 },
+        "Martial Endurance": { "practiceEfficiency": 0.8, "runningEfficiency": 0.2 },
+        "Distance Endurance": { "practiceEfficiency": 0.2, "runningEfficiency": 0.8 }
+      },
+      "level100Benefits": {
+        "swordPractice": { "efficiency": 0.1 },
+        "unarmedPractice": { "efficiency": 0.1 },
+        "running": { "efficiency": 0.1 }
+      }
+    },
+    "gathering": {
+      "name": "Gathering",
+      "rarity": "Common",
+      "threshold": 150,
+      "inherentShare": 0.2,
+      "inherent": { "efficiency": 1 },
+      "original": { "speed": 0.875, "efficiency": 0.125 },
+      "choices": {
+        "Balanced": { "speed": 0.875, "efficiency": 0.125 },
+        "Quick Collection": { "speed": 0.975, "efficiency": 0.025 },
+        "Economy of Motion": { "speed": 0.5, "efficiency": 0.5 }
+      },
+      "level100Benefits": {
+        "gatherBranches": { "speed": 0.07, "efficiency": 0.03 }
+      }
+    },
+    "observation": {
+      "name": "Observation",
+      "rarity": "Common",
+      "threshold": 400,
+      "inherentShare": 0.5,
+      "inherent": { "training": 1 },
+      "original": { "detection": 0.5, "appraisal": 0.5 },
+      "choices": {
+        "Balanced": { "detection": 0.5, "appraisal": 0.5 },
+        "Detection": { "detection": 0.8, "appraisal": 0.2 },
+        "Appraisal": { "detection": 0.2, "appraisal": 0.8 }
+      },
+      "level100Benefits": {
+        "gatherBranches": { "training": 0.05 }
+      }
+    },
+    "meditation": {
+      "name": "Meditation",
+      "rarity": "Common",
+      "threshold": 200,
+      "inherentShare": 0.5,
+      "inherent": { "training": 0.6, "recovery": 0.4 },
+      "original": { "clarity": 0.5, "composure": 0.5 },
+      "choices": {
+        "Balanced": { "clarity": 0.5, "composure": 0.5 },
+        "Clarity": { "clarity": 0.8, "composure": 0.2 },
+        "Composure": { "clarity": 0.2, "composure": 0.8 }
+      },
+      "level100Benefits": {
+        "meditation": { "training": 0.06, "recovery": 0.04 }
+      }
+    },
+    "concentration": {
+      "name": "Concentration",
+      "rarity": "Common",
+      "threshold": 600,
+      "inherentShare": 0.5,
+      "inherent": { "training": 0.7, "practiceFocus": 0.3 },
+      "original": { "attention": 0.5, "persistence": 0.5 },
+      "choices": {
+        "Balanced": { "attention": 0.5, "persistence": 0.5 },
+        "Attention": { "attention": 0.8, "persistence": 0.2 },
+        "Persistence": { "attention": 0.2, "persistence": 0.8 }
+      },
+      "level100Benefits": {
+        "swordPractice": { "training": 0.03 },
+        "unarmedPractice": { "training": 0.03 },
+        "meditation": { "training": 0.07 }
+      }
+    },
+    "manaSense": {
+      "name": "Mana Sense",
+      "rarity": "Common",
+      "threshold": 900,
+      "inherentShare": 0.5,
+      "inherent": { "sensitivity": 1 },
+      "original": { "range": 0.5, "resolution": 0.5 },
+      "choices": {
+        "Balanced": { "range": 0.5, "resolution": 0.5 },
+        "Range": { "range": 0.8, "resolution": 0.2 },
+        "Resolution": { "range": 0.2, "resolution": 0.8 }
+      },
+      "level100Benefits": {}
+    }
+  },
+  "activities": {
+    "swordPractice": {
+      "name": "Practice Swordsmanship",
+      "location": "Training Yard",
+      "duration": 60,
+      "staminaCost": 1.7,
+      "recoveryRate": 0.1,
+      "fatiguePerHour": 2.25,
+      "discoveryPerMinute": { "basicSwordsmanship": 10, "footwork": 10, "conditioning": 6, "observation": 2, "concentration": 3 },
+      "xpPerMinute": { "basicSwordsmanship": 10, "footwork": 10, "conditioning": 6, "observation": 2, "concentration": 3 },
+      "attributeEffortPerMinute": { "Strength": 1, "Agility": 0.6, "Reaction": 0.6, "Endurance": 0.5, "Focus": 0.4 },
+      "familiarityFloor": 0.2
+    },
+    "unarmedPractice": {
+      "name": "Practice Unarmed Strikes",
+      "location": "Training Yard",
+      "duration": 60,
+      "staminaCost": 1.5,
+      "recoveryRate": 0.1,
+      "fatiguePerHour": 2.25,
+      "discoveryPerMinute": { "unarmedCombat": 10, "footwork": 8, "conditioning": 6, "concentration": 2 },
+      "xpPerMinute": { "unarmedCombat": 10, "footwork": 8, "conditioning": 6, "concentration": 2 },
+      "attributeEffortPerMinute": { "Strength": 0.8, "Vitality": 0.5, "Agility": 1, "Reaction": 0.8, "Control": 0.5 },
+      "familiarityFloor": 0.2
+    },
+    "running": {
+      "name": "Run Laps",
+      "location": "Training Yard",
+      "duration": 120,
+      "staminaCost": 4,
+      "recoveryRate": 0.1,
+      "fatiguePerHour": 2.25,
+      "discoveryPerMinute": { "running": 10, "conditioning": 10, "footwork": 4 },
+      "xpPerMinute": { "running": 10, "conditioning": 10, "footwork": 4 },
+      "attributeEffortPerMinute": { "Endurance": 1, "Vitality": 0.7, "Agility": 0.5, "Willpower": 0.5 },
+      "familiarityFloor": 0.2
+    },
+    "gatherBranches": {
+      "name": "Gather Fallen Branches",
+      "location": "Woodlands",
+      "duration": 30,
+      "staminaCost": 0.5,
+      "recoveryRate": 0.5,
+      "fatiguePerHour": 1,
+      "discoveryPerMinute": { "gathering": 10, "observation": 10 },
+      "xpPerMinute": { "gathering": 10, "observation": 10 },
+      "attributeEffortPerMinute": { "Perception": 1, "Strength": 0.3, "Wisdom": 0.4, "Intelligence": 0.3 },
+      "familiarityFloor": 0.001
+    },
+    "meditation": {
+      "name": "Meditate",
+      "location": "Your Home",
+      "duration": 120,
+      "staminaCost": 0,
+      "recoveryRate": 0.5,
+      "fatiguePerHour": -0.15,
+      "discoveryPerMinute": { "meditation": 10, "concentration": 10, "manaSense": 10 },
+      "xpPerMinute": { "meditation": 10, "concentration": 10, "manaSense": 10 },
+      "attributeEffortPerMinute": { "Focus": 1, "Control": 1, "Willpower": 0.7, "Resistance": 0.6, "Wisdom": 0.5, "Intelligence": 0.4 },
+      "familiarityFloor": 0.2
+    },
+    "resting": {
+      "name": "Rest",
+      "location": "Your Home",
+      "duration": 60,
+      "staminaCost": 0,
+      "recoveryRate": 2.5,
+      "fatiguePerHour": -0.5,
+      "discoveryPerMinute": {},
+      "xpPerMinute": {},
+      "attributeEffortPerMinute": {},
+      "familiarityFloor": 0.001
+    }
+  },
+  "budgets": { "Common": [0.1, 5, 7.5, 10], "Uncommon": [5.2, 15, 20, 25], "Scarce": [15.35, 32.5, 41.25, 50], "Rare": [35.65, 67.5, 83.75, 100], "Epic": [76.25, 137.5, 168.75, 200], "Legendary": [152.5, 275, 337.5, 400], "Mythic": [305, 550, 675, 800], "Pinnacle": [610, 1100, 1350, 1600] },
+  "xp": [50, 108, 168, 230, 294, 359, 426, 493, 561, 630, 700, 770, 841, 912, 984, 1056, 1129, 1202, 1276, 1350, 1424, 1499, 1574, 1649, 1725, 1801, 1878, 1954, 2031, 2108, 2186, 2263, 2341, 2419, 2498, 2576, 2655, 2734, 2813, 2893, 2972, 3052, 3132, 3212, 3293, 3373, 3454, 3535, 3616, 3697, 3779, 3860, 3942, 4024, 4106, 4188, 4271, 4353, 4436, 4518, 4601, 4684, 4767, 4851, 4934, 5018, 5101, 5185, 5269, 5353, 5437, 5522, 5606, 5691, 5775, 5860, 5945, 6030, 6115, 6200, 6285, 6371, 6456, 6542, 6628, 6714, 6799, 6885, 6972, 7058, 7144, 7230, 7317, 7404, 7490, 7577, 7664, 7751, 7838],
+  "dedication": { "50": 600, "75": 1800 }
+}

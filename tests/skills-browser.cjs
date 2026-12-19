@@ -3,15 +3,90 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const { join } = require('node:path');
+const gameUrl = pathToFileURL(join(__dirname, '..', 'game.html')).href;
+
+async function checkVillageAndSave(browser) {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.setDefaultTimeout(4000);
+  await page.goto(gameUrl);
+  await page.fill('#name', 'Baseline');
+  await page.press('#name', 'Enter');
+  await page.click('[data-speed="0"]');
+  const locations = {
+    'Village Square': [],
+    'Training Yard': ['swordPractice', 'unarmedPractice', 'running'],
+    Woodlands: ['gatherBranches'],
+    'General Store': [],
+    'Your Home': ['meditation', 'resting'],
+    Library: null, Blacksmith: null, Herbalist: null, Outskirts: null,
+  };
+  assert.equal(await page.locator('[data-location]').count(), 9);
+  for (const [name, offerings] of Object.entries(locations)) {
+    const tile = page.locator('.tiles .tile').filter({ has: page.getByRole('heading', { name, exact: true }) });
+    const visit = tile.locator('[data-location]');
+    assert.equal(await visit.isDisabled(), offerings === null, name);
+    if (!offerings) continue;
+    await visit.click();
+    assert.equal(await page.innerText('#content h1'), name);
+    assert.deepEqual(await page.locator('[data-action]').evaluateAll(nodes =>
+      nodes.map(node => node.dataset.action)), offerings);
+    await page.click('#back');
+  }
+
+  // Freeze wall-clock simulation and drive the real action engine to the first offer.
+  await page.evaluate(() => {
+    startAction(character, 'swordPractice');
+    advanceSimulation(character, 600);
+    renderSkillNotification();
+  });
+  await page.reload();
+  assert.ok(await page.isVisible('#system-notification'));
+  assert.equal(await page.innerText('#discovered-skill-name'), 'Basic Swordsmanship');
+  await page.click('#decline-skill');
+  await page.click('[data-tab="Skills"]');
+  await page.uncheck('[data-rediscovery="basicSwordsmanship"]');
+  await page.evaluate(() => {
+    acquireSkill(character, 'running');
+    const skill = character.skills[0];
+    devSetSkillLevel(character, skill, 50);
+    devSetDedication(skill, 599.75);
+    acquireSkill(character, 'conditioning');
+    processGrowth(character, 'swordPractice', 60);
+    allocateGrowthPoint(character, 'Strength');
+    saveCharacter(true);
+  });
+  await page.reload();
+  const state = await page.evaluate(() => ({
+    paused: timeSpeed === 0 && character.manualPause,
+    rediscovery: isRediscoveryEnabled(character, 'basicSwordsmanship'),
+    cycles: character.actionStatistics.swordPractice.completedCycles,
+    gate: character.skills[0].breakthrough.effort,
+    familiarity: character.skills[1].familiarity.swordPractice,
+    xp: character.skills[1].experience,
+    strength: character.attributes.Strength,
+    effort: character.attributeSources.Strength.effort,
+    points: character.freePoints,
+    session: activeAction,
+  }));
+  assert.deepEqual(state, {
+    paused: true, rediscovery: false, cycles: 10, gate: 599.75, familiarity: 1,
+    xp: 6, strength: 11, effort: 11, points: 1, session: null,
+  });
+  assert.deepEqual(errors, []);
+  await page.close();
+}
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   try {
+    await checkVillageAndSave(browser);
     const page = await browser.newPage();
     const errors = [];
     page.on('pageerror', error => { errors.push(error.message); console.error(error); });
     page.setDefaultTimeout(4000);
-    await page.goto(pathToFileURL(join(__dirname, '..', 'game.html')).href);
+    await page.goto(gameUrl);
     await page.fill('#name', 'Tester');
     await page.press('#name', 'Enter');
     await page.click('[data-tab="Skills"]');
