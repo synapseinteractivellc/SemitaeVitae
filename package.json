@@ -6,9 +6,14 @@
     "content:build": "node tools/content.mjs build",
     "content:check": "node tools/content.mjs check",
     "content:inspect": "node tools/diagnostics.mjs",
+    "content:reference": "node tools/reference.mjs build",
+    "content:template": "node tools/template.mjs",
+    "content:plan": "node tools/authoring.mjs",
+    "content:preview": "node tests/authoring-browser.mjs preview",
+    "content:demo": "node tests/authoring-browser.mjs verify",
     "benchmark:scale": "node --expose-gc tests/scale-benchmark.mjs",
-    "test": "node --test tests/growth.test.cjs tests/growth-baseline.test.cjs tests/content.test.mjs tests/registries.test.mjs tests/world.test.mjs tests/skills-content.test.mjs tests/persistence.test.mjs tests/indexes.test.mjs",
-    "check": "npm run content:check && npm test && node tests/growth-benchmark.cjs"
+    "test": "node --test tests/growth.test.cjs tests/growth-baseline.test.cjs tests/content.test.mjs tests/registries.test.mjs tests/world.test.mjs tests/skills-content.test.mjs tests/persistence.test.mjs tests/indexes.test.mjs tests/authoring.test.mjs",
+    "check": "npm run content:check && node tools/reference.mjs check && npm test && node tests/growth-benchmark.cjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "exampleDrill",
+      "name": "Practice Steps",
+      "status": "draft",
+      "data": {
+        "description": "Repeat a short pattern at a steady pace.",
+        "durationSeconds": 120,
+        "staminaCost": 4,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "attributeEffort": [{ "attribute": "Agility", "perMinute": 0.5 }],
+        "contributions": [
+          { "skill": { "type": "skill", "id": "exampleCadence" }, "discovery": 1, "experience": 5 }
+        ]
+      }
+    }
+  ]
+}

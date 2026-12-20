@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "exampleCourt",
+      "name": "Practice Court",
+      "status": "draft",
+      "data": {
+        "description": "A quiet courtyard for the isolated authoring exercise.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "order": 100,
+        "available": true,
+        "offerings": [
+          {
+            "id": "exampleShortDrill",
+            "activity": { "type": "activity", "id": "exampleDrill" },
+            "overrides": {
+              "durationSeconds": 60,
+              "staminaCost": 1,
+              "contributions": [
+                { "skill": { "type": "skill", "id": "exampleCadence" }, "discovery": 3, "experience": 7 }
+              ]
+            }
+          },
+          {
+            "id": "exampleStandardDrill",
+            "activity": { "type": "activity", "id": "exampleDrill" }
+          }
+        ]
+      }
+    }
+  ]
+}

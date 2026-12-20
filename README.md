@@ -6,6 +6,8 @@
 
 [Play / landing page](https://synapseinteractivellc.github.io/SemitaeVitae/) · [Principles of Ascension](docs/principles-of-ascension.html)
 
+For contributors, see the [content authoring guide](docs/content-authoring.md) and [generated content reference](docs/content-reference.md).
+
 ## Current release — v0.0.5: Growth
 
 Growth expands Semitae Vitae from skill discovery into meaningful character development. Characters can now improve their skills, naturally develop attributes, overcome breakthroughs, specialize their abilities and achieve mastery.

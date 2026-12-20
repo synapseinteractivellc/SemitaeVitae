@@ -17,6 +17,11 @@ const qualifications = new Map([
   ['evolution', { basis: 'historical', required: [], optional: ['inputId', 'resultId'] }],
 ]);
 
+export function qualificationFields(id) {
+  const { required, optional = [] } = qualifications.get(id);
+  return { required: [...required], optional: [...optional] };
+}
+
 const growthBindings = new Map([
   ['training', 'training'], ['efficiency', 'efficiency'], ['speed', 'speed'],
   ['recovery', 'recovery'], ['practiceFocus', 'training'],

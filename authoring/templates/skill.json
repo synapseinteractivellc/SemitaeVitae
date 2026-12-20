@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "purpose": "demonstration",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "exampleCadence",
+      "name": "Practice Cadence",
+      "status": "draft",
+      "data": {
+        "order": 110,
+        "description": "Keep an even rhythm through a sequence of steps.",
+        "classification": { "primary": "physical", "secondary": ["martial"] },
+        "tags": ["movement"],
+        "rarity": "common",
+        "discoveryThreshold": 6,
+        "effects": ["efficiency", "speed"],
+        "contexts": [
+          { "effectId": "efficiency", "activityId": "exampleDrill", "rate": 1 },
+          { "effectId": "speed", "activityId": "exampleDrill", "rate": 1 }
+        ],
+        "allocation": {
+          "inherentShare": 0.5,
+          "inherent": { "efficiency": 1 },
+          "original": { "efficiency": 0.5, "speed": 0.5 }
+        },
+        "insights": {
+          "50": [
+            {
+              "name": "Rhythm",
+              "hint": "Return to the drill and find a rhythm you can sustain.",
+              "rule": {
+                "type": "all",
+                "rules": [
+                  { "type": "activityCount", "activityId": "exampleDrill", "min": 2 },
+                  {
+                    "type": "any",
+                    "rules": [
+                      { "type": "attribute", "attribute": "Agility", "min": 10 },
+                      { "type": "skill", "skillId": "footwork" }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "refinements": [
+          {
+            "id": "steadySteps",
+            "name": "Steady Steps",
+            "exceptional": false,
+            "weights": { "efficiency": 1 },
+            "requirements": {
+              "50": { "type": "attribute", "attribute": "Agility", "min": 10 },
+              "75": { "type": "attribute", "attribute": "Agility", "min": 12 }
+            }
+          },
+          {
+            "id": "lightSteps",
+            "name": "Light Steps",
+            "exceptional": true,
+            "hint": "Lighter steps come with greater agility.",
+            "weights": { "speed": 1 },
+            "requirements": {
+              "50": { "type": "natural", "attribute": "Agility", "min": 1 },
+              "75": { "type": "refinement", "skillId": "exampleCadence", "choice": "lightSteps", "level": 50 }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

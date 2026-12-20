@@ -14,7 +14,7 @@ function fail(file, definition, path, message) {
 }
 
 // JSON.parse alone silently keeps the last value of a repeated property.
-function parse(file, text) {
+export function parse(file, text) {
   const errors = [];
   const tree = parseTree(text, errors, { disallowComments: true, allowTrailingComma: false });
   function report(offset, reason) {
