@@ -1,0 +1,193 @@
+// Local acceptance check. Requires full Git history, Node 22 and the existing
+// Playwright setup. Only a temporary copy receives build and staging output.
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { basename, dirname, join, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
+import { compile, readSources } from '../tools/compiler.mjs';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = path => readFileSync(join(root, path), 'utf8');
+const original = (revision, path) => execFileSync('git', ['show', revision + ':' + path], { cwd: root, encoding: 'utf8' });
+const growth = path => original('9583000', path);
+const label = 'v0.0.6.1 — Foundations';
+
+function arithmetic(load) {
+  const scripts = [...load('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
+    .map(m => m[1]).filter(path => !['js/game.js', 'js/site.js'].includes(path));
+  const source = scripts.map(load).join('\n');
+  const results = runInNewContext(source + `
+    const effects = [], gates = [], curves = {};
+    for (const id of Object.keys(SKILLS)) {
+      const options = refinementDefinitions(id);
+      const variants = [[], ...options.map(a => [a]), ...options.flatMap(a => options.map(b => [a,b]))];
+      for (const level of [50, 75]) {
+        gates.push([id, level, breakthroughPaths({ id, level }), options.map(o => [o.name, refinementRule(o, level)])]);
+      }
+      for (const variant of variants) {
+        const refinements = variant.map((o,i) => ({ level:i ? 75 : 50, choice:o.name }));
+        for (let level=1; level<=100; level++) {
+          effects.push([id, level, calculateSkillEffects({ id, level, refinements })]);
+        }
+      }
+    }
+    for (const rarity of SKILL_RARITIES) {
+      SKILLS.running.rarity = rarity;
+      curves[rarity] = Array.from({length:100}, (_,i) => skillBudget({id:'running',level:i+1}));
+    }
+    JSON.stringify({effects,gates,curves,xp:Array.from({length:99},(_,i)=>skillXPRequired(i+1))});
+  `, { performance, structuredClone });
+  return JSON.parse(results);
+}
+
+function compareGrowth() {
+  const expected = arithmetic(growth);
+  const current = arithmetic(read);
+  assert.equal(current.effects.length, 14600);
+  assert.equal(current.gates.length, 20);
+  assert.equal(Object.keys(current.curves).length, 8);
+  assert.deepEqual(current.gates, expected.gates);
+  assert.deepEqual(current.curves, expected.curves);
+  assert.deepEqual(current.xp, expected.xp);
+  for (const [i, value] of expected.effects.entries()) assert.deepEqual(current.effects[i], value);
+  console.log('Growth 9583000 matched 14,600 effects, 20 gates, 800 rarity budgets and 99 XP costs.');
+}
+
+const pages = ['index.html', 'game.html', 'docs/principles-of-ascension.html'];
+const bundle = 'js/generated/content.bundle.js';
+const approved = original('dc52a64', bundle);
+function checkStage(dir) {
+  const expected = new Set(pages);
+  for (const page of pages) {
+    const html = read(page);
+    assert.ok(html.includes(label) && !html.includes('v0.0.5'));
+    for (const [, url] of html.matchAll(/<(?:link rel="stylesheet" href|script src)="([^"]+)"/g)) {
+      expected.add(new URL(url, 'https://stage.invalid/' + page).pathname.slice(1));
+    }
+  }
+  const assets = readdirSync(dir, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
+    .map(f => join(f.parentPath, f.name).slice(dir.length + 1).split(sep).join('/'));
+  assert.deepEqual(assets.sort(), [...expected].sort());
+  assert.equal(assets.length, 26);
+  for (const path of assets) {
+    assert.ok(pages.includes(path) || /^(js|css)\//.test(path));
+    const text = readFileSync(join(dir, path), 'utf8');
+    assert.equal(text, read(path));
+    if (!pages.includes(path)) assert.equal(text.replaceAll('\r',''), original('dc52a64', path).replaceAll('\r',''));
+  }
+  assert.equal(readFileSync(join(dir, bundle), 'utf8'), approved);
+  console.log('Staged assets verified:', assets.join(', '));
+  return new Set(assets);
+}
+
+async function play(dir, assets) {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+  try {
+    for (const width of [1280, 375, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: width > 400 ? 900 : 800 }, hasTouch: width < 400 });
+      const errors = [];
+      page.setDefaultTimeout(5000);
+      page.on('pageerror', err => errors.push(err.message));
+      page.on('requestfailed', req => errors.push(req.url()));
+      const base = 'https://stage.invalid/SemitaeVitae/';
+      await page.route('**/*', route => {
+        const url = route.request().url();
+        const path = url.slice(base.length);
+        if (!url.startsWith(base) || !assets.has(path)) return route.abort();
+        return route.fulfill({ path: join(dir, path) });
+      });
+      const layout = async title => {
+        const size = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+        assert.ok(size[0] <= size[1], title + ' overflow ' + size);
+      };
+      await page.goto(base + 'index.html');
+      assert.ok((await page.title()).includes(label));
+      assert.ok((await page.textContent('.version')).includes(label));
+      await layout('landing');
+      await page.click('a[href="docs/principles-of-ascension.html"]');
+      assert.ok((await page.textContent('.version')).includes(label));
+      await layout('principles');
+      await page.click('a[href="../index.html"]');
+      const legacy = '{"schema":1,"name":"Original"}';
+      await page.evaluate(value => localStorage.setItem('semitae-vitae.growth.v1', value), legacy);
+      await page.click('.journey');
+      assert.ok((await page.title()).includes(label));
+      assert.equal(await page.innerText('.game-version'), label);
+      assert.ok((await page.textContent('footer')).includes(label));
+      assert.match(await page.innerText('#save-notice'), /untouched/);
+      await layout('creation');
+      await page.fill('#name', 'Tester');
+      await page.press('#name', 'Enter');
+      await page.click('[data-speed="0"]');
+      assert.equal(await page.innerText('#content h1'), 'Gwendon');
+      assert.equal(await page.locator('[data-location]').count(), 9);
+      assert.equal(await page.locator('[data-location]:disabled').count(), 4);
+      await layout('village');
+      await page.click('[data-location="trainingYard"]');
+      await page.click('[data-offering="swordPractice"]');
+      await page.evaluate(() => { advanceSimulation(character, 600); renderSkillNotification(); });
+      assert.equal(await page.innerText('#discovered-skill-name'), 'Basic Swordsmanship');
+      await page.click('#accept-skill');
+      await page.evaluate(() => { advanceSimulation(character, 15); });
+      await page.click('#save');
+      await page.reload();
+      assert.equal(await page.innerText('#content h1'), 'Training Yard');
+      assert.deepEqual(await page.evaluate(() => [
+        localStorage.getItem('semitae-vitae.growth.v1'),
+        JSON.parse(localStorage.getItem('semitae-vitae.foundations.v2')).schema,
+        activeAction.offeringId, activeAction.completedCycles, activeAction.elapsed, timeSpeed,
+      ]), [legacy, 2, 'swordPractice', 10, 15, 0]);
+      await page.click('[data-tab="Skills"]');
+      await page.click('[data-skill="basicSwordsmanship"] summary');
+      await layout('skill details');
+      assert.deepEqual(errors, []);
+      console.log('Staged play and save checks passed at width', width);
+      await page.close();
+    }
+  } finally { await browser.close(); }
+}
+
+compareGrowth();
+const records = compile(readSources(join(root, 'content')));
+assert.deepEqual(['skill','activity','location'].map(type => records.filter(r => r.type === type).length), [10,6,10]);
+assert.equal(records.length, 190);
+assert.equal(read(bundle), approved);
+assert.equal(read('tests/growth-baseline.json').replaceAll('\r',''), original('b8b4b5b','tests/growth-baseline.json').replaceAll('\r',''));
+const parent = join(root, 'tests');
+const temp = mkdtempSync(join(parent, 'acceptance-'));
+try {
+  for (const path of [...pages, 'content','schemas','tools','js','css','authoring']) {
+    cpSync(join(root, path), join(temp, path), { recursive: true });
+  }
+  function cli(script, args = [], failure) {
+    const result = spawnSync(process.execPath, ['tools/' + script + '.mjs', ...args], { cwd: temp, encoding: 'utf8' });
+    assert.equal(result.status, failure ? 1 : 0, result.stderr);
+    if (failure) assert.match(result.stderr, failure);
+  }
+  cli('content', ['validate']);
+  for (let i = 0; i < 2; i++) {
+    cli('content', ['build']);
+    assert.equal(readFileSync(join(temp, bundle), 'utf8'), approved);
+  }
+  const dir = join(temp, '_site');
+  const source = join(temp, 'content/skills/running.json');
+  const originalText = readFileSync(source, 'utf8');
+  for (const purpose of ['demonstration','synthetic']) {
+    const module = JSON.parse(originalText);
+    module.purpose = purpose;
+    writeFileSync(source, JSON.stringify(module));
+    cli('stage-pages', [], /Excluded from production/);
+  }
+  writeFileSync(source, originalText);
+  writeFileSync(join(temp, bundle), 'stale');
+  cli('stage-pages', [], /stale content bundle/);
+  cli('content', ['build']);
+  cli('stage-pages');
+  await play(dir, checkStage(dir));
+} finally {
+  if (dirname(temp) === parent && basename(temp).startsWith('acceptance-')) rmSync(temp, {recursive:true, force:true});
+}

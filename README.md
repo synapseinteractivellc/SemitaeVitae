@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Design foundation — December 2026. Current release: v0.0.5 — Growth. Design decisions below do not imply implementation.
+> Release candidate · v0.0.6.1 — Foundations. Publication awaits approval. Design proposals describe future work.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -8,9 +8,11 @@
 
 For contributors, see the [content authoring guide](docs/content-authoring.md) and [generated content reference](docs/content-reference.md).
 
-## Current release — v0.0.5: Growth
+## v0.0.6.1 — Foundations
 
-Growth expands Semitae Vitae from skill discovery into meaningful character development. Characters can now improve their skills, naturally develop attributes, overcome breakthroughs, specialize their abilities and achieve mastery.
+Foundations keeps Growth’s ten skills and six activities in Gwendon. It moves definitions into validated JSON and preserves interrupted activities, recovery and permanent accomplishments. See the [acceptance report](docs/foundations-completion.md) for verification and release checks.
+
+**Start a new test character for Foundations.** Growth saves remain untouched in a separate browser storage slot. Foundations does not import them.
 
 ### Implemented features
 
@@ -42,13 +44,13 @@ Characters develop through meaningful effort and experience. Refinements allow i
 
 ### Current limitations
 
-Growth remains an early development release. Available activities primarily provide foundational training. More advanced activities and experience sources will be introduced as combat, gathering, crafting and other systems mature.
+Foundations remains a pre-alpha release candidate. Available activities primarily provide foundational training. More advanced activities and experience sources will be introduced as combat, gathering, crafting and other systems mature.
 
 Skill mergers, skill evolutions, class acquisition, racial advancement, combat, equipment, quests and aging are not yet implemented. Numerical balance remains provisional and will continue to evolve through playtesting.
 
-### Next release — v0.0.6: Synergy
+### Next development phase — Diversity
 
-Synergy will focus on combining and evolving skills, preserving historical accomplishments and opening new paths of character development.
+Diversity will address content expansion after separate approval. The expanded skill catalog and additional Gwendon worldbuilding remain outside Foundations.
 
 See [CHANGELOG.md](CHANGELOG.md) for the complete release history.
 
@@ -68,7 +70,7 @@ Inspirations: Melvor Idle, Theory of Magic, World of Warcraft, Scapewatch: Idle 
 
 ### Planned racial and class progression
 
-Growth starts characters at Red 1 with ten general skill slots. Racial leveling and classes are future systems. Race and class will progress independently, each with continuous levels across tiers. For example, Red 100 advances to Orange 101. Class evolution is planned at tier boundaries. Rarity is independent of tier and may stay the same after evolution.
+Foundations starts characters at Red 1 with ten general skill slots. Racial leveling and classes are future systems. Race and class will progress independently, each with continuous levels across tiers. For example, Red 100 advances to Orange 101. Class evolution is planned at tier boundaries. Rarity is independent of tier and may stay the same after evolution.
 
 | Tier | General skill slots from race | Racial or class levels |
 |---|---:|---|
@@ -81,7 +83,7 @@ Growth starts characters at Red 1 with ten general skill slots. Racial leveling 
 | Violet | 22 | 601–700 |
 | White | 24 | 701–800 |
 
-### Skill progression in Growth
+### Skill progression
 
 Skills have their own levels from 1 to 100. The rarity ladder runs from Common through Uncommon, Scarce, Rare, Epic, Legendary, Mythic and Pinnacle. Only Common skills are currently discoverable.
 
@@ -95,13 +97,13 @@ At level 100, mastery ends ordinary skill XP and records the achievement without
 
 Rarity ceilings are planned to constrain skills and classes by progression tier; racial tier is the preferred primary ceiling so Unclassed preparation remains viable. Red should permit at most Rare skills, with Rare or Epic under consideration for classes. Exact ceilings and the role of class tier are TBD. Legendary skills are not available to Red Humans. Exceptional discoveries must respect ceilings; prerequisites may be discovered before acquisition is possible.
 
-### Discovery in Growth
+### Skill discovery
 
 - Basic actions can be performed without skills. Discovery progress is separate from skill XP; relevant actions can trigger skill offers.
 - Accepting a skill occupies a slot. Declining records it in a bank; further relevant actions can rediscover it at 50% of the original threshold. After the second decline, rediscovery is suspended until manually enabled. Players can toggle rediscovery after any decline; suspended skills retain progress but earn no new points. No direct selection from the bank.
 - Completed activity cycles can reveal multiple skills. Accepting an offer starts the skill at level 1. Current skills are Basic Swordsmanship, Unarmed Combat, Footwork, Running, Conditioning, Gathering, Observation, Meditation, Concentration and Mana Sense.
 
-### Synergy design — planned for v0.0.6
+### Synergy design — deferred
 
 - Each contributing skill must be at least level 10. Compatibility and recipe qualifications also apply. Some opportunities may require mastery.
 - A merged skill inherits the lower of the arithmetic mean and median of its contributors’ levels, rounded down and capped at 50. For example, levels 10, 20 and 90 yield level 20.
@@ -122,7 +124,7 @@ Skill level gains, successful crafts and combat can award race/class experience;
 
 ## Attributes
 
-Growth tracks twelve attributes. The table describes their intended roles, including future combat and magic systems.
+Foundations tracks twelve attributes. The table describes their intended roles, including future combat and magic systems.
 
 | Physical | Function | Mental | Function |
 |---|---|---|---|
@@ -144,13 +146,13 @@ The world clock begins on Day 1 at 08:00 and advances at ten world seconds per r
 
 Fatigue reduces effectiveness. Players can set automatic stamina recovery and sleep preferences. Sleep advances world time without spending the Time Bank. Sufficient sleep grants Well Rested. The recent System Log retains 50 entries and the Journal preserves milestones.
 
-Saves use browser storage for the current origin and retain schema 1. Manual saves, 30-second autosaves and milestone saves preserve progression. Active sessions end on reload. Simultaneous tabs can overwrite one another’s saves.
+Foundations uses schema 2 in `semitae-vitae.foundations.v2` on the current browser origin. Growth uses `semitae-vitae.growth.v1`. Manual saves, 30-second autosaves and milestone saves preserve progression. Reload restores the viewed location, interrupted activity, recovery and sleep. Time away credits the Time Bank. Manual pause persists and temporary acceleration returns to normal. Use one tab at a time. A stale-write check detects changed storage but does not synchronize tabs.
 
 Preferred future mechanic: System Assessment rather than a rigid age penalty. The System evaluates meaningful development, mastery, discoveries, mergers, accomplishments and challenges relative to a character's stage. Age may inform expectations, but a productive Unclassed scholar should not be treated as stagnant solely for remaining Unclassed. A character who repeats trivial activities without development may face warnings and eventually diminishing returns. Reward calculated risks, not reckless behavior or compulsory combat. Noncombat progress counts.
 
 Assessment criteria, time windows, warnings, penalties, recovery and anti-exploit rules require design and balancing. Track relevant history early; leave assessment penalties disabled until sufficient content and testing exist. Lifespan extension and age-related consequences are future possibilities; no forced retirement or permanent age-related death planned for the initial game.
 
-## Starting village
+## Starting village — Gwendon
 
 The Training Yard offers sword practice, unarmed practice and running. Gather fallen branches in the Woodlands, or meditate and rest at home. One activity runs at a time while you browse other panels. Material rewards are still planned.
 
@@ -177,7 +179,9 @@ The Training Yard offers sword practice, unarmed practice and running. Gather fa
 | v0.0.3 | First Steps — actions, history, time and persistence | Complete |
 | v0.0.4 | Discovery — skill offers, slots and declined bank | Complete |
 | v0.0.5 | Growth — skill progression, attributes, refinement, mastery and recovery | Complete |
-| v0.0.6 | Synergy — mergers and evolution | Next |
+| v0.0.6.1 | Foundations — content architecture, history and authoring | Release candidate |
+| Unscheduled | Diversity — expanded content | Next, pending authorization |
+| Unscheduled | Synergy — mergers and evolution | Deferred |
 | v0.0.7 | Identity — class acquisition and progression | Planned |
 | v0.1.0 | Awakening — cohesive playable milestone | Planned |
 

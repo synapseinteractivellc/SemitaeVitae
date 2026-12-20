@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.0.6.1 — Foundations (unreleased)
+
+Foundations preserves Growth’s playable skills and activities while preparing the game for a larger world.
+
+- Named the starting village Gwendon. Its nine existing sites, five available and four locked, retain the same activities.
+- Added restoration of interrupted activity cycles, automatic recovery and sleep. Time away still credits the Time Bank.
+- Separated permanent accomplishments from current ownership, the Journal and the System Log.
+- Moved skill, refinement, activity and location definitions to validated JSON with shared registries, derived indexes and an explicit publication manifest.
+- Added local authoring templates, isolated previews, diagnostics, generated reference documentation and regression checks.
+
+**Save notice.** Foundations starts with a new schema 2 character. Growth’s existing save stays in its original slot and is not imported. No new playable skills, mergers, evolutions or worldbuilding content are included.
+
 ## v0.0.5 — Growth (2026-12-12)
 
 *Power is earned through effort and experience.*
