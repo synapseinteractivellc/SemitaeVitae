@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Release candidate · v0.0.6.1 — Foundations. Publication awaits approval. Design proposals describe future work.
+> Current release · v0.0.6.1 — Foundations. Design proposals describe future work.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -44,7 +44,7 @@ Characters develop through meaningful effort and experience. Refinements allow i
 
 ### Current limitations
 
-Foundations remains a pre-alpha release candidate. Available activities primarily provide foundational training. More advanced activities and experience sources will be introduced as combat, gathering, crafting and other systems mature.
+Foundations remains a pre-alpha release. Available activities primarily provide foundational training. More advanced activities and experience sources will be introduced as combat, gathering, crafting and other systems mature.
 
 Skill mergers, skill evolutions, class acquisition, racial advancement, combat, equipment, quests and aging are not yet implemented. Numerical balance remains provisional and will continue to evolve through playtesting.
 
@@ -179,7 +179,7 @@ The Training Yard offers sword practice, unarmed practice and running. Gather fa
 | v0.0.3 | First Steps — actions, history, time and persistence | Complete |
 | v0.0.4 | Discovery — skill offers, slots and declined bank | Complete |
 | v0.0.5 | Growth — skill progression, attributes, refinement, mastery and recovery | Complete |
-| v0.0.6.1 | Foundations — content architecture, history and authoring | Release candidate |
+| v0.0.6.1 | Foundations — content architecture, history and authoring | Released |
 | Unscheduled | Diversity — expanded content | Next, pending authorization |
 | Unscheduled | Synergy — mergers and evolution | Deferred |
 | v0.0.7 | Identity — class acquisition and progression | Planned |

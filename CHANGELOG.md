@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.0.6.1 — Foundations (unreleased)
+## v0.0.6.1 — Foundations (2026-12-20)
 
 Foundations preserves Growth’s playable skills and activities while preparing the game for a larger world.
 
