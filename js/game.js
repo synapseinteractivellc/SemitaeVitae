@@ -202,8 +202,7 @@ function updateActionButtons() {
 
 function updateActionStatistics() {
   document.querySelectorAll('[data-action-count]').forEach((element) => {
-    const statistics = getActionStatistics(character, element.dataset.actionCount);
-    const count = statistics.completedCycles.toLocaleString();
+    const count = (character.actionStatistics[element.dataset.actionCount]?.completedCycles ?? 0).toLocaleString();
     if (element.textContent !== count) element.textContent = count;
   });
 }
@@ -356,9 +355,8 @@ function locationTile(place) {
   </article>`;
 }
 
-function offeringTile(offering) {
-  const action = WORLD.offering(offering.id);
-  const count = getActionStatistics(character, action.id).completedCycles;
+function offeringTile(action) {
+  const count = character.actionStatistics[action.id]?.completedCycles ?? 0;
   return `<article class="tile action-tile">
     <div class="action-heading"><h3>${escapeContent(action.name)}</h3>
       <div class="action-statistics"><strong data-action-count="${action.id}">${count.toLocaleString()}</strong>
@@ -369,7 +367,7 @@ function offeringTile(offering) {
       <span class="muted" data-action-duration="${action.id}"></span>
       <span class="stamina-cost" data-action-cost="${action.id}"></span>
       <span class="muted" data-action-benefits="${action.id}"></span>
-      <button data-action="${action.id}" data-offering="${offering.id}">Begin</button>
+      <button data-action="${action.id}" data-offering="${action.offeringId}">Begin</button>
     </div>
   </article>`;
 }
@@ -380,7 +378,7 @@ function renderLocation(id) {
   character.locationId = id;
   const parent = WORLD.location(place.data.parent?.id);
   const children = WORLD.children(id);
-  const offerings = place.data.offerings;
+  const offerings = WORLD.offeringsAt(id);
   const heading = id === STARTING_LOCATION ? 'YOUR JOURNEY BEGINS' : parent?.name.toUpperCase();
   getElement('content').innerHTML = `
     ${heading ? `<p class="eyebrow">${escapeContent(heading)}</p>` : ''}
@@ -521,10 +519,15 @@ function updateProgressionDiagnostics(c){
     skills.push(`Budget ${fmt(effects.budget)} | inherent ${fmt(effects.inherentBudget)} | refinable ${fmt(effects.refinableBudget)}`,
       'Weights ' + effects.shares.join(' / '), 'Allocation ' + JSON.stringify(effects.specialization));
     if (blocked) {
-      for (const path of breakthroughPaths(skill)) skills.push(path.name + ' ' + JSON.stringify(path.rule));
+      for (const path of breakthroughPaths(skill)) {
+        const result = evaluateRequirement(c, path.rule, skill) ? 'met' : 'unmet';
+        skills.push(skill.id + ' / ' + path.name + ' ' + result + ' ' + JSON.stringify(path.rule));
+      }
       for (const option of refinementDefinitions(skill.id)) {
-        skills.push(option.name + (option.exceptional ? ' (exceptional)' : '') + ' ' +
-          JSON.stringify(refinementRule(option, skill.level) ?? 'open'));
+        if (!refinementDiscovered(c, skill, option)) continue;
+        const rule = refinementRule(option, skill.level);
+        const result = !rule || evaluateRequirement(c, rule, skill) ? 'qualified' : 'unqualified';
+        skills.push(skill.id + ' / ' + option.id + ' ' + result + ' ' + JSON.stringify(rule ?? 'open'));
       }
     }
     if(blocked){skills.push(`Dedication: ${fmt(skill.breakthrough.effort,2)}`,breakthroughReady(c,skill)?'Refinement available':'Breakthrough required');continue;}

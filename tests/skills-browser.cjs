@@ -35,6 +35,8 @@ async function checkVillageAndSave(browser) {
     await page.click('#back');
   }
 
+  await page.evaluate(() => updateActionStatistics());
+  assert.deepEqual(await page.evaluate(() => character.actionStatistics), {});
   // Freeze wall-clock simulation and drive the real action engine to the first offer.
   await page.evaluate(() => {
     startAction(character, 'swordPractice');

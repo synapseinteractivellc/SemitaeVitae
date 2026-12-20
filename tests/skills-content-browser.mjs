@@ -38,6 +38,11 @@ try {
   assert.match(await card.innerText(), /An experienced runner knows the way/);
   assert.match(await card.innerText(), /Steady Pace/);
   assert.doesNotMatch(await card.textContent(), /Swift Pace|swifter pace/);
+  await page.click('#dev-toggle');
+  const diagnostics = await page.innerText('#skill-diagnostics');
+  assert.match(diagnostics, /exampleStride \/ steady qualified/);
+  assert.doesNotMatch(diagnostics, /exampleStride \/ swift|Swift Pace|swifter pace/);
+  await page.click('#dev-toggle');
   await page.evaluate(() => {
     devSetNatural(character, 'Agility', 0);
     character.discoveredRefinements.exampleStride = ['swift'];

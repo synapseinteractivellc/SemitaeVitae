@@ -154,7 +154,7 @@ function checkRelationships(records) {
 
 // The release list and active status must agree. Test fixtures run in memory
 // and have no build or CLI switch to include non-game content.
-export function compile(sources) {
+export function compile(sources, origins = undefined) {
   const manifest = 'release.json';
   if (!sources.has(manifest)) fail(manifest, 'release', '/', 'Missing release manifest');
   const release = parse(manifest, sources.get(manifest));
@@ -193,7 +193,12 @@ export function compile(sources) {
       fail(file, label, prefix + '/status', 'Active definition missing from release.json');
     }
   }
-  return [...included].sort().map(label => records.get(label).record);
+  origins?.clear();
+  return [...included].sort().map(label => {
+    const { file, prefix, record } = records.get(label);
+    origins?.set(label, { file, prefix });
+    return record;
+  });
 }
 
 function canonical(value) {

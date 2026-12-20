@@ -19,8 +19,16 @@ function indexWorld(catalog) {
   const activities = Object.create(null);
   const children = new Map();
   const offerings = new Map();
+  const atPlace = groupIndex(), byActivity = groupIndex(), bySkill = groupIndex();
+  const activitySkills = groupIndex(), skillActivities = groupIndex(), offeringSkills = groupIndex();
+  const locations = groupIndex(), availableActivities = groupIndex();
 
   for (const { id, name, data } of catalog.list('activity')) {
+    for (const { skill, discovery, experience } of data.contributions) {
+      if (!discovery && !experience) continue;
+      activitySkills.add(id, catalog.get('skill', skill.id));
+      skillActivities.add(skill.id, catalog.get('activity', id));
+    }
     activities[id] = Object.freeze({
       id, name, description: data.description, duration: data.durationSeconds,
       staminaCost: data.staminaCost, exertion: data.exertion, fatigueTag: data.fatigueTag,
@@ -34,6 +42,7 @@ function indexWorld(catalog) {
     const parent = place.data.parent?.id;
     if (!children.has(parent)) children.set(parent, []);
     children.get(parent).push(place);
+    const seen = new Set();
     for (const { id, activity, overrides } of place.data.offerings) {
       const base = activities[activity.id];
       offerings.set(id, Object.freeze({
@@ -42,6 +51,18 @@ function indexWorld(catalog) {
         staminaCost: overrides?.staminaCost ?? base.staminaCost,
         ...(overrides?.contributions ? contributionRates(overrides.contributions) : {}),
       }));
+      const local = offerings.get(id);
+      atPlace.add(place.id, local);
+      byActivity.add(activity.id, local);
+      if (!seen.has(activity.id)) {
+        seen.add(activity.id);
+        availableActivities.add(place.id, catalog.get('activity', activity.id));
+        locations.add(activity.id, place);
+      }
+      for (const skill of new Set([...Object.keys(local.discovery), ...Object.keys(local.experience)])) {
+        offeringSkills.add(id, catalog.get('skill', skill));
+        bySkill.add(skill, local);
+      }
     }
   }
   for (const group of children.values()) {
@@ -53,6 +74,14 @@ function indexWorld(catalog) {
     location: id => catalog.get('location', id),
     children: id => children.get(id) ?? [],
     offering: id => offerings.get(id),
+    activitiesAt: availableActivities.finish(),
+    locationsForActivity: locations.finish(),
+    offeringsAt: atPlace.finish(),
+    offeringsForActivity: byActivity.finish(),
+    offeringsForSkill: bySkill.finish(),
+    skillsForOffering: offeringSkills.finish(),
+    skillsForActivity: activitySkills.finish(),
+    activitiesForSkill: skillActivities.finish(),
   });
 }
 

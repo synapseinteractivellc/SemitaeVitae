@@ -11,14 +11,21 @@ function evaluateRequirement(c, rule, skill) {
   return requirementHandlers.get(rule.type)?.(c,rule,skill) === true;
 }
 function meetsMinimum(value, minimum) { return Number.isFinite(value) && Number.isFinite(minimum) && minimum >= 0 && value >= minimum; }
-registerRequirement('natural', (c,r) => meetsMinimum(c.attributeSources?.[r.attribute]?.natural,r.min));
-registerRequirement('attribute', (c,r) => {
-  const a=c.attributeSources?.[r.attribute];
-  return !!a && meetsMinimum(a.innate+a.natural+a.racial+a.class,r.min);
-});
-registerRequirement('skillLevel',(c,r)=>c.skills.some(s=>s?.id===r.skillId && meetsMinimum(s.level,r.min)));
-registerRequirement('dedication',(c,r,s)=>meetsMinimum(s?.breakthrough?.effort,r.min));
-registerRequirement('activityCount',(c,r)=>meetsMinimum(c.actionStatistics?.[r.activityId]?.completedCycles,r.min));
+// Inspection uses the same numeric inputs as the live evaluator.
+const requirementValues = new Map([
+  ['natural', (c, r) => c.attributeSources?.[r.attribute]?.natural],
+  ['attribute', (c, r) => {
+    const a = c.attributeSources?.[r.attribute];
+    return a ? a.innate + a.natural + a.racial + a.class : undefined;
+  }],
+  ['skillLevel', (c, r) => c.skills.find(s => s?.id === r.skillId)?.level],
+  ['highestSkillLevel', (c, r) => c.skillHistory?.[r.skillId]?.highestLevel],
+  ['dedication', (c, r, s) => s?.breakthrough?.effort],
+  ['activityCount', (c, r) => c.actionStatistics?.[r.activityId]?.completedCycles],
+]);
+for (const [type, read] of requirementValues) {
+  registerRequirement(type, (c, r, s) => meetsMinimum(read(c, r, s), r.min));
+}
 function matchesRefinement(records, rule) {
   return !!rule.choice && !!records?.some(record => (record.choice === rule.choice || record.refinementId === rule.choice) &&
     (rule.level === undefined || rule.level === record.level));
@@ -28,8 +35,6 @@ registerRequirement('refinement', (c, rule, skill) => {
   const current = rule.skillId ? c.skills.find(item => item?.id === rule.skillId) : skill;
   return c.skills.includes(current) && matchesRefinement(current?.refinements, rule);
 });
-registerRequirement('highestSkillLevel', (c, rule) =>
-  meetsMinimum(c.skillHistory?.[rule.skillId]?.highestLevel, rule.min));
 registerRequirement('mastery', (c, rule) => !!c.skillHistory?.[rule.skillId]?.mastery);
 registerRequirement('historicalRefinement', (c, rule) =>
   matchesRefinement(c.skillHistory?.[rule.skillId]?.refinements, rule));
