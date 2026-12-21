@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "identify",
+      "status": "active",
+      "name": "Identify",
+      "data": {
+        "order": 410,
+        "description": "Examine an owned item with the System to uncover its properties.",
+        "classification": {
+          "primary": "system",
+          "secondary": [
+            "perceptual"
+          ]
+        },
+        "tags": [
+          "system",
+          "identification",
+          "examination",
+          "knowledge",
+          "attention"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Perception",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Intelligence",
+            "Focus"
+          ],
+          "tertiary": [
+            "Control"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "identificationCapability",
+          "informationDepth",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "identificationCapability",
+            "activityId": "examineItem",
+            "rate": 100
+          },
+          {
+            "effectId": "informationDepth",
+            "activityId": "examineItem",
+            "rate": 100
+          },
+          {
+            "effectId": "speed",
+            "activityId": "examineItem",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "identificationCapability": 0.45,
+            "informationDepth": 0.35,
+            "speed": 0.2
+          },
+          "original": {
+            "identificationCapability": 0.45,
+            "informationDepth": 0.35,
+            "speed": 0.2
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "capability",
+            "name": "Capability",
+            "exceptional": false,
+            "weights": {
+              "identificationCapability": 0.725,
+              "informationDepth": 0.175,
+              "speed": 0.1
+            }
+          },
+          {
+            "id": "depth",
+            "name": "Depth",
+            "exceptional": false,
+            "weights": {
+              "identificationCapability": 0.225,
+              "informationDepth": 0.675,
+              "speed": 0.1
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "identificationCapability": 0.225,
+              "informationDepth": 0.175,
+              "speed": 0.6
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

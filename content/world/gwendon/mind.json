@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "magesWorkshop",
+      "status": "active",
+      "name": "Mage's Workshop",
+      "data": {
+        "description": "Explore the mana you already possess. All practice materials are provided.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 61,
+        "offerings": [
+          {
+            "id": "senseAmbientMana",
+            "activity": { "type": "activity", "id": "senseAmbientMana" }
+          },
+          {
+            "id": "senseInternalMana",
+            "activity": { "type": "activity", "id": "senseInternalMana" }
+          },
+          {
+            "id": "manipulateMana",
+            "activity": { "type": "activity", "id": "manipulateMana" }
+          },
+          {
+            "id": "maintainManaFlow",
+            "activity": { "type": "activity", "id": "maintainManaFlow" }
+          },
+          {
+            "id": "infuseStone",
+            "activity": { "type": "activity", "id": "infuseStone" }
+          },
+          {
+            "id": "infuseIron",
+            "activity": { "type": "activity", "id": "infuseIron" }
+          },
+          {
+            "id": "infuseWood",
+            "activity": { "type": "activity", "id": "infuseWood" }
+          },
+          {
+            "id": "manaRecovery",
+            "activity": { "type": "activity", "id": "manaRecovery" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple",
+      "status": "active",
+      "name": "Temple",
+      "data": {
+        "description": "A quiet place for meditation, reflection and ritual practice.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 62,
+        "offerings": [
+          {
+            "id": "templeMeditation",
+            "activity": { "type": "activity", "id": "meditation" }
+          },
+          {
+            "id": "introspection",
+            "activity": { "type": "activity", "id": "introspection" }
+          },
+          {
+            "id": "contemplateSoul",
+            "activity": { "type": "activity", "id": "contemplateSoul" }
+          },
+          {
+            "id": "examineSpiritualPhenomena",
+            "activity": { "type": "activity", "id": "examineSpiritualPhenomena" }
+          },
+          {
+            "id": "practiceRitualForms",
+            "activity": { "type": "activity", "id": "practiceRitualForms" }
+          },
+          {
+            "id": "prepareRitualSpace",
+            "activity": { "type": "activity", "id": "prepareRitualSpace" }
+          }
+        ]
+      }
+    }
+  ]
+}

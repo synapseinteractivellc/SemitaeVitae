@@ -294,6 +294,21 @@
             "effectId": "recovery",
             "activityId": "swimLaps",
             "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "senseInternalMana",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "maintainManaFlow",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "introspection",
+            "rate": 1
           }
         ],
         "allocation": {

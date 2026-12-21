@@ -188,7 +188,9 @@ function sleepReason(character) {
     raceTier > 0 &&
     character.fatigue <= 1e-8 &&
     character.resources.Stamina >=
-      MAX_STAMINA - RESOURCE_EPSILON;
+      MAX_STAMINA - RESOURCE_EPSILON &&
+    ['Mana', 'Focus'].every(key =>
+      character.resources[key] >= RESOURCE_DEFINITIONS[key].maximum - RESOURCE_EPSILON);
 
   if (isFullyRecovered) {
     return 'Already fully recovered.';
@@ -266,6 +268,10 @@ function finishSleep(character) {
   suspendedAction = beforeSleep?.suspended || null;
   beforeSleep = null;
   actionStatus = 'Awake.';
+  if (suspendedAction && character.autoRecovery === false) {
+    stopAction('Automatic recovery disabled.', character);
+    return;
+  }
 
   if (activeAction && activeAction.elapsed === 0) {
     activeAction.profile =
@@ -294,6 +300,7 @@ function advanceSleep(character, seconds) {
     character.elapsedWorldTime += elapsedWorldSeconds;
     sleepingAction.elapsed += elapsedWorldSeconds;
     updateFatigue(character, 'sleeping', elapsedWorldSeconds);
+    advanceMentalResources(character, elapsedWorldSeconds, null, true);
 
     character.resources.Stamina =
       Math.min(

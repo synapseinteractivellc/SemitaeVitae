@@ -6,7 +6,7 @@ let character = null;
 let lastHistoryLength = 0;
 let lastRenderedLog = '';
 let lastGrowthView = '';
-let displayedInventory;
+let displayedInventory, displayedExaminations;
 
 // A failed read must never look like an empty slot to autosave.
 let lastStoredSave;
@@ -109,6 +109,39 @@ function rediscoveryStatus(enabled) {
   return enabled ? 'Relevant activities can lead to rediscovery.' : 'Rediscovery suspended. This skill will not interrupt activities.';
 }
 
+function inventoryView() {
+  const owned = SemitaeContent.list('item').filter(item => character.inventory[item.id]);
+  const cards = owned.map(item => {
+    const score = character.examinations[item.id] ?? 0;
+    const facts = item.data.properties ?? [];
+    const details = facts.map((fact,i) => i < Math.floor(score) ? escapeContent(fact) : 'Not yet revealed');
+    return `<article class="tile"><h3>${escapeContent(item.name)}</h3>
+      <strong data-item="${item.id}">${character.inventory[item.id].toLocaleString()}</strong>
+      <p data-properties="${item.id}">Properties · ${details.join(' · ') || 'Undefined'}</p>
+      <button data-examine="${item.id}">Examine</button></article>`;
+  });
+  return '<h1>Inventory</h1><p>Examination repeats without consuming the item. ' +
+    'Identify can reveal more detail. Weapons cannot be equipped yet.</p>' +
+    '<p class="muted">Rarity, magical characteristics and condition are not defined for these items.</p>' +
+    '<p id="examine-cost"></p><div class="tiles">' + (cards.join('') || '<p>Your inventory is empty.</p>') + '</div>';
+}
+
+function updateExaminationButtons() {
+  const label = getElement('examine-cost');
+  if (!label) return;
+  const profile = actionProfile(character, 'examineItem');
+  const missing = shortages(character, profile);
+  const text = Number((profile.duration / 60).toFixed(2)) + ' world min · ' + profile.focusCost.toFixed(2) +
+    ' Focus per examination' + (missing.length ? ' · Insufficient Focus' : '');
+  if (label.textContent !== text) label.textContent = text;
+  for (const button of document.querySelectorAll('[data-examine]')) {
+    const active = activeAction?.itemId === button.dataset.examine;
+    button.disabled = active || !!missing.length || activeAction?.id === 'sleeping';
+    const title = active ? 'Examining' : 'Examine';
+    if (button.textContent !== title) button.textContent = title;
+  }
+}
+
 function renderTab(tab) {
   document.querySelectorAll('[data-tab]').forEach((button) => {
     button.setAttribute('aria-current', String(button.dataset.tab === tab));
@@ -121,16 +154,15 @@ function renderTab(tab) {
     case 'Character':
       html = `<h1>Attributes</h1><p class="muted">Free attribute points: ${character.freePoints}</p>
         <div class="attributes">${Object.entries(ATTRIBUTE_GROUPS).map(([groupName, attributes]) => `
-          <section><h2>${groupName}</h2>${attributes.map((name) => `<div class="stat"><span>${name}</span><strong>${character.attributes[name]}</strong><button data-allocate="${name}" ${character.freePoints ? "" : "disabled"}>+1</button><small>Natural ${character.attributeSources[name].natural}/3 · Racial ${character.attributeSources[name].racial}</small></div>`).join('')}</section>`).join('')}</div>`;
+          <section><h2>${groupName}</h2>${attributes.map((name) => `<div class="stat"><span>${name === 'Focus' ? 'Focus (FOC)' : name}</span><strong>${character.attributes[name]}</strong><button data-allocate="${name}" ${character.freePoints ? "" : "disabled"}>+1</button><small>Natural ${character.attributeSources[name].natural}/3 · Racial ${character.attributeSources[name].racial}</small></div>`).join('')}</section>`).join('')}</div>`;
       break;
     case 'Skills':
       html = renderSkills();
       break;
     case 'Inventory':
-      html = '<h1>Inventory</h1><p class="muted">Materials and finished goods · Weapons cannot be equipped yet.</p>' +
-        '<div class="tiles">' + (SemitaeContent.list('item').filter(item => character.inventory[item.id])
-          .map(item => `<article class="tile"><h3>${escapeContent(item.name)}</h3><strong data-item="${item.id}">${character.inventory[item.id].toLocaleString()}</strong></article>`)
-          .join('') || '<p>Your inventory is empty.</p>') + '</div>';
+      displayedInventory = character.inventory;
+      displayedExaminations = character.examinations;
+      html = inventoryView();
       break;
     case 'Journal':
       // Reverse a copy so saved history remains chronological.
@@ -149,6 +181,7 @@ function renderTab(tab) {
       break;
   }
   getElement('content').innerHTML = html;
+  if (tab === 'Inventory') updateExaminationButtons();
 }
 
 function renderResources() {
@@ -200,7 +233,8 @@ function updateActiveAction() {
   const percentage = activeAction.elapsed / action.duration * 100;
   const elapsedSeconds = activeAction.elapsed / WORLD_TIME_SCALE / (activeAction.id==="sleeping"?SLEEP_SPEED:getDisplayTimeSpeed());
   const durationSeconds = action.duration / WORLD_TIME_SCALE / (activeAction.id==="sleeping"?SLEEP_SPEED:getDisplayTimeSpeed());
-  getElement('action-name').textContent = action.name;
+  getElement('action-name').textContent = activeAction.itemId ?
+    'Examine ' + SemitaeContent.get('item', activeAction.itemId).name : action.name;
   getElement('action-location').textContent = action.location;
   getElement('action-progress').style.width = `${percentage}%`;
   getElement('action-time').textContent = `${elapsedSeconds.toFixed(1)} / ${durationSeconds.toFixed(1)}s`;
@@ -210,12 +244,15 @@ function updateActiveAction() {
 }
 
 function updateActionButtons() {
+  updateExaminationButtons();
   document.querySelectorAll('[data-action]').forEach((button) => {
     const action = WORLD.offering(button.dataset.offering);
     const isActive = activeAction?.offeringId === action.offeringId;
     const canPerform = activeAction?.id !== 'sleeping' && canPerformAction(character, action);
     const blocked = productionBlock(character, action);
-    button.textContent = isActive ? 'Active' : blocked ? 'Missing materials' : 'Begin';
+    const missing = !isActive && !canPerform ? shortages(character, actionProfile(character, action.id, action.offeringId)) : [];
+    const reason = missing.length ? 'Insufficient ' + missing.join(' and ') : '';
+    button.textContent = isActive ? 'Active' : blocked ? 'Missing materials' : reason || 'Begin';
     button.disabled = isActive || !canPerform;
     const recipe = button.closest('.action-tile').querySelector('[data-recipe]');
     if (recipe) {
@@ -225,7 +262,7 @@ function updateActionButtons() {
       const line = required + (action.successChance === undefined ? 'Produces ' : 'On success · ') + stack(action.output);
       if (recipe.textContent !== line) recipe.textContent = line;
     }
-    button.title = blocked || (!offeringAvailable(character, action) ? 'Not yet available' : !canPerform && !isActive ? 'Insufficient stamina' : '');
+    button.title = blocked || (!offeringAvailable(character, action) ? 'Not yet available' : reason);
   });
 }
 
@@ -251,10 +288,15 @@ function updateActionDurations() {
       const result = tile.querySelector('[data-outcome]');
       if (result.textContent !== message) result.textContent = message;
     }
-    tile.querySelector('[data-action-cost]').textContent = profile.staminaCost.toFixed(2) + ' SP';
+    const costs = [profile.staminaCost.toFixed(2) + ' SP'];
+    if (profile.manaCost) costs.push(profile.manaCost.toFixed(2) + ' Mana');
+    if (profile.focusCost) costs.push(profile.focusCost.toFixed(2) + ' Focus');
+    if (profile.id === 'manaRecovery') costs.push('+' + RESOURCE_DEFINITIONS.Mana.dedicated * 100 + '% Mana/min');
+    if (profile.id === 'meditation') costs.push('+' + (profile.focusRecovery * RESOURCE_DEFINITIONS.Focus.dedicated * 100).toFixed(2) + '% Focus/min');
+    tile.querySelector('[data-action-cost]').textContent = costs.join(' · ');
     const duration = profile.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed();
     tile.querySelector('[data-action-duration]').textContent = Number(duration.toFixed(2)) + 's' +
-      (profile.selection ? ' · ' + Number((profile.duration / 60).toFixed(2)) + ' world min' : '');
+      (profile.selection || profile.manaCost || profile.focusCost || profile.id === 'manaRecovery' ? ' · ' + Number((profile.duration / 60).toFixed(2)) + ' world min' : '');
     tile.querySelector('[data-action-benefits]').textContent = Object.entries(contextualBenefits(character, id))
       .filter(([key, value]) => key !== 'success' && value > 0)
       .map(([key, value]) => `${BENEFIT_LABELS[key] ?? key}: +${(value * 100).toFixed(2)}%`).join(' · ');
@@ -412,7 +454,7 @@ function selectionControls(action, choices) {
   }
   const focuses = choices.filter(o => o.selection.subject === s.subject);
   return '<div class="practice-controls">' + select('Subject', 'subject', [...subjects.values()]) +
-    select('Focus', 'focus', focuses) + '</div>';
+    select(s.id === 'libraryStudy' ? 'Approach' : 'Focus', 'focus', focuses) + '</div>';
 }
 
 function offeringList(offerings) {
@@ -466,7 +508,7 @@ function renderLocation(id) {
   character.locationId = id;
   const parent = WORLD.location(place.data.parent?.id);
   const children = WORLD.children(id);
-  const offerings = WORLD.offeringsAt(id);
+  const offerings = WORLD.offeringsAt(id).filter(a => a.id !== 'examineItem');
   const heading = id === STARTING_LOCATION ? 'YOUR JOURNEY BEGINS' : parent?.name.toUpperCase();
   getElement('content').innerHTML = `
     ${heading ? `<p class="eyebrow">${escapeContent(heading)}</p>` : ''}
@@ -496,6 +538,15 @@ getElement('content').addEventListener('click', (event) => {
   if(refinement){if(settleSimulation() && resolveRefinement(character,refinement.dataset.refine,refinement.dataset.choice)){renderTab('Skills');saveCharacter(true);}return;}
   const allocation = event.target.closest('[data-allocate]');
   if (allocation && settleSimulation() && allocateGrowthPoint(character, allocation.dataset.allocate)) { renderTab('Character'); saveCharacter(true); return; }
+  const examine = event.target.closest('[data-examine]');
+  if (examine && !examine.disabled && settleSimulation()) {
+    if (startAction(character, 'examineItem', 'examineItem', examine.dataset.examine)) {
+      updateActiveAction();
+      updateExaminationButtons();
+      saveCharacter(true);
+    }
+    return;
+  }
   const actionButton = event.target.closest('[data-action]');
   if (actionButton && !actionButton.disabled) {
     if (!settleSimulation()) return;
@@ -653,7 +704,7 @@ function updateProgressionDiagnostics(c){
 }
 
 function syncBiologyControls(){
-  for(const [id,key] of Object.entries({'recovery-activity':'recoveryActivity','recovery-threshold':'recoveryThreshold','sleep-threshold':'sleepThreshold','sleep-mode':'sleepMode'}))getElement(id).value=character[key];
+  for(const [id,key] of Object.entries({'recovery-activity':'recoveryActivity','recovery-threshold':'recoveryThreshold','mana-threshold':'manaThreshold','focus-threshold':'focusThreshold','sleep-threshold':'sleepThreshold','sleep-mode':'sleepMode'}))getElement(id).value=character[key];
   getElement('auto-sleep').checked=character.autoSleep;getElement('dev-toggle').hidden=false;updateBiologyUI();
 }
 function updateBiologyUI(){
@@ -668,12 +719,14 @@ function updateBiologyUI(){
   document.querySelector('[data-speed="100"]').hidden=!c.devView;
   if(c.devView)getElement('dev-panel').textContent=`Developer · Fatigue ${c.fatigue.toFixed(2)} / 36 · Effectiveness ${(effect*100).toFixed(2)}% · Biological factor ${biologicalFactor(c).toFixed(4)} · Activity ${activeAction?.profile.fatigueTag|| (sleeping?'sleeping':'idle')}`;
   updateProgressionDiagnostics(c);
+  getElement('mana-value').textContent=c.manaThreshold+'%';
+  getElement('focus-value').textContent=c.focusThreshold+'%';
   getElement('recovery-value').textContent=c.recoveryThreshold+'%';getElement('sleep-allowance').textContent='Sleep allowance: '+formatDuration(sleepAllowance(c))+(autoSleepWaiting(c)?' · Waiting for '+formatDuration(fullSleep(c))+' allowance for Full Well Rested.':'');
   const b=getElement('sleep-button');b.textContent=sleeping?'Wake Up':'Sleep';b.disabled=!sleeping&&!!sleepReason(c);b.title=sleeping?'Wake immediately':sleepReason(c);
   getElement('stop-action').textContent=sleeping?'Wake Up':'Stop';
   if(sleeping)getElement('time-status').textContent=timeSpeed===0?'Simulation paused':`Sleeping at ${SLEEP_SPEED}× · free`;
 }
-for(const [id,key] of Object.entries({'recovery-activity':'recoveryActivity','recovery-threshold':'recoveryThreshold','sleep-threshold':'sleepThreshold','sleep-mode':'sleepMode','auto-sleep':'autoSleep'}))getElement(id).addEventListener('change',()=>{if(!character||!settleSimulation())return;const el=getElement(id);character[key]=el.type==='checkbox'?el.checked: ['recoveryThreshold','sleepThreshold'].includes(key)?Number(el.value):el.value;saveCharacter(true);updateBiologyUI();});
+for(const [id,key] of Object.entries({'recovery-activity':'recoveryActivity','recovery-threshold':'recoveryThreshold','mana-threshold':'manaThreshold','focus-threshold':'focusThreshold','sleep-threshold':'sleepThreshold','sleep-mode':'sleepMode','auto-sleep':'autoSleep'}))getElement(id).addEventListener('change',()=>{if(!character||!settleSimulation())return;const el=getElement(id);character[key]=el.type==='checkbox'?el.checked: ['recoveryThreshold','manaThreshold','focusThreshold','sleepThreshold'].includes(key)?Number(el.value):el.value;saveCharacter(true);updateBiologyUI();});
 getElement('dev-toggle').onclick=()=>{
   if(!character || !settleSimulation()) return;
   character.devView=!character.devView;
@@ -757,7 +810,7 @@ window.addEventListener('pagehide', () => {
 
 function renderGrowthUI(){
  const tab = document.querySelector('[data-tab][aria-current="true"]')?.dataset.tab;
- if (tab === 'Inventory' && displayedInventory !== character.inventory) {
+ if (tab === 'Inventory' && (displayedInventory !== character.inventory || displayedExaminations !== character.examinations)) {
    displayedInventory = character.inventory;
    renderTab(tab);
  }

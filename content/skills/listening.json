@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "listening",
+      "status": "active",
+      "name": "Listening",
+      "data": {
+        "order": 360,
+        "description": "Distinguish and locate sounds. Detection and combat effects are inactive.",
+        "classification": {
+          "primary": "perceptual"
+        },
+        "tags": [
+          "auditory",
+          "detection",
+          "attention"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Perception"
+          ],
+          "secondary": [
+            "Focus"
+          ],
+          "tertiary": [
+            "Wisdom"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "auditoryDetection",
+          "soundLocalization",
+          "auditoryEvasion"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "auditoryDetection": 0.5,
+            "soundLocalization": 0.3,
+            "auditoryEvasion": 0.2
+          },
+          "original": {
+            "auditoryDetection": 0.5,
+            "soundLocalization": 0.3,
+            "auditoryEvasion": 0.2
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "detection",
+            "name": "Detection",
+            "exceptional": false,
+            "weights": {
+              "auditoryDetection": 0.75,
+              "soundLocalization": 0.15,
+              "auditoryEvasion": 0.1
+            }
+          },
+          {
+            "id": "localization",
+            "name": "Localization",
+            "exceptional": false,
+            "weights": {
+              "auditoryDetection": 0.25,
+              "soundLocalization": 0.65,
+              "auditoryEvasion": 0.1
+            }
+          },
+          {
+            "id": "auditoryDefense",
+            "name": "Auditory Defense",
+            "exceptional": false,
+            "weights": {
+              "auditoryDetection": 0.25,
+              "soundLocalization": 0.15,
+              "auditoryEvasion": 0.6
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

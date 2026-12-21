@@ -10,7 +10,7 @@ const scenario = (name, fn, files) => test(name, () =>
 scenario('all Growth state, narrative and development survive a round trip', () => {
   const c = fixture(['running', 'basicSwordsmanship', 'footwork']);
   c.locationId = 'trainingYard';
-  c.resources = { Health: 63, Mana: 12.45, Stamina: 77.75 };
+  c.resources = { Health: 63, Mana: 12.45, Stamina: 77.75, Focus: 49.25 };
   c.devView = true;
   c.timeBank = 4321.75;
   setTimeSpeed(c, 0);

@@ -8,19 +8,19 @@ const scenario = (name, fn) => test(name, () => harness.run(fn));
 scenario('catalog counts, four free training areas, refinement profiles and authored configurations', () => {
   assert.equal(SemitaeContent.byPrimary('martial').length,9);
   assert.equal(SemitaeContent.byPrimary('physical').length,12);
-  assert.equal(Object.keys(SKILLS).length,34);
+  assert.equal(Object.keys(SKILLS).length,41);
   const c = fixture();
   const areas = WORLD.children('trainingYard');
   assert.deepEqual(areas.map(a=>a.id),['martialYard','archeryRange','exerciseYard','obstacleCourse']);
   assert.ok(areas.every(a=>locationAvailable(c,a)));
-  const variants = Object.values(ACTIONS).filter(a=>a.selection);
+  const variants = Object.values(ACTIONS).filter(a=>["weaponPractice","rangedPractice"].includes(a.selection?.id));
   assert.equal(variants.length,14);
   assert.equal(ACTIONS.combinedWeaponDrill.selection.subject,'Sword and Shield');
   for (const a of variants) {
     assert.ok(canPerformAction(c,WORLD.offering(a.id)));
     assert.ok(!a.inputs && !a.output);
   }
-  for(const [id,s] of Object.entries(SKILLS).filter(([,s])=>s.order>=220)) {
+  for(const [id,s] of Object.entries(SKILLS).filter(([,s])=>s.order>=220 && s.order<=340)) {
     assert.equal(s.rarity,'Common');
     assert.equal(s.allocation.inherentShare,.4);
     assert.ok(refinementDefinitions(id).length>=4);

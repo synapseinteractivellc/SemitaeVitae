@@ -139,7 +139,7 @@ npm run content:demo
 
 The reference is generated from the validated active catalog and the same qualification contracts used by the compiler. The normal check rejects stale reference or bundle bytes. Source files remain authoritative. The existing staging step recompiles and checks bundle identity before copying only allowed public assets. No command above deploys.
 
-The historical Growth benchmark uses the frozen Foundations catalog. Body and Blade checks 34 skills, 56 activity configurations, 19 locations including Gwendon and 24 items. Review release-specific assertions alongside approved changes.
+The historical Growth benchmark uses the frozen Foundations catalog. Mind and Mana checks 41 skills, 91 activity configurations, 21 locations including Gwendon and 24 items. Review release-specific assertions alongside approved changes.
 
 Each selectable configuration is a normal activity with its own stable ID and offering. Supply a `selection` object with the shared group ID and name and the specific subject and focus labels. One authored pair represents one option. The first offered configuration per subject is its initial preview. Reuse the group ID and name consistently, and keep subject/focus pairs unique. The save stores the selected activity ID per group independently of the active offering.
 

@@ -96,6 +96,16 @@
     {"id": "refining", "name": "Refining", "status": "active", "data": {}},
     {"id": "heat", "name": "Heat", "status": "active", "data": {}},
     {"id": "shaping", "status": "active", "name": "Shaping", "data": {}},
-    {"id": "construction", "status": "active", "name": "Construction", "data": {}}
+    {"id": "construction", "status": "active", "name": "Construction", "data": {}},
+    {"id": "mana", "status": "active", "name": "Mana", "data": {}},
+    {"id": "manipulation", "status": "active", "name": "Manipulation", "data": {}},
+    {"id": "transfer", "status": "active", "name": "Transfer", "data": {}},
+    {"id": "infusion", "status": "active", "name": "Infusion", "data": {}},
+    {"id": "spiritual", "status": "active", "name": "Spiritual", "data": {}},
+    {"id": "ritual", "status": "active", "name": "Ritual", "data": {}},
+    {"id": "ceremony", "status": "active", "name": "Ceremony", "data": {}},
+    {"id": "soul", "status": "active", "name": "Soul", "data": {}},
+    {"id": "system", "status": "active", "name": "System", "data": {}},
+    {"id": "identification", "status": "active", "name": "Identification", "data": {}}
   ]
 }

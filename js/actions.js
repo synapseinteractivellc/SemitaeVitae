@@ -13,6 +13,9 @@ function actionProfile(c, id, offeringId = id) {
       Math.max(0, Math.min(1, action.successChance + (benefits.success ?? 0))),
     duration: action.duration / (1 + benefits.speed),
     staminaCost: action.staminaCost / (1 + benefits.efficiency) * (1 - restedBonus(c)),
+    manaCost: action.manaCost / (1 + (benefits.manaEfficiency ?? 0)),
+    focusCost: action.focusCost / (1 + (benefits.focusEfficiency ?? 0)),
+    focusRecovery: id === 'meditation' ? 1 + benefits.recovery : 1,
     recoveryRate: STAMINA_RECOVERY[action.exertion] * (1 + benefits.recovery),
     training: benefits.training, attributeTraining: benefits.attributeTraining ?? 0,
   };
@@ -66,22 +69,52 @@ function learningNotice(c, action) {
     (other ? ' Other skills can still develop.' : '');
 }
 
+// Costs and replacement recovery rates apply only to the time actually simulated.
+function advanceMentalResources(c, seconds, profile, sleeping = false) {
+  const mana = RESOURCE_DEFINITIONS.Mana, focus = RESOURCE_DEFINITIONS.Focus;
+  const manaRate = sleeping ? mana.sleep : profile?.id === 'manaRecovery' ? mana.dedicated : mana.passive;
+  const focusRate = sleeping ? focus.sleep : profile?.id === 'meditation' ?
+    focus.dedicated * profile.focusRecovery : focus.passive;
+  const fraction = profile ? seconds / profile.duration : 0;
+  c.resources.Mana = Math.min(mana.maximum, Math.max(0, (c.resources.Mana ?? mana.maximum) +
+    mana.maximum * manaRate * seconds / 60 - (profile?.manaCost ?? 0) * fraction));
+  c.resources.Focus = Math.min(focus.maximum, Math.max(0, (c.resources.Focus ?? focus.maximum) +
+    focus.maximum * focusRate * seconds / 60 - (profile?.focusCost ?? 0) * fraction));
+}
+
+const RECOVERY_ORDER = ['Stamina', 'Mana', 'Focus'];
+const COST_FIELDS = { Stamina: 'staminaCost', Mana: 'manaCost', Focus: 'focusCost' };
+const THRESHOLDS = { Stamina: 'recoveryThreshold', Mana: 'manaThreshold', Focus: 'focusThreshold' };
+function shortages(c, profile) {
+  return RECOVERY_ORDER.filter(key => c.resources[key] + RESOURCE_EPSILON < profile[COST_FIELDS[key]]);
+}
+
+// Keep only a bounded examination score. Facts stay in the item definition.
+function finishExamination(c, itemId) {
+  const { capability = 0, depth = 0 } = contextualBenefits(c, 'examineItem');
+  const prior = c.examinations[itemId] ?? 0;
+  const score = Math.min(2, Math.max(1, prior) + capability + depth);
+  if (score !== prior) c.examinations = { ...c.examinations, [itemId]: score };
+}
+
 function canPerformAction(c, action) {
-  return offeringAvailable(c, action) && !productionBlock(c, action) && c.resources.Stamina + RESOURCE_EPSILON >=
-    actionProfile(c, action.id, action.offeringId).staminaCost;
+  return offeringAvailable(c, action) && !productionBlock(c, action) &&
+    !shortages(c, actionProfile(c, action.id, action.offeringId)).length;
 }
 
 function makeSession(c, id, offeringId = id) {
   return { id, offeringId, elapsed: 0, completedCycles: 0, profile: actionProfile(c, id, offeringId) };
 }
 
-function startAction(c, id, offeringId = id) {
+function startAction(c, id, offeringId = id, itemId) {
+  if (id === 'examineItem' ? !SemitaeContent.get('item', itemId) || !(c.inventory[itemId] > 0) : itemId !== undefined) return false;
   const action = WORLD.offering(offeringId);
   if (activeAction?.id === 'sleeping' || hasPendingDiscovery(c) || growthBlocked(c) || action?.id !== id) return false;
-  if (activeAction?.offeringId === offeringId && !suspendedAction) return true;
+  if (activeAction?.offeringId === offeringId && activeAction.itemId === itemId && !suspendedAction) return true;
   if (!canPerformAction(c, action)) return false;
   stopAction('Switched activity.', c);
   activeAction = makeSession(c, id, offeringId);
+  if (itemId) activeAction.itemId = itemId;
   if (action.selection) c.selections[action.selection.id] = id;
   actionStatus = learningNotice(c, action);
   addSystemLog(c, `Started: ${action.name}.`);
@@ -91,23 +124,33 @@ function startAction(c, id, offeringId = id) {
 
 function stopAction(reason='',c=null){if(activeAction?.id==='sleeping'){if(c){finishSleep(c);return;}beforeSleep=null;}if(c&&activeAction){const s=suspendedAction||activeAction;addSystemLog(c,`${ACTIONS[s.id].name} ended. ${s.completedCycles} cycles completed. ${reason}`.trim());}activeAction=null;suspendedAction=null;actionStatus=reason;}
 
-function beginRecovery(c) {
-  const id = c.recoveryActivity === 'meditation' ? 'meditation' : 'resting';
-  if (c.autoRecovery === false || ['resting', 'meditation'].includes(activeAction.id)
-      || !canPerformAction(c, WORLD.offering(id))) return false;
-  suspendedAction = activeAction;
+// Keep the original session and all initially short pools through recovery.
+function recoverNext(c) {
+  const job = suspendedAction;
+  const next = actionProfile(c, job.id, job.offeringId);
+  const key = RECOVERY_ORDER.find(resource => {
+    const threshold = job.recovering.includes(resource) ?
+      RESOURCE_DEFINITIONS[resource].maximum * c[THRESHOLDS[resource]] / 100 : 0;
+    return c.resources[resource] + RESOURCE_EPSILON < Math.max(threshold, next[COST_FIELDS[resource]]);
+  });
+  if (!key) {
+    activeAction = job;
+    suspendedAction = null;
+    delete job.recovering;
+    job.profile = next;
+    actionStatus = '';
+    addSystemLog(c, 'Recovery complete. Resumed: ' + job.profile.name + '.');
+    return;
+  }
+  const id = key === 'Mana' ? 'manaRecovery' : key === 'Focus' || c.recoveryActivity === 'meditation' ?
+    'meditation' : 'resting';
+  if (activeAction.id === id) {
+    activeAction.profile = actionProfile(c, id, activeAction.offeringId);
+    return;
+  }
   activeAction = makeSession(c, id);
-  actionStatus = `Recovering before resuming ${ACTIONS[suspendedAction.id].name}.`;
+  actionStatus = 'Recovering ' + key + ' before resuming ' + job.profile.name + '.';
   addSystemLog(c, actionStatus);
-  return true;
-}
-
-function resumeAction(c) {
-  activeAction = suspendedAction;
-  suspendedAction = null;
-  activeAction.profile = actionProfile(c, activeAction.id, activeAction.offeringId);
-  actionStatus = '';
-  addSystemLog(c, `Stamina restored. Resumed: ${activeAction.profile.name}.`);
 }
 
 function regenerateStamina(c,seconds,exertion){c.resources.Stamina=Math.min(MAX_STAMINA,c.resources.Stamina+STAMINA_RECOVERY[exertion]*seconds/60);}
@@ -128,6 +171,7 @@ function advanceSimulation(c, seconds, random = Math.random) {
     if (activeAction?.id === 'sleeping' || maybeAutoSleep(c)) break;
     if (!activeAction) {
       regenerateStamina(c, remaining, 'idle');
+      advanceMentalResources(c, remaining);
       updateFatigue(c, 'idle', remaining);
       c.elapsedWorldTime += remaining;
       break;
@@ -137,6 +181,7 @@ function advanceSimulation(c, seconds, random = Math.random) {
     const dt = Math.min(remaining, profile.duration - session.elapsed);
     const netRate = profile.recoveryRate / 60 - profile.staminaCost / profile.duration;
     c.resources.Stamina = Math.max(0, Math.min(MAX_STAMINA, c.resources.Stamina + netRate * dt));
+    advanceMentalResources(c, dt, profile);
     updateFatigue(c, profile.fatigueTag, dt);
     session.elapsed += dt;
     c.elapsedWorldTime += dt;
@@ -149,6 +194,7 @@ function advanceSimulation(c, seconds, random = Math.random) {
       stopAction(blocked, c);
       break;
     }
+    if (session.itemId) finishExamination(c, session.itemId);
     finishProduction(c, profile, random);
     session.completedCycles++;
     session.elapsed = 0;
@@ -161,12 +207,20 @@ function advanceSimulation(c, seconds, random = Math.random) {
     const exhausted = productionBlock(c, action);
     if (exhausted) {
       stopAction(exhausted, c);
-    } else if (suspendedAction && c.resources.Stamina >= Math.max(MAX_STAMINA * c.recoveryThreshold / 100,
-        actionProfile(c, suspendedAction.id, suspendedAction.offeringId).staminaCost) - RESOURCE_EPSILON) {
-      resumeAction(c);
+    } else if (suspendedAction) {
+      recoverNext(c);
     } else {
       session.profile = actionProfile(c, session.id, session.offeringId);
-      if (!canPerformAction(c, action) && !beginRecovery(c)) stopAction('Insufficient stamina.', c);
+      const missing = shortages(c, session.profile);
+      if (missing.length) {
+        if (c.autoRecovery === false) {
+          stopAction('Insufficient ' + missing.join(' and ') + '.', c);
+        } else {
+          suspendedAction = session;
+          session.recovering = missing;
+          recoverNext(c);
+        }
+      }
     }
     if (hasPendingDiscovery(c) || growthBlocked(c)) break;
   }

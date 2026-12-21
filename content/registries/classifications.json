@@ -9,8 +9,10 @@
     {"id": "perceptual", "status": "active", "name": "Perceptual", "data": {}},
     {"id": "survival", "status": "active", "name": "Survival", "data": {}},
     {"id": "gathering", "status": "active", "name": "Gathering", "data": {}},
-    {"id": "spiritual", "status": "active", "name": "Spiritual", "data": {}},
     {"id": "crafting", "status": "active", "name": "Crafting", "data": {}},
-    {"id": "magical", "status": "active", "name": "Magical", "data": {}}
+    {"id": "magical", "status": "active", "name": "Magical", "data": {}},
+    {"id": "social", "status": "active", "name": "Social", "data": {}},
+    {"id": "soul", "status": "active", "name": "Soul", "data": {}},
+    {"id": "system", "status": "active", "name": "System", "data": {}}
   ]
 }

@@ -103,6 +103,14 @@
           {
             "id": "silentMovement",
             "activity": { "type": "activity", "id": "silentMovement" }
+          },
+          {
+            "id": "listenSurroundings",
+            "activity": { "type": "activity", "id": "listenSurroundings" }
+          },
+          {
+            "id": "localizeSounds",
+            "activity": { "type": "activity", "id": "localizeSounds" }
           }
         ]
       }

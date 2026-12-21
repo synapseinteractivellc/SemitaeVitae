@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "soulAwareness",
+      "status": "active",
+      "name": "Soul Awareness",
+      "data": {
+        "order": 400,
+        "description": "Train your awareness of spiritual phenomena. Perception effects are inactive.",
+        "classification": {
+          "primary": "soul",
+          "secondary": [
+            "perceptual"
+          ]
+        },
+        "tags": [
+          "soul",
+          "spiritual",
+          "detection",
+          "examination",
+          "attention"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Perception",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Focus",
+            "Control"
+          ],
+          "tertiary": [
+            "Willpower"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "spiritualDetection",
+          "spiritualExamination",
+          "spiritualLocalization",
+          "spiritualRange"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "spiritualDetection": 0.4,
+            "spiritualExamination": 0.3,
+            "spiritualLocalization": 0.15,
+            "spiritualRange": 0.15
+          },
+          "original": {
+            "spiritualDetection": 0.4,
+            "spiritualExamination": 0.3,
+            "spiritualLocalization": 0.15,
+            "spiritualRange": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "detection",
+            "name": "Detection",
+            "exceptional": false,
+            "weights": {
+              "spiritualDetection": 0.7,
+              "spiritualExamination": 0.15,
+              "spiritualLocalization": 0.075,
+              "spiritualRange": 0.075
+            }
+          },
+          {
+            "id": "examination",
+            "name": "Examination",
+            "exceptional": false,
+            "weights": {
+              "spiritualDetection": 0.2,
+              "spiritualExamination": 0.65,
+              "spiritualLocalization": 0.075,
+              "spiritualRange": 0.075
+            }
+          },
+          {
+            "id": "localization",
+            "name": "Localization",
+            "exceptional": false,
+            "weights": {
+              "spiritualDetection": 0.2,
+              "spiritualExamination": 0.15,
+              "spiritualLocalization": 0.575,
+              "spiritualRange": 0.075
+            }
+          },
+          {
+            "id": "range",
+            "name": "Range",
+            "exceptional": false,
+            "weights": {
+              "spiritualDetection": 0.2,
+              "spiritualExamination": 0.15,
+              "spiritualLocalization": 0.075,
+              "spiritualRange": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

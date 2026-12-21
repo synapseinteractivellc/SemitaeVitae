@@ -46,7 +46,7 @@ export function reference(files) {
   section('Skill effects and contexts', ['Skill', 'Declared effects', 'Effect → activity × rate'],
     list('skill').map(s => [link(s), ids(s.data.effects), s.data.contexts.map(c =>
       code(c.effectId) + ' → ' + code(c.activityId) + ' × ' + c.rate).join(', ') || '—']));
-  section('Items', ['ID', 'Name'], list('item').map(i => [link(i), escape(i.name)]));
+  section('Items', ['ID', 'Name', 'Examination properties'], list('item').map(i => [link(i), escape(i.name), i.data.properties?.map(escape).join(' · ') ?? '—']));
   const stack = value => value ? value.quantity + ' × ' + code(value.item) : '—';
   section('Production', ['Activity', 'Required per cycle', 'Output on success', 'Base chance'],
     list('activity').filter(a => a.data.output).map(a => [link(a), a.data.inputs?.map(stack).join(' + ') ?? '—', stack(a.data.output), Math.round((a.data.successChance ?? 1) * 100) + '%']));
@@ -56,8 +56,8 @@ export function reference(files) {
       return [escape(s.name), escape(s.subject), escape(s.focus), link(a),
         a.data.contributions.filter(c => c.learning).map(c => code(c.skill.id) + ' ' + code(JSON.stringify(c.learning))).join(', ') || 'Open'];
     }), 'Learning rules affect only the listed skill. All configurations may be attempted.');
-  section('Activities', ['ID', 'Name', 'World seconds', 'Stamina', 'Skill discovery/XP per minute', 'Attribute effort per minute'],
-    list('activity').map(a => [link(a), escape(a.name), a.data.durationSeconds, a.data.staminaCost,
+  section('Activities', ['ID', 'Name', 'World seconds', 'Stamina', 'Mana', 'Focus', 'Skill discovery/XP per minute', 'Attribute effort per minute'],
+    list('activity').map(a => [link(a), escape(a.name), a.data.durationSeconds, a.data.staminaCost, a.data.manaCost ?? 0, a.data.focusCost ?? 0,
       rates(a.data.contributions), a.data.attributeEffort.map(e => code(e.attribute) + ' ' + e.perMinute).join(', ') || '—']));
   section('Locations', ['ID', 'Name', 'Parent', 'Available flag', 'Offerings'],
     list('location').map(p => [link(p), escape(p.name), p.data.parent ? code(p.data.parent.id) : '—',

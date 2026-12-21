@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "visualization",
+      "status": "active",
+      "name": "Visualization",
+      "data": {
+        "order": 350,
+        "description": "Build mental representations and rehearse movements without gaining practical proficiency.",
+        "classification": {
+          "primary": "mental"
+        },
+        "tags": [
+          "visualization",
+          "reasoning",
+          "precision",
+          "mentalDiscipline"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Intelligence",
+            "Control"
+          ],
+          "secondary": [
+            "Focus"
+          ],
+          "tertiary": [
+            "Wisdom"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "training",
+          "designPrecision",
+          "focusEfficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "training",
+            "activityId": "mentalRehearsal",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "visualizeHistory",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "visualizeNaturalWorld",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "visualizeMagicalTheory",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "visualizeAnatomy",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "visualizeCraftingTheory",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "visualizeSystem",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "mentalRehearsal",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "contemplateSoul",
+            "rate": 1
+          },
+          {
+            "effectId": "focusEfficiency",
+            "activityId": "practiceRitualForms",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "training": 0.4,
+            "designPrecision": 0.35,
+            "focusEfficiency": 0.25
+          },
+          "original": {
+            "training": 0.4,
+            "designPrecision": 0.35,
+            "focusEfficiency": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "rehearsal",
+            "name": "Rehearsal",
+            "exceptional": false,
+            "weights": {
+              "training": 0.7,
+              "designPrecision": 0.175,
+              "focusEfficiency": 0.125
+            }
+          },
+          {
+            "id": "design",
+            "name": "Design",
+            "exceptional": false,
+            "weights": {
+              "training": 0.2,
+              "designPrecision": 0.675,
+              "focusEfficiency": 0.125
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "training": 0.2,
+              "designPrecision": 0.175,
+              "focusEfficiency": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

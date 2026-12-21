@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.0.6.2.4 — Mind and Mana (2026-12-20)
+
+- Added Visualization, Listening, Mana Control, Mana Infusion, Ritualism, Soul Awareness and Identify. Gwendon now offers 41 Common skills and 91 activity configurations.
+- Opened the Library, Mage's Workshop and Temple. Added six subjects with three approaches, mental rehearsal, mana and ritual exercises, spiritual practice and two listening activities on Woodland Trails.
+- Activated Mana and added a separate Focus resource. World time, sleep and dedicated recovery restore them. Independent recovery targets preserve interrupted work.
+- Added repeatable Inventory examination. Revealed properties persist by item type without changing possessions.
+- Preserved schema 2 characters and their progress. Meditation remains Mental with a Spiritual tag. Spells, functional rituals, persistent infusions and a Knowledge Codex remain deferred.
+
 ## v0.0.6.2.3 — Body and Blade (2026-12-20)
 
 - Added seven Martial and six Physical skills, bringing Gwendon to 34 discoverable Common skills. Footwork is Physical with Martial secondary and retains its identity.

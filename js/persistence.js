@@ -5,7 +5,7 @@ const SAVE_KEY = 'semitae-vitae.foundations.v2';
 const SAVE_SCHEMA = 2;
 const PREVIOUS_SAVE_KEY = 'semitae-vitae.growth.v1';
 const CHARACTER_FIELDS = [
-  'selections', 'inventory', 'name', 'age', 'race', 'raceTier', 'raceLevel', 'class', 'locationId',
+  'examinations', 'manaThreshold', 'focusThreshold', 'selections', 'inventory', 'name', 'age', 'race', 'raceTier', 'raceLevel', 'class', 'locationId',
   'attributes', 'attributeSources', 'resources', 'freePoints', 'skills',
   'discoveryProgress', 'declinedSkills', 'pendingDiscoveries', 'pendingRefinements',
   'discoveredRefinements', 'elapsedWorldTime', 'timeBank', 'manualPause', 'devView',
@@ -25,6 +25,8 @@ function captureCycle(session) {
   const { id, offeringId, elapsed, completedCycles, profile } = session;
   const { duration, staminaCost, recoveryRate, training } = profile;
   return { id, offeringId, elapsed, completedCycles, duration, staminaCost, recoveryRate, training,
+    manaCost: profile.manaCost, focusCost: profile.focusCost, focusRecovery: profile.focusRecovery,
+    itemId: session.itemId ?? null, recovering: session.recovering ?? null,
     attributeTraining: profile.attributeTraining ?? 0, successChance: profile.successChance };
 }
 
@@ -94,10 +96,18 @@ function restoreCycle(data) {
   // Working Village cycles predate random gathering. They were all guaranteed.
   if (saveObject(data) && !Object.hasOwn(data, 'successChance')) data.successChance = null;
   exactFields(data, ['id', 'offeringId', 'elapsed', 'completedCycles', 'duration',
-    'staminaCost', 'recoveryRate', 'training', 'attributeTraining', 'successChance'], 'cycle');
+    'staminaCost', 'recoveryRate', 'training', 'attributeTraining', 'successChance',
+    'manaCost', 'focusCost', 'focusRecovery', 'itemId', 'recovering'], 'cycle');
   const { id, offeringId, elapsed, completedCycles, duration, staminaCost, recoveryRate, training } = data;
   const offering = WORLD.offering(offeringId);
   requireSave(offering && offering.id === id, 'cycle.offeringId');
+  const { manaCost, focusCost, focusRecovery, itemId, recovering } = data;
+  requireSave(saveNumber(manaCost, offering.manaCost) && (!offering.manaCost || manaCost > 0) &&
+    saveNumber(focusCost, offering.focusCost) && (!offering.focusCost || focusCost > 0) &&
+    saveNumber(focusRecovery) && focusRecovery >= 1, 'cycle.resources');
+  requireSave(id === 'examineItem' ? !!SemitaeContent.get('item', itemId) : itemId === null, 'cycle.itemId');
+  requireSave(recovering === null || (uniqueList(recovering) && recovering.length &&
+    recovering.every(k => RECOVERY_ORDER.includes(k))), 'cycle.recovering');
   requireSave(offering.successChance === undefined ? data.successChance === null :
     saveNumber(data.successChance, 1) && data.successChance >= offering.successChance, 'cycle.successChance');
   requireSave(saveNumber(duration, offering.duration) && duration > RESOURCE_EPSILON &&
@@ -105,7 +115,8 @@ function restoreCycle(data) {
     saveNumber(staminaCost, offering.staminaCost) && saveNumber(recoveryRate) && recoveryRate > 0 &&
     saveNumber(training) && saveNumber(data.attributeTraining), 'cycle');
   return { id, offeringId, elapsed, completedCycles,
-    profile: { ...offering, successChance: data.successChance, duration, staminaCost, recoveryRate, training, attributeTraining: data.attributeTraining } };
+    ...(itemId ? { itemId } : {}), ...(recovering ? { recovering } : {}),
+    profile: { ...offering, manaCost, focusCost, focusRecovery, successChance: data.successChance, duration, staminaCost, recoveryRate, training, attributeTraining: data.attributeTraining } };
 }
 
 function decodeSession(session, c) {
@@ -116,9 +127,11 @@ function decodeSession(session, c) {
     ['forgeIronDagger', 'forgeIronSword'].includes(job.id);
   let active = restoreCycle(session.active);
   let suspended = restoreCycle(session.suspended);
+  requireSave(!active?.recovering, 'session.active.recovering');
   if (suspended) {
-    requireSave(['resting', 'meditation'].includes(active?.id) &&
-      !['resting', 'meditation'].includes(suspended.id), 'session.suspended');
+    const recoveryIds = ['resting', 'meditation', 'manaRecovery'];
+    requireSave(recoveryIds.includes(active?.id) && !recoveryIds.includes(suspended.id) &&
+      suspended.recovering && suspended.elapsed === 0, 'session.suspended');
   }
   const { sleep } = session;
   let status = session.status;
@@ -133,6 +146,7 @@ function decodeSession(session, c) {
     else active = null;
   }
   for (const cycle of [active, suspended]) {
+    if (cycle?.itemId) requireSave(c.inventory[cycle.itemId] > 0, 'cycle.itemId');
     if (cycle) requireSave(!productionBlock(c, cycle.profile), 'cycle.inventory');
   }
   if (sleep === null) return { active, suspended, before: null, status };
@@ -231,6 +245,11 @@ function validateDevelopment(c, archive) {
 
 function validateCharacter(c) {
   exactFields(c, CHARACTER_FIELDS, 'state');
+  saveMap(c.examinations, 'examinations', (id, score) =>
+    !!SemitaeContent.get('item', id) && saveNumber(score, 2) && score >= 1);
+  for (const key of ['manaThreshold', 'focusThreshold']) {
+    requireSave(saveNumber(c[key], 100) && c[key] > 0, key);
+  }
   saveMap(c.selections, 'selections', (group, id) => knownActivity(id) && ACTIONS[id].selection?.id === group);
   saveMap(c.inventory, 'inventory', (id, quantity) => !!SemitaeContent.get('item', id) && saveCount(quantity));
   requireSave(saveObject(c) && validName(c.name) && c.race === 'Human' && c.class === null &&
@@ -340,6 +359,18 @@ function decodeSave(raw) {
   if (saveObject(state) && !Object.hasOwn(state, 'inventory')) upgradeFoundations(doc);
   // Characters created before selectable activities have no preferences.
   if (saveObject(state) && !Object.hasOwn(state, 'selections')) state.selections = {};
+  // Pre-Mind schema 2 had only Stamina recovery and no Focus resource.
+  if (saveObject(state?.resources) && !Object.hasOwn(state.resources, 'Focus') &&
+      !Object.hasOwn(state, 'examinations') && !Object.hasOwn(state, 'manaThreshold') &&
+      !Object.hasOwn(state, 'focusThreshold')) {
+    state.resources.Focus = RESOURCE_DEFINITIONS.Focus.maximum;
+    Object.assign(state, { examinations: {}, manaThreshold: 100, focusThreshold: 100 });
+    for (const cycle of [doc.session.active, doc.session.suspended]) {
+      if (!cycle) continue;
+      Object.assign(cycle, { manaCost: 0, focusCost: 0, focusRecovery: 1, itemId: null,
+        recovering: cycle === doc.session.suspended ? ['Stamina'] : null });
+    }
+  }
   validateCharacter(state);
   validateDevelopment(state, accomplishments);
   const { actionStatistics, skillHistory, skillEvents, firstSteps } = accomplishments;

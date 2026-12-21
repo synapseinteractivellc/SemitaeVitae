@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Play Semitae Vitae: Paths Unwritten · v0.0.6.2.3 — Body and Blade. Practise with weapons, run the obstacle course and build your skills in Gwendon.">
-  <title>Play Semitae Vitae: Paths Unwritten · v0.0.6.2.3 — Body and Blade</title>
+  <meta name="description" content="Play Semitae Vitae: Paths Unwritten · v0.0.6.2.4 — Mind and Mana. Study in Gwendon, train your senses and learn to control mana.">
+  <title>Play Semitae Vitae: Paths Unwritten · v0.0.6.2.4 — Mind and Mana</title>
   <link rel="stylesheet" href="css/root.css">
   <link rel="stylesheet" href="css/game.css">
   <script src="js/content/catalog.js" defer></script>
@@ -36,7 +36,7 @@
     <div class="game-brand">
       <button id="dev-toggle" hidden type="button" aria-controls="dev-sidebar" aria-expanded="false">Player View</button>
       <a href="index.html">◆ SEMITAE VITAE<small>PATHS UNWRITTEN</small></a>
-      <span class="game-version">v0.0.6.2.3 — Body and Blade</span>
+      <span class="game-version">v0.0.6.2.4 — Mind and Mana</span>
     </div>
     <div id="world-clock" class="world-clock" hidden>
       <span class="eyebrow">WORLD TIME</span>
@@ -131,9 +131,12 @@
           <p class="eyebrow">RESOURCES</p>
           <div id="resources"></div>
           <details><summary>Recovery Settings</summary>
-          <label class="rediscovery-control"><input type="checkbox" id="auto-recovery" checked> Automatic stamina recovery</label>
-          <label>Preferred recovery <select id="recovery-activity"><option value="resting">Rest</option><option value="meditation">Meditation</option></select></label>
-          <label>Resume at <output id="recovery-value">100%</output><input id="recovery-threshold" type="range" min="25" max="100" step="5" value="100"></label>
+          <label class="rediscovery-control"><input type="checkbox" id="auto-recovery" checked> Automatic resource recovery</label>
+          <label>Stamina recovery <select id="recovery-activity"><option value="resting">Rest</option><option value="meditation">Meditation</option></select></label>
+          <p class="muted">Per world minute, recover 0.25% Mana and 0.15% Focus. Mana Recovery gives 1% Mana. Meditation starts at 1.5% Focus. Sleep gives 0.375% Mana and 0.75% Focus. Rates replace one another.</p>
+          <label>Mana target <output id="mana-value">100%</output><input id="mana-threshold" type="range" min="25" max="100" step="5" value="100"></label>
+          <label>Focus target <output id="focus-value">100%</output><input id="focus-threshold" type="range" min="25" max="100" step="5" value="100"></label>
+          <label>Stamina target <output id="recovery-value">100%</output><input id="recovery-threshold" type="range" min="25" max="100" step="5" value="100"></label>
           <label class="rediscovery-control"><input type="checkbox" id="auto-sleep"> Automatic sleep</label>
           <label>Sleep at effectiveness <select id="sleep-threshold"><option>90</option><option>80</option><option>70</option><option>60</option><option>50</option><option>25</option><option>10</option></select>%</label>
           <label>Sleep duration <select id="sleep-mode"><option value="full">Full Well Rested</option><option value="fatigue">Remove fatigue</option></select></label>
@@ -162,7 +165,7 @@
   </dialog>
   <footer class="site-footer">
     <p>© <span data-copyright-year>2026</span> Synapse Interactive LLC. All rights reserved.</p>
-    <p>Semitae Vitae: Paths Unwritten · v0.0.6.2.3 — Body and Blade</p>
+    <p>Semitae Vitae: Paths Unwritten · v0.0.6.2.4 — Mind and Mana</p>
     <p><a href="docs/principles-of-ascension.html">Principles of Ascension</a></p>
   </footer>
 </body>

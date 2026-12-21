@@ -40,6 +40,156 @@
             "effectId": "practiceFocus",
             "activityId": "unarmedPractice",
             "rate": 2
+          },
+          {
+            "effectId": "attention",
+            "activityId": "readHistory",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "studyHistory",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "visualizeHistory",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "readNaturalWorld",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "studyNaturalWorld",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "visualizeNaturalWorld",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "readMagicalTheory",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "studyMagicalTheory",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "visualizeMagicalTheory",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "readAnatomy",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "studyAnatomy",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "visualizeAnatomy",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "readCraftingTheory",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "studyCraftingTheory",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "visualizeCraftingTheory",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "readSystem",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "studySystem",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "visualizeSystem",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "mentalRehearsal",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "senseAmbientMana",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "senseInternalMana",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "manipulateMana",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "maintainManaFlow",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "infuseIron",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "listenSurroundings",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "localizeSounds",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "introspection",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "contemplateSoul",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "practiceRitualForms",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "prepareRitualSpace",
+            "rate": 1
           }
         ],
         "allocation": {

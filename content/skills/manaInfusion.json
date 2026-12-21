@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "manaInfusion",
+      "status": "active",
+      "name": "Mana Infusion",
+      "data": {
+        "order": 380,
+        "description": "Transfer mana into a material through direct contact.",
+        "classification": {
+          "primary": "magical"
+        },
+        "tags": [
+          "mana",
+          "manipulation",
+          "transfer",
+          "infusion",
+          "precision"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Focus",
+            "Intelligence"
+          ],
+          "tertiary": [
+            "Perception"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "speed",
+          "instabilityReduction"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "infuseStone",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "infuseIron",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "infuseWood",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "speed": 0.5,
+            "instabilityReduction": 0.5
+          },
+          "original": {
+            "speed": 0.5,
+            "instabilityReduction": 0.5
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "flow",
+            "name": "Flow",
+            "exceptional": false,
+            "weights": {
+              "speed": 0.75,
+              "instabilityReduction": 0.25
+            }
+          },
+          {
+            "id": "stability",
+            "name": "Stability",
+            "exceptional": false,
+            "weights": {
+              "speed": 0.25,
+              "instabilityReduction": 0.75
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

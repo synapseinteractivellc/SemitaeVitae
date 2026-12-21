@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "manaControl",
+      "status": "active",
+      "name": "Mana Control",
+      "data": {
+        "order": 370,
+        "description": "Guide mana with precision and reduce waste.",
+        "classification": {
+          "primary": "magical"
+        },
+        "tags": [
+          "mana",
+          "manipulation",
+          "precision",
+          "stability",
+          "mentalDiscipline"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control"
+          ],
+          "secondary": [
+            "Focus",
+            "Willpower"
+          ],
+          "tertiary": [
+            "Intelligence"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "manaPrecision",
+          "manaEfficiency",
+          "manaStability",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "manaEfficiency",
+            "activityId": "manipulateMana",
+            "rate": 1
+          },
+          {
+            "effectId": "manaEfficiency",
+            "activityId": "maintainManaFlow",
+            "rate": 1
+          },
+          {
+            "effectId": "manaEfficiency",
+            "activityId": "infuseStone",
+            "rate": 1
+          },
+          {
+            "effectId": "manaEfficiency",
+            "activityId": "infuseIron",
+            "rate": 1
+          },
+          {
+            "effectId": "manaEfficiency",
+            "activityId": "infuseWood",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "manipulateMana",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "maintainManaFlow",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "manaPrecision": 0.25,
+            "manaEfficiency": 0.25,
+            "manaStability": 0.25,
+            "speed": 0.25
+          },
+          "original": {
+            "manaPrecision": 0.25,
+            "manaEfficiency": 0.25,
+            "manaStability": 0.25,
+            "speed": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "precision",
+            "name": "Precision",
+            "exceptional": false,
+            "weights": {
+              "manaPrecision": 0.625,
+              "manaEfficiency": 0.125,
+              "manaStability": 0.125,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "manaPrecision": 0.125,
+              "manaEfficiency": 0.625,
+              "manaStability": 0.125,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "stability",
+            "name": "Stability",
+            "exceptional": false,
+            "weights": {
+              "manaPrecision": 0.125,
+              "manaEfficiency": 0.125,
+              "manaStability": 0.625,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "manaPrecision": 0.125,
+              "manaEfficiency": 0.125,
+              "manaStability": 0.125,
+              "speed": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

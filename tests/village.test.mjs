@@ -5,8 +5,8 @@ import harness from './growth-harness.cjs';
 
 const scenario = (title, fn) => test(title, () => harness.run(fn));
 
-scenario('each of the 34 skills is discoverable from an open offering and fits the ordinary gates', () => {
-  const ids = 'basicSwordsmanship unarmedCombat footwork running observation meditation concentration manaSense mining smithing lifting exercise scavenge breathing balance woodcutting woodworking herbalism foraging fishing navigation basicSpearmanship basicAxemanship basicDaggerWielding basicArchery basicShieldHandling basicStaves basicThrowing flexibility sprinting climbing swimming jumping stealth'.split(' ');
+scenario('each of the 41 skills is discoverable from an open offering and fits the ordinary gates', () => {
+  const ids = 'basicSwordsmanship unarmedCombat footwork running observation meditation concentration manaSense mining smithing lifting exercise scavenge breathing balance woodcutting woodworking herbalism foraging fishing navigation basicSpearmanship basicAxemanship basicDaggerWielding basicArchery basicShieldHandling basicStaves basicThrowing flexibility sprinting climbing swimming jumping stealth visualization listening manaControl manaInfusion ritualism soulAwareness identify'.split(' ');
   assert.deepEqual(Object.keys(SKILLS).sort(), ids.sort());
   for (const id of ids) {
     const c = fixture();

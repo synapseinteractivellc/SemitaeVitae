@@ -19,13 +19,16 @@ async function checkVillageAndSave(browser) {
     'Training Yard': [],
     Woodlands: ['gatherBranches','collectDeadwood','gatherWildBerries','gatherMushrooms','gatherEdibleRoots'],
     'Logging Grounds': ['fellTree'], "Carpenter's Workshop": ['sawLogs','carveToolHandle','carveWoodenStaff','craftWoodenBow','craftWoodenShield','craftWoodenArrows','craftWoodenShaft'],
-    Riverbank: ['fishRiver','swimLaps'], 'Woodland Trails': ['gatherMedicinalHerbs','exploreWoodlandTrails','silentMovement'],
+    Riverbank: ['fishRiver','swimLaps'], 'Woodland Trails': ['gatherMedicinalHerbs','exploreWoodlandTrails','silentMovement','listenSurroundings','localizeSounds'],
     'General Store': [],
     'Your Home': ['meditation', 'resting'],
-    Library: null, Blacksmith: ['smeltIronOre', 'forgeIronNails', 'forgeIronDagger', 'forgeIronSword','forgeIronSpear','forgeIronAxe','forgeThrowingKnife'],
+    Library: ['readHistory','mentalRehearsal'],
+    "Mage's Workshop": ['senseAmbientMana','senseInternalMana','manipulateMana','maintainManaFlow','infuseStone','manaRecovery'],
+    Temple: ['meditation','introspection','contemplateSoul','examineSpiritualPhenomena','practiceRitualForms','prepareRitualSpace'],
+    Blacksmith: ['smeltIronOre', 'forgeIronNails', 'forgeIronDagger', 'forgeIronSword','forgeIronSpear','forgeIronAxe','forgeThrowingKnife'],
     'Iron Mine': ['mineIronOre', 'breakStone', 'carryMaterials'], Herbalist: ['prepareMedicinalHerbs'], Outskirts: null,
   };
-  assert.equal(await page.locator('[data-location]').count(), 14);
+  assert.equal(await page.locator('[data-location]').count(), 16);
   for (const [name, offerings] of Object.entries(locations)) {
     const tile = page.locator('.tiles .tile').filter({ has: page.getByRole('heading', { name, exact: true }) });
     const visit = tile.locator('[data-location]');

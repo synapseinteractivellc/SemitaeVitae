@@ -34,6 +34,7 @@ function indexWorld(catalog) {
     activities[id] = Object.freeze({
       id, name, selection: data.selection, inputs: data.inputs, output: data.output, successChance: data.successChance,
       description: data.description, duration: data.durationSeconds,
+      manaCost: data.manaCost ?? 0, focusCost: data.focusCost ?? 0,
       staminaCost: data.staminaCost, exertion: data.exertion, fatigueTag: data.fatigueTag,
       familiarityFloor: data.familiarityFloor, requirement: data.requirement,
       effort: Object.freeze(Object.fromEntries(data.attributeEffort.map(a => [a.attribute, a.perMinute]))),

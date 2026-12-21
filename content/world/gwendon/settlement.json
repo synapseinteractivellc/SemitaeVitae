@@ -12,7 +12,12 @@
         "parent": null,
         "available": true,
         "order": 0,
-        "offerings": []
+        "offerings": [
+          {
+            "id": "examineItem",
+            "activity": { "type": "activity", "id": "examineItem" }
+          }
+        ]
       }
     }
   ]

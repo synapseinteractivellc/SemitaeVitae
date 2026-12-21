@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const original = (revision, path) => execFileSync('git', ['show', revision + ':' + path], { cwd: root, encoding: 'utf8' });
 const growth = path => original('9583000', path);
-const label = 'v0.0.6.2.3 — Body and Blade';
+const label = 'v0.0.6.2.4 — Mind and Mana';
 
 function arithmetic(load) {
   const scripts = [...load('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
@@ -126,8 +126,8 @@ async function play(dir, assets) {
       await page.press('#name', 'Enter');
       await page.click('[data-speed="0"]');
       assert.equal(await page.innerText('#content h1'), 'Gwendon');
-      assert.equal(await page.locator('[data-location]').count(), 14);
-      assert.equal(await page.locator('[data-location]:disabled').count(), 2);
+      assert.equal(await page.locator('[data-location]').count(), 16);
+      assert.equal(await page.locator('[data-location]:disabled').count(), 1);
       await layout('village');
       await page.click('[data-location="trainingYard"]');
       assert.equal(await page.locator('.tiles [data-location]:enabled').count(), 4);
@@ -236,6 +236,40 @@ async function play(dir, assets) {
       await page.click('[data-location="obstacleCourse"]');
       assert.equal(await page.locator('[data-action]').count(),4);
       await layout('course');
+      await page.click('#back');
+      await page.click('#back');
+      await page.click('[data-location="library"]');
+      await page.selectOption('[data-practice="subject"]',{label:'Magical Theory'});
+      await page.selectOption('[data-practice="focus"]',{label:'Visualize'});
+      await page.click('[data-action="visualizeMagicalTheory"]');
+      await layout('Library');
+      await page.click('#back');
+      await page.click('[data-location="magesWorkshop"]');
+      await page.selectOption('[data-practice="subject"]',{label:'Iron'});
+      await page.click('[data-action="infuseIron"]');
+      assert.match(await page.innerText('[data-action-cost="infuseIron"]'),/15.00 Mana.*3.00 Focus/);
+      await page.click('summary:text-is("Recovery Settings")');
+      await page.focus('#mana-threshold');
+      await page.keyboard.press('Home');
+      await page.focus('#focus-threshold');
+      await page.keyboard.press('ArrowLeft');
+      await layout('workshop');
+      await page.click('#back');
+      await page.click('[data-location="temple"]');
+      await page.click('[data-offering="templeMeditation"]');
+      await layout('Temple');
+      await page.click('[data-tab="Inventory"]');
+      await page.click('[data-examine="ironNails"]');
+      await page.evaluate(()=>{advanceSimulation(character,120);saveCharacter(true)});
+      await page.reload();
+      assert.equal(await page.evaluate(()=>activeAction.itemId),'ironNails');
+      await page.click('[data-tab="Inventory"]');
+      assert.equal(await page.innerText('[data-item="ironNails"]'),'10');
+      assert.match(await page.innerText('[data-properties="ironNails"]'),/Fasteners/);
+      assert.equal(await page.inputValue('#mana-threshold'),'25');
+      assert.equal(await page.inputValue('#focus-threshold'),'95');
+      assert.match(await page.innerText('#resource-Focus-value'),/Focus .*100/);
+      await layout('examination');
       assert.deepEqual(errors, []);
       console.log('Staged play and save checks passed at width', width);
       await page.close();
@@ -245,8 +279,8 @@ async function play(dir, assets) {
 
 compareGrowth();
 const records = compile(readSources(join(root, 'content')));
-assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [34,56,19,24]);
-assert.equal(records.length, 347);
+assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [41,91,21,24]);
+assert.equal(records.length, 420);
 assert.equal(read(bundle), approved);
 assert.equal(read('tests/growth-baseline.json').replaceAll('\r',''), original('b8b4b5b','tests/growth-baseline.json').replaceAll('\r',''));
 const parent = join(root, 'tests');

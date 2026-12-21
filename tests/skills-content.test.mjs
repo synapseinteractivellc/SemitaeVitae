@@ -12,7 +12,7 @@ test('the independent skill cannot enter production as demonstration content', (
   assert.throws(() => compile(sampleSkills((_, m) => { m.purpose = 'demonstration'; })), /Excluded from production/);
   const prod = readSources(projectFile('content'));
   const data = compile(prod);
-  assert.equal(data.filter(d => d.type === 'skill').length, 34);
+  assert.equal(data.filter(d => d.type === 'skill').length, 41);
   assert.ok(!bundle(data).includes('exampleStride'));
   assert.equal(demo, bundle(compile(new Map([...sampleSkills()].reverse()))));
   prod.delete('skills/running.json');

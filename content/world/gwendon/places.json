@@ -98,11 +98,88 @@
       "status": "active",
       "name": "Library",
       "data": {
-        "description": "Study and knowledge.",
+        "description": "Borrow a book and choose how to study. Books are free. Study trains mental skills only.",
         "parent": { "type": "location", "id": "gwendon" },
-        "available": false,
+        "available": true,
         "order": 60,
-        "offerings": []
+        "offerings": [
+          {
+            "id": "readHistory",
+            "activity": { "type": "activity", "id": "readHistory" }
+          },
+          {
+            "id": "studyHistory",
+            "activity": { "type": "activity", "id": "studyHistory" }
+          },
+          {
+            "id": "visualizeHistory",
+            "activity": { "type": "activity", "id": "visualizeHistory" }
+          },
+          {
+            "id": "readNaturalWorld",
+            "activity": { "type": "activity", "id": "readNaturalWorld" }
+          },
+          {
+            "id": "studyNaturalWorld",
+            "activity": { "type": "activity", "id": "studyNaturalWorld" }
+          },
+          {
+            "id": "visualizeNaturalWorld",
+            "activity": { "type": "activity", "id": "visualizeNaturalWorld" }
+          },
+          {
+            "id": "readMagicalTheory",
+            "activity": { "type": "activity", "id": "readMagicalTheory" }
+          },
+          {
+            "id": "studyMagicalTheory",
+            "activity": { "type": "activity", "id": "studyMagicalTheory" }
+          },
+          {
+            "id": "visualizeMagicalTheory",
+            "activity": { "type": "activity", "id": "visualizeMagicalTheory" }
+          },
+          {
+            "id": "readAnatomy",
+            "activity": { "type": "activity", "id": "readAnatomy" }
+          },
+          {
+            "id": "studyAnatomy",
+            "activity": { "type": "activity", "id": "studyAnatomy" }
+          },
+          {
+            "id": "visualizeAnatomy",
+            "activity": { "type": "activity", "id": "visualizeAnatomy" }
+          },
+          {
+            "id": "readCraftingTheory",
+            "activity": { "type": "activity", "id": "readCraftingTheory" }
+          },
+          {
+            "id": "studyCraftingTheory",
+            "activity": { "type": "activity", "id": "studyCraftingTheory" }
+          },
+          {
+            "id": "visualizeCraftingTheory",
+            "activity": { "type": "activity", "id": "visualizeCraftingTheory" }
+          },
+          {
+            "id": "readSystem",
+            "activity": { "type": "activity", "id": "readSystem" }
+          },
+          {
+            "id": "studySystem",
+            "activity": { "type": "activity", "id": "studySystem" }
+          },
+          {
+            "id": "visualizeSystem",
+            "activity": { "type": "activity", "id": "visualizeSystem" }
+          },
+          {
+            "id": "mentalRehearsal",
+            "activity": { "type": "activity", "id": "mentalRehearsal" }
+          }
+        ]
       }
     },
     {

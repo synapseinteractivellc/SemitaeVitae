@@ -1,0 +1,1268 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "readHistory",
+      "status": "active",
+      "name": "Read · History",
+      "data": {
+        "description": "Read about the sequence of events in a historical account.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "History",
+          "focus": "Read"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "studyHistory",
+      "status": "active",
+      "name": "Study · History",
+      "data": {
+        "description": "Compare passages about the sequence of events in a historical account.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "History",
+          "focus": "Study"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 8,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Intelligence", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "visualizeHistory",
+      "status": "active",
+      "name": "Visualize · History",
+      "data": {
+        "description": "Picture the sequence of events in a historical account.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "History",
+          "focus": "Visualize"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 6,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "readNaturalWorld",
+      "status": "active",
+      "name": "Read · Natural World",
+      "data": {
+        "description": "Read about the shape of a plant and the habitat around it.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Natural World",
+          "focus": "Read"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "studyNaturalWorld",
+      "status": "active",
+      "name": "Study · Natural World",
+      "data": {
+        "description": "Compare passages about the shape of a plant and the habitat around it.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Natural World",
+          "focus": "Study"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 8,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Intelligence", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "visualizeNaturalWorld",
+      "status": "active",
+      "name": "Visualize · Natural World",
+      "data": {
+        "description": "Picture the shape of a plant and the habitat around it.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Natural World",
+          "focus": "Visualize"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 6,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "readMagicalTheory",
+      "status": "active",
+      "name": "Read · Magical Theory",
+      "data": {
+        "description": "Read about a diagram of mana flow.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Magical Theory",
+          "focus": "Read"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "studyMagicalTheory",
+      "status": "active",
+      "name": "Study · Magical Theory",
+      "data": {
+        "description": "Compare passages about a diagram of mana flow.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Magical Theory",
+          "focus": "Study"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 8,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Intelligence", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "visualizeMagicalTheory",
+      "status": "active",
+      "name": "Visualize · Magical Theory",
+      "data": {
+        "description": "Picture a diagram of mana flow.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Magical Theory",
+          "focus": "Visualize"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 6,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "readAnatomy",
+      "status": "active",
+      "name": "Read · Anatomy",
+      "data": {
+        "description": "Read about the relationship between bones and muscles.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Anatomy",
+          "focus": "Read"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "studyAnatomy",
+      "status": "active",
+      "name": "Study · Anatomy",
+      "data": {
+        "description": "Compare passages about the relationship between bones and muscles.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Anatomy",
+          "focus": "Study"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 8,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Intelligence", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "visualizeAnatomy",
+      "status": "active",
+      "name": "Visualize · Anatomy",
+      "data": {
+        "description": "Picture the relationship between bones and muscles.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Anatomy",
+          "focus": "Visualize"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 6,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "readCraftingTheory",
+      "status": "active",
+      "name": "Read · Crafting Theory",
+      "data": {
+        "description": "Read about the arrangement of parts in a drawing.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Crafting Theory",
+          "focus": "Read"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "studyCraftingTheory",
+      "status": "active",
+      "name": "Study · Crafting Theory",
+      "data": {
+        "description": "Compare passages about the arrangement of parts in a drawing.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Crafting Theory",
+          "focus": "Study"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 8,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Intelligence", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "visualizeCraftingTheory",
+      "status": "active",
+      "name": "Visualize · Crafting Theory",
+      "data": {
+        "description": "Picture the arrangement of parts in a drawing.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "Crafting Theory",
+          "focus": "Visualize"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 6,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "readSystem",
+      "status": "active",
+      "name": "Read · The System",
+      "data": {
+        "description": "Read about the structure of a skill record.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "The System",
+          "focus": "Read"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "studySystem",
+      "status": "active",
+      "name": "Study · The System",
+      "data": {
+        "description": "Compare passages about the structure of a skill record.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "The System",
+          "focus": "Study"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 8,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Intelligence", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "visualizeSystem",
+      "status": "active",
+      "name": "Visualize · The System",
+      "data": {
+        "description": "Picture the structure of a skill record.",
+        "selection": {
+          "id": "libraryStudy",
+          "name": "Study",
+          "subject": "The System",
+          "focus": "Visualize"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 6,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "mentalRehearsal",
+      "status": "active",
+      "name": "Mental Rehearsal",
+      "data": {
+        "description": "Rehearse a series of movements in your mind. This trains visualization alone with concentration.",
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 4,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "senseAmbientMana",
+      "status": "active",
+      "name": "Sense Ambient Mana",
+      "data": {
+        "description": "Attend to the mana around you.",
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "manaSense" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "senseInternalMana",
+      "status": "active",
+      "name": "Sense Internal Mana",
+      "data": {
+        "description": "Follow the motion of mana within your body.",
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "manaSense" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Focus", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "manipulateMana",
+      "status": "active",
+      "name": "Manipulate Mana",
+      "data": {
+        "description": "Guide a small stream of mana.",
+        "durationSeconds": 120,
+        "staminaCost": 0,
+        "manaCost": 5,
+        "focusCost": 1,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "manaControl" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "manaSense" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Willpower", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "maintainManaFlow",
+      "status": "active",
+      "name": "Maintain Mana Flow",
+      "data": {
+        "description": "Keep a measured flow steady.",
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 10,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "manaControl" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Willpower", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "infuseStone",
+      "status": "active",
+      "name": "Infuse Stone",
+      "data": {
+        "description": "Transfer mana by touch into a workshop sample. Your inventory is unchanged.",
+        "selection": {
+          "id": "infusion",
+          "name": "Mana Infusion",
+          "subject": "Stone",
+          "focus": "Contact transfer"
+        },
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 10,
+        "focusCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "manaInfusion" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "manaControl" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "manaSense" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "infuseIron",
+      "status": "active",
+      "name": "Infuse Iron",
+      "data": {
+        "description": "Transfer mana by touch into a workshop sample. Your inventory is unchanged.",
+        "selection": {
+          "id": "infusion",
+          "name": "Mana Infusion",
+          "subject": "Iron",
+          "focus": "Contact transfer"
+        },
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 15,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "manaInfusion" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "manaControl" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "infuseWood",
+      "status": "active",
+      "name": "Infuse Wood",
+      "data": {
+        "description": "Transfer mana by touch into a workshop sample. Your inventory is unchanged.",
+        "selection": {
+          "id": "infusion",
+          "name": "Mana Infusion",
+          "subject": "Wood",
+          "focus": "Contact transfer"
+        },
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 5,
+        "focusCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "manaInfusion" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "manaControl" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "manaSense" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "manaRecovery",
+      "status": "active",
+      "name": "Mana Recovery",
+      "data": {
+        "description": "Recover 1% of maximum Mana per world minute. No skill or attribute progress.",
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [],
+        "attributeEffort": []
+      }
+    },
+    {
+      "id": "listenSurroundings",
+      "status": "active",
+      "name": "Listen to Surroundings",
+      "data": {
+        "description": "Distinguish individual sounds among the trees.",
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "listening" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "localizeSounds",
+      "status": "active",
+      "name": "Localize Sounds",
+      "data": {
+        "description": "Follow the direction of distant sounds.",
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "listening" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "introspection",
+      "status": "active",
+      "name": "Introspection",
+      "data": {
+        "description": "Reflect on your sense of self.",
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "soulAwareness" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "meditation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Focus", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "contemplateSoul",
+      "status": "active",
+      "name": "Contemplate the Soul",
+      "data": {
+        "description": "Consider the relationship between body, mind and soul.",
+        "durationSeconds": 900,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 5,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "soulAwareness" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "examineSpiritualPhenomena",
+      "status": "active",
+      "name": "Examine Spiritual Phenomena",
+      "data": {
+        "description": "Practise noticing subtle spiritual phenomena.",
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 4,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "soulAwareness" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "practiceRitualForms",
+      "status": "active",
+      "name": "Practice Ritual Forms",
+      "data": {
+        "description": "Rehearse a sequence of gestures without invoking a ritual.",
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 4,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "ritualism" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "visualization" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "prepareRitualSpace",
+      "status": "active",
+      "name": "Prepare Ritual Space",
+      "data": {
+        "description": "Arrange the materials provided for practice.",
+        "durationSeconds": 300,
+        "staminaCost": 1,
+        "manaCost": 0,
+        "focusCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "ritualism" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "examineItem",
+      "status": "active",
+      "name": "Examine Item",
+      "data": {
+        "description": "Examine one owned item type with the System. No item is consumed.",
+        "durationSeconds": 120,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "identify" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Intelligence", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ]
+      }
+    }
+  ]
+}

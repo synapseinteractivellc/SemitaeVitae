@@ -113,7 +113,7 @@ test('relocation and local contribution replacement rebuild both directions', ()
   assert.deepEqual(ids(world.skillsForOffering('annexLaps')), []);
   assert.ok(!offerings(world.offeringsForSkill('running')).includes('annexLaps'));
   assert.ok(ids(world.skillsForActivity('running')).includes('running'));
-  assert.deepEqual(ids(world.locationsForActivity('meditation')), ['exampleAnnex', 'yourHome']);
+  assert.deepEqual(ids(world.locationsForActivity('meditation')), ['exampleAnnex', 'temple', 'yourHome']);
 });
 
 test('source-aware diagnostics explain failed and passing branches with actual values', () => {

@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Current pre-alpha release · **v0.0.6.2.3 — Body and Blade** (December 20, 2026). The broader Diversity catalog remains in development.
+> Current pre-alpha release · **v0.0.6.2.4 — Mind and Mana** (December 20, 2026). The broader Diversity catalog remains in development.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -8,24 +8,26 @@
 
 Developer references: [Content authoring guide](docs/content-authoring.md) · [Generated content reference](docs/content-reference.md) · [Foundations acceptance report](docs/foundations-completion.md) · [Persistence architecture](docs/foundations-persistence.md) · [Indexing and performance](docs/foundations-indexes.md)
 
-## Current release — Body and Blade
+## Current release — Mind and Mana
+
+Read at the Library, experiment with mana at the Mage’s Workshop or meditate in the Temple. Examine your possessions through Inventory to discover Identify.
 
 Visit the Training Yard for martial and physical training, swim at the Riverbank or practise silent movement on the Woodland Trails. Fell trees at the Logging Grounds, carve handles at the Carpenter’s Workshop and take them to the Blacksmith. The Herbalist now prepares medicinal herbs. Facilities and tools are free. All finished items are yours.
 
 The Foundations architecture preserves Growth's playable content while moving definitions into validated JSON, shared registries, derived indexes and an explicit publication manifest. It separates permanent accomplishments from current skill ownership and presentation history, and restores interrupted activities, recovery and sleep.
 
-- Ten general skill slots, 34 discoverable Common skills and 56 repeatable activity configurations.
-- Twelve accessible sites and two locked sites in Gwendon, plus four open Training Yard areas. Inventory tracks 24 items.
+- Ten general skill slots, 41 discoverable Common skills and 91 repeatable activity configurations.
+- Fifteen accessible sites and one locked site in Gwendon, plus four open Training Yard areas. Inventory tracks 24 items.
 - Character creation, local persistence, contextual skill discovery, acceptance, declining and configurable rediscovery.
 - Skill levels 1–100, XP, familiarity, diminishing returns, breakthroughs at 50 and 75, hybrid refinements and permanent mastery records.
 - Twelve attributes, natural development, free-point allocation and contextual skill benefits.
-- Stamina, biological fatigue, automatic recovery, sleep and Well Rested benefits.
+- Health, Stamina, Mana, Focus, biological fatigue, automatic recovery, sleep and Well Rested benefits.
 - World Clock, Time Bank, variable acceleration, System Log, Journal and developer diagnostics.
 - Content templates, validation, isolated previews, deterministic compilation and publication safeguards.
 
 Foundations baseline commit · [`84d4ed9`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/84d4ed98c30a208aafc9355307ae1ca29948558d). [Deployment \#29](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50596264033) succeeded. Final acceptance reported 146/146 automated tests, five browser suites and 14,600 matching skill-effect comparisons against Growth. Physical mobile performance and existing-browser cache behavior remain verification items.
 
-**Living Woodland saves carry forward.** Continue in the same browser and origin. The schema 2 slot, Training Yard ID, prior offerings, familiarity, skill records and possessions remain intact. Older saves begin with no saved training preferences.
+**Body and Blade saves carry forward.** Earlier schema 2 saves start with full Focus, empty examination records and Mana and Focus targets of 100%. Continue in the same browser and origin. The schema 2 slot, Training Yard ID, prior offerings, familiarity, skill records and possessions remain intact. Older saves begin with no saved training preferences.
 
 **Upgrading from The Working Village.** Existing items and skills are preserved. An unfinished pre-update dagger or sword without a handle stops with a System Log notice. No materials are spent. Carve a handle and restart the order.
 
@@ -33,13 +35,37 @@ Foundations baseline commit · [`84d4ed9`](https://github.com/synapseinteractive
 
 ### Current playable skills and locations
 
-Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing, Balance, Woodcutting, Woodworking, Herbalism, Foraging, Fishing, Navigation, Basic Spearmanship, Basic Axemanship, Basic Dagger Wielding, Basic Archery, Basic Shield Handling, Basic Staves, Basic Throwing, Flexibility, Sprinting, Climbing, Swimming, Jumping and Stealth.
+Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing, Balance, Woodcutting, Woodworking, Herbalism, Foraging, Fishing, Navigation, Basic Spearmanship, Basic Axemanship, Basic Dagger Wielding, Basic Archery, Basic Shield Handling, Basic Staves, Basic Throwing, Flexibility, Sprinting, Climbing, Swimming, Jumping, Stealth, Visualization, Listening, Mana Control, Mana Infusion, Ritualism, Soul Awareness and Identify.
 
-The Village Square and General Store are also accessible. The Library and Outskirts remain locked. Moving between sites is immediate. Exploring the trails trains Navigation without relocating the character or revealing new sites. You cannot forget skills or equip weapons.
+The Village Square and General Store are also accessible. Only the Outskirts remain locked. Moving between sites is immediate. Exploring the trails trains Navigation without relocating the character or revealing new sites. You cannot forget skills or equip weapons.
 
 Gather branches in the Woodlands, mine ore, break stone or carry materials at the Iron Mine, or meditate and rest at home.
 
 The Blacksmith uses two ore per ingot. One ingot makes ten nails. A dagger takes one ingot and a sword takes three. Each blade also requires one Tool Handle, carved from a single Branch. Each cycle consumes its ingredients and awards the full output together at completion. A shortage stops repetition. Stopping early discards partial work and keeps ingredients. Recovery, sleep and saved sessions preserve interrupted work. Only one activity runs at a time.
+
+### Mind and Mana playtest values
+
+- **Library** offers History, Natural World, Magical Theory, Anatomy, Crafting Theory and The System. Read for 10 world minutes and 3 Focus, Study for 20 and 8, or Visualize for 15 and 6. These train mental skills only. Mental Rehearsal takes 10 minutes and 4 Focus.
+- **Mage's Workshop** offers ambient and internal sensing, manipulation, sustained flow, contact infusion and Mana Recovery. Stone, iron and wood are supplied. Infusion never spends or produces inventory.
+- **Temple** offers Meditation, Introspection, Contemplate the Soul, Examine Spiritual Phenomena, Practice Ritual Forms and Prepare Ritual Space. **Woodland Trails** adds Listen to Surroundings and Localize Sounds.
+- **Inventory** lets you examine an owned item repeatedly for 2 world minutes and 2 Focus per base cycle. The first completion reveals one property. Identify shortens later cycles and adds its allocated capability and depth points to the item type's score each completion. The score starts at one and caps at two. Each whole point reveals one authored property. Rarity, condition and magical characteristics are undefined. Nothing is spent from the stack.
+
+All new exercises are open before skill discovery. Seven new Common skills each require 150 discovery points. Per nominal world minute, primary contributions give 10 discovery or 10 base XP and secondary contributions give 4 discovery or 3 base XP. Existing fatigue, training bonuses, familiarity (20% floor), gates and mastery apply. Mana Recovery gives neither skill nor attribute progress. See the [activity table](docs/content-reference.md#activities) for every cost and contribution and [skill effects](docs/content-reference.md#skill-effects-and-contexts) for contexts.
+
+Each Common level supplies 0.1 effectiveness points. The seven new skills protect 40% and distribute the other 60% through Balanced or ordinary refinements. Each specialized profile puts half its refinable weight on its focus and distributes the rest according to the original weights. Unsupported effects remain inactive. Meditation remains Mental. Spiritual is a tag.
+
+| Resource | Fixed maximum | Passive per world minute | Dedicated | Sleep |
+|---|---:|---:|---:|---:|
+| Mana | 80 | 0.25% | 1% during Mana Recovery | 0.375% |
+| Focus | 100 | 0.15% | 1.5% during Meditation before recovery bonuses | 0.75% |
+
+Rates use maximum capacity and replace one another. Meditation and Breathing recovery effects multiply the meditative Focus rate by one plus their combined recovery fraction. Mana stays passive during Meditation. Focus (FOC) remains an attribute independent of the resource and fatigue. Offline time adds only Time Bank credit.
+
+An activity requires its full adjusted cost to begin. Duration and costs each divide their base by one plus the applicable speed or efficiency fraction. Each allocated point at rate 1 contributes 0.01 to that fraction. Mana Control reduces relevant Mana costs. Concentration, Breathing and Visualization reduce Focus costs only in their authored contexts. During each time step, subtract the adjusted cost times the fraction of the cycle elapsed and add recovery for the elapsed world minutes. Clamp to zero and maximum. Internal values retain fractions.
+
+When repetition becomes unaffordable, one suspended session retains the configuration and examination target. Automatic recovery checks Stamina, Mana and Focus in that order after each recovery cycle. Each depleted pool must meet its own target and cover the next cost. Otherwise the activity stops when automation is off. Sleep preserves interrupted work and discovery prompts can pause recovery.
+
+These exercises do not cast spells, execute rituals, grant soul powers, teach practical techniques or create persistent infused materials. There is no general Knowledge system or book collection.
 
 ### Training in Gwendon
 
@@ -131,7 +157,7 @@ Diversity expands meaningful character choices through playable content. The app
 | System                 |             2 |
 | **Total**              |        **60** |
 
-The full skill specifications and Gwendon activity catalog still require consolidation and reconciliation with the existing registries. Spiritual becomes a descriptive tag rather than a primary classification; Soul, Social and System are included in the revised classification scheme.
+The full skill specifications and Gwendon activity catalog still require consolidation and reconciliation with the existing registries. Spiritual is a descriptive tag. Soul, Social and System are registered classifications.
 
 ### Planned gameplay
 
@@ -224,7 +250,7 @@ Skill level gains, successful crafts and combat can award race/class XP; failed 
 | Perception (PER) | Awareness and detection   | Control (CON)      | Precision and manipulation         |
 | Reaction (REA)   | Reflexes and response     | Focus (FOC)        | Sustained concentration            |
 
-Each starts at 10. Relevant activities grant up to three natural increases per attribute at Red; characters start with two free points. Permanent requirements count innate, natural, racial and class sources; natural requirements count only natural growth. Equipment and temporary modifiers are excluded from both. Current provisional maxima: 110 Health, 100 Stamina, 80 Mana. Future tiers are intended to carry forward unused natural growth allowances. Racial and class attribute gains remain planned.
+Each starts at 10. Relevant activities grant up to three natural increases per attribute at Red; characters start with two free points. Permanent requirements count innate, natural, racial and class sources; natural requirements count only natural growth. Equipment and temporary modifiers are excluded from both. Current provisional maxima: 110 Health, 100 Stamina, 80 Mana and 100 Focus. Future tiers are intended to carry forward unused natural growth allowances. Racial and class attribute gains remain planned.
 
 ## System Assessment, time and persistence
 
@@ -248,6 +274,7 @@ Future System Assessment should evaluate meaningful growth, mastery, discoveries
 | v0.0.6.2.1 | The Working Village — mining, smithing and inventory | Released |
 | v0.0.6.2.2 | The Living Woodland — gathering, woodworking and fishing | Released |
 | v0.0.6.2.3 | Body and Blade — selectable training and skill-specific learning | Released |
+| v0.0.6.2.4 | Mind and Mana — study, mana practice and examination | Released |
 | v0.0.6.3 | Resonance — complementary skill relationships                        | Planned      |
 | v0.0.6.4 | Integration — skill mergers                                          | Planned      |
 | v0.0.6.5 | Transcendence — evolution and higher rarity                          | Planned      |

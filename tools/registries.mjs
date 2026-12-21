@@ -23,6 +23,8 @@ export function qualificationFields(id) {
 }
 
 const growthBindings = new Map([
+  ['focusEfficiency', 'focusEfficiency'], ['attention', 'focusEfficiency'],
+  ['manaEfficiency', 'manaEfficiency'], ['identificationCapability', 'capability'], ['informationDepth', 'depth'],
   ['fishingSuccess', 'success'], ['herbDetection', 'success'], ['foodDetection', 'success'],
   ['attributeTraining', 'attributeTraining'], ['training', 'training'], ['efficiency', 'efficiency'], ['speed', 'speed'],
   ['recovery', 'recovery'], ['practiceFocus', 'training'],

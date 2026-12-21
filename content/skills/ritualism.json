@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "ritualism",
+      "status": "active",
+      "name": "Ritualism",
+      "data": {
+        "order": 390,
+        "description": "Prepare and rehearse structured spiritual procedures without learning specific rituals.",
+        "classification": {
+          "primary": "magical"
+        },
+        "tags": [
+          "spiritual",
+          "ritual",
+          "ceremony",
+          "preparation",
+          "precision"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Wisdom",
+            "Control"
+          ],
+          "secondary": [
+            "Intelligence",
+            "Focus"
+          ],
+          "tertiary": [
+            "Perception"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "ritualEffectiveness",
+          "ritualStability",
+          "ritualMaterialEfficiency",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "prepareRitualSpace",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "ritualEffectiveness": 0.35,
+            "ritualStability": 0.3,
+            "ritualMaterialEfficiency": 0.2,
+            "speed": 0.15
+          },
+          "original": {
+            "ritualEffectiveness": 0.35,
+            "ritualStability": 0.3,
+            "ritualMaterialEfficiency": 0.2,
+            "speed": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "effectiveness",
+            "name": "Effectiveness",
+            "exceptional": false,
+            "weights": {
+              "ritualEffectiveness": 0.675,
+              "ritualStability": 0.15,
+              "ritualMaterialEfficiency": 0.1,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "stability",
+            "name": "Stability",
+            "exceptional": false,
+            "weights": {
+              "ritualEffectiveness": 0.175,
+              "ritualStability": 0.65,
+              "ritualMaterialEfficiency": 0.1,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "ritualEffectiveness": 0.175,
+              "ritualStability": 0.15,
+              "ritualMaterialEfficiency": 0.6,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "preparation",
+            "name": "Preparation",
+            "exceptional": false,
+            "weights": {
+              "ritualEffectiveness": 0.175,
+              "ritualStability": 0.15,
+              "ritualMaterialEfficiency": 0.1,
+              "speed": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
