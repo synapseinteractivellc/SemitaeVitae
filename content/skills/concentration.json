@@ -245,6 +245,21 @@
             "effectId": "attention",
             "activityId": "gemstoneEnchantment",
             "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "examineAnimalTracks",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "trapWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "trapPheasant",
+            "rate": 1
           }
         ],
         "allocation": {

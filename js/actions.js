@@ -7,10 +7,11 @@ function actionProfile(c, id, offeringId = id) {
   const action = WORLD.offering(offeringId);
   if (!action || action.id !== id) throw new Error('Invalid offering for ' + id + ': ' + offeringId);
   const benefits = contextualBenefits(c, id);
+  const bonus = action.wildlife ? Math.min(.20, benefits.success ?? 0) : benefits.success ?? 0;
   return {
     ...action,
     successChance: action.successChance === undefined ? null :
-      Math.max(0, Math.min(1, action.successChance + (benefits.success ?? 0))),
+      Math.max(0, Math.min(1, action.successChance + bonus)),
     duration: action.duration / (1 + benefits.speed),
     staminaCost: action.staminaCost / (1 + benefits.efficiency) * (1 - restedBonus(c)),
     manaCost: action.manaCost / (1 + (benefits.manaEfficiency ?? 0)),
@@ -56,21 +57,21 @@ function travelTo(c, id) {
   return true;
 }
 
-function productionBlock(c, { inputs, output }) {
+function productionBlock(c, { inputs, products }) {
   for (const input of inputs ?? []) {
     if ((c.inventory[input.item] ?? 0) < input.quantity) {
       return 'Insufficient ' + SemitaeContent.get('item', input.item).name + '.';
     }
   }
-  if (output && !Number.isSafeInteger((c.inventory[output.item] ?? 0) + output.quantity)) {
+  if (products?.some(({item, quantity}) => !Number.isSafeInteger((c.inventory[item] ?? 0) + quantity))) {
     return 'Item quantity exceeds safe storage precision.';
   }
   return '';
 }
 
 // No reservation at start. Both changes become visible together on completion.
-function finishProduction(c, { id, inputs, output, successChance }, random) {
-  if (!output) return;
+function finishProduction(c, { id, inputs, products, successChance }, random) {
+  if (!products.length) return;
   if (successChance !== null) {
     const stats = getActionStatistics(c, id);
     stats.lastSuccess = successChance === 1 || random() < successChance;
@@ -79,7 +80,7 @@ function finishProduction(c, { id, inputs, output, successChance }, random) {
   }
   const next = { ...c.inventory };
   for (const input of inputs ?? []) next[input.item] -= input.quantity;
-  next[output.item] = (next[output.item] ?? 0) + output.quantity;
+  for (const {item, quantity} of products) next[item] = (next[item] ?? 0) + quantity;
   c.inventory = next;
 }
 
@@ -228,6 +229,7 @@ function advanceSimulation(c, seconds, random = Math.random) {
     session.completedCycles++;
     session.elapsed = 0;
     recordActionCompletion(c, session.id);
+    if (profile.feedback) actionStatus = profile.feedback;
     // Growth credits the nominal cycle before skill speed adjustments.
     const action = WORLD.offering(session.offeringId);
     const effect = activityEffectiveness(c, action);

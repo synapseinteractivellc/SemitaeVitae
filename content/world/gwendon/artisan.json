@@ -59,6 +59,14 @@
             "activity": { "type": "activity", "id": "skinAnimal" }
           },
           {
+            "id": "skinWildRabbit",
+            "activity": { "type": "activity", "id": "skinWildRabbit" }
+          },
+          {
+            "id": "skinDeer",
+            "activity": { "type": "activity", "id": "skinDeer" }
+          },
+          {
             "id": "tanHide",
             "activity": { "type": "activity", "id": "tanHide" }
           },
@@ -131,6 +139,18 @@
           {
             "id": "butcherAnimal",
             "activity": { "type": "activity", "id": "butcherAnimal" }
+          },
+          {
+            "id": "butcherWildRabbit",
+            "activity": { "type": "activity", "id": "butcherWildRabbit" }
+          },
+          {
+            "id": "butcherPheasant",
+            "activity": { "type": "activity", "id": "butcherPheasant" }
+          },
+          {
+            "id": "butcherDeer",
+            "activity": { "type": "activity", "id": "butcherDeer" }
           },
           {
             "id": "bakeBread",

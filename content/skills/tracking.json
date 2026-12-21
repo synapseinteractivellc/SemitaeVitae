@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "tracking",
+      "status": "active",
+      "name": "Tracking",
+      "data": {
+        "order": 510,
+        "description": "Find, interpret and follow signs of wildlife movement.",
+        "classification": {
+          "primary": "perceptual",
+          "secondary": [
+            "survival"
+          ]
+        },
+        "tags": [
+          "tracking",
+          "detection",
+          "examination",
+          "pursuit"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Perception",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Intelligence",
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "trailDetection",
+          "trailInterpretation",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "trailDetection",
+            "activityId": "huntWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "trailDetection",
+            "activityId": "huntPheasant",
+            "rate": 1
+          },
+          {
+            "effectId": "trailDetection",
+            "activityId": "huntDeer",
+            "rate": 1
+          },
+          {
+            "effectId": "trailDetection",
+            "activityId": "trapWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "trailDetection",
+            "activityId": "trapPheasant",
+            "rate": 1
+          },
+          {
+            "effectId": "trailInterpretation",
+            "activityId": "huntWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "trailInterpretation",
+            "activityId": "huntPheasant",
+            "rate": 1
+          },
+          {
+            "effectId": "trailInterpretation",
+            "activityId": "huntDeer",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "searchAnimalTracks",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "examineAnimalTracks",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "followAnimalTrails",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "trailDetection": 0.4,
+            "trailInterpretation": 0.35,
+            "speed": 0.25
+          },
+          "original": {
+            "trailDetection": 0.4,
+            "trailInterpretation": 0.35,
+            "speed": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "detection",
+            "name": "Detection",
+            "exceptional": false,
+            "weights": {
+              "trailDetection": 0.7,
+              "trailInterpretation": 0.175,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "interpretation",
+            "name": "Interpretation",
+            "exceptional": false,
+            "weights": {
+              "trailDetection": 0.2,
+              "trailInterpretation": 0.675,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "pursuit",
+            "name": "Pursuit",
+            "exceptional": false,
+            "weights": {
+              "trailDetection": 0.2,
+              "trailInterpretation": 0.175,
+              "speed": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

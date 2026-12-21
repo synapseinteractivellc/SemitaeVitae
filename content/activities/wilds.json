@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "searchAnimalTracks",
+      "status": "active",
+      "name": "Search for Animal Tracks",
+      "data": {
+        "description": "Look for prints and disturbed ground.",
+        "feedback": "You spot faint prints in a patch of soft earth.",
+        "durationSeconds": 300,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 2,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "tracking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "examineAnimalTracks",
+      "status": "active",
+      "name": "Examine Animal Tracks",
+      "data": {
+        "description": "Compare the shapes and spacing of nearby tracks.",
+        "feedback": "You notice the spacing between prints changes at the edge of the trail.",
+        "durationSeconds": 180,
+        "staminaCost": 0,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "tracking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 3,
+            "experience": 2
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Intelligence", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "followAnimalTrails",
+      "status": "active",
+      "name": "Follow Animal Trails",
+      "data": {
+        "description": "Follow bent stems and prints through the undergrowth.",
+        "feedback": "A line of bent stems leads you to a gap in the brush.",
+        "durationSeconds": 900,
+        "staminaCost": 5,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "tracking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "navigation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "hunting" },
+            "discovery": 3,
+            "experience": 2
+          },
+          {
+            "skill": { "type": "skill", "id": "listening" },
+            "discovery": 2,
+            "experience": 1
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "huntWildRabbit",
+      "status": "active",
+      "name": "Hunt Wild Rabbit",
+      "data": {
+        "description": "Follow signs and approach game with supplied implements. No weapons or ammunition are spent.",
+        "selection": {
+          "id": "huntWildlife",
+          "name": "Hunt Wildlife",
+          "subject": "Wild Rabbit",
+          "focus": "Standard"
+        },
+        "wildlife": "wildRabbit",
+        "successChance": 0.65,
+        "output": { "item": "wildRabbitCarcass", "quantity": 1 },
+        "durationSeconds": 600,
+        "staminaCost": 5,
+        "manaCost": 0,
+        "focusCost": 2,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "hunting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "tracking" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 3,
+            "experience": 2
+          },
+          {
+            "skill": { "type": "skill", "id": "listening" },
+            "discovery": 2,
+            "experience": 1
+          },
+          {
+            "skill": { "type": "skill", "id": "stealth" },
+            "discovery": 3,
+            "experience": 2
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "huntPheasant",
+      "status": "active",
+      "name": "Hunt Pheasant",
+      "data": {
+        "description": "Follow signs and approach game with supplied implements. No weapons or ammunition are spent.",
+        "selection": {
+          "id": "huntWildlife",
+          "name": "Hunt Wildlife",
+          "subject": "Pheasant",
+          "focus": "Standard"
+        },
+        "wildlife": "pheasant",
+        "successChance": 0.45,
+        "output": { "item": "pheasantCarcass", "quantity": 1 },
+        "durationSeconds": 900,
+        "staminaCost": 6,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "hunting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "listening" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 3,
+            "experience": 2
+          },
+          {
+            "skill": { "type": "skill", "id": "stealth" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "tracking" },
+            "discovery": 2,
+            "experience": 1
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "huntDeer",
+      "status": "active",
+      "name": "Hunt Deer",
+      "data": {
+        "description": "Follow signs and approach game with supplied implements. No weapons or ammunition are spent.",
+        "selection": {
+          "id": "huntWildlife",
+          "name": "Hunt Wildlife",
+          "subject": "Deer",
+          "focus": "Standard"
+        },
+        "wildlife": "deer",
+        "successChance": 0.25,
+        "output": { "item": "deerCarcass", "quantity": 1 },
+        "durationSeconds": 1800,
+        "staminaCost": 12,
+        "manaCost": 0,
+        "focusCost": 5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "hunting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "tracking" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "stealth" },
+            "discovery": 3,
+            "experience": 2
+          },
+          {
+            "skill": { "type": "skill", "id": "navigation" },
+            "discovery": 3,
+            "experience": 2
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 2,
+            "experience": 1
+          },
+          {
+            "skill": { "type": "skill", "id": "listening" },
+            "discovery": 2,
+            "experience": 1
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 2,
+            "experience": 1
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "trapWildRabbit",
+      "status": "active",
+      "name": "Trap Wild Rabbit",
+      "data": {
+        "description": "Prepare, place and check a supplied trap. Waiting occupies the full cycle. Bait is provided.",
+        "selection": {
+          "id": "trapWildlife",
+          "name": "Trap Wildlife",
+          "subject": "Wild Rabbit",
+          "focus": "Standard"
+        },
+        "wildlife": "wildRabbit",
+        "successChance": 0.6,
+        "output": { "item": "wildRabbitCarcass", "quantity": 1 },
+        "durationSeconds": 1800,
+        "staminaCost": 3,
+        "manaCost": 0,
+        "focusCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "trapping" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "tracking" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 3,
+            "experience": 2
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 2,
+            "experience": 1
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "trapPheasant",
+      "status": "active",
+      "name": "Trap Pheasant",
+      "data": {
+        "description": "Prepare, place and check a supplied trap. Waiting occupies the full cycle. Bait is provided.",
+        "selection": {
+          "id": "trapWildlife",
+          "name": "Trap Wildlife",
+          "subject": "Pheasant",
+          "focus": "Standard"
+        },
+        "wildlife": "pheasant",
+        "successChance": 0.4,
+        "output": { "item": "pheasantCarcass", "quantity": 1 },
+        "durationSeconds": 2700,
+        "staminaCost": 4,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "trapping" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 3,
+            "experience": 2
+          },
+          {
+            "skill": { "type": "skill", "id": "tracking" },
+            "discovery": 2,
+            "experience": 1
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "skinWildRabbit",
+      "status": "active",
+      "name": "Skin Wild Rabbit",
+      "data": {
+        "description": "Remove the hide and keep the remaining carcass for the Tavern.",
+        "selection": {
+          "id": "skinning",
+          "name": "Skinning",
+          "subject": "Wild Rabbit Carcass",
+          "focus": "Standard"
+        },
+        "inputs": [
+          { "item": "wildRabbitCarcass", "quantity": 1 }
+        ],
+        "output": { "item": "rawHide", "quantity": 1 },
+        "additionalOutputs": [
+          { "item": "skinnedWildRabbitCarcass", "quantity": 1 }
+        ],
+        "durationSeconds": 300,
+        "staminaCost": 3,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "skinning" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "skinDeer",
+      "status": "active",
+      "name": "Skin Deer",
+      "data": {
+        "description": "Remove the hide and keep the remaining carcass for the Tavern.",
+        "selection": {
+          "id": "skinning",
+          "name": "Skinning",
+          "subject": "Deer Carcass",
+          "focus": "Standard"
+        },
+        "inputs": [
+          { "item": "deerCarcass", "quantity": 1 }
+        ],
+        "output": { "item": "rawHide", "quantity": 4 },
+        "additionalOutputs": [
+          { "item": "skinnedDeerCarcass", "quantity": 1 }
+        ],
+        "durationSeconds": 1200,
+        "staminaCost": 8,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "skinning" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "butcherWildRabbit",
+      "status": "active",
+      "name": "Butcher Wild Rabbit",
+      "data": {
+        "description": "Prepare cuts of meat from your own carcass.",
+        "selection": {
+          "id": "butchering",
+          "name": "Butchering",
+          "subject": "Skinned Wild Rabbit Carcass",
+          "focus": "Standard"
+        },
+        "inputs": [
+          { "item": "skinnedWildRabbitCarcass", "quantity": 1 }
+        ],
+        "output": { "item": "rawMeat", "quantity": 1 },
+        "durationSeconds": 300,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "butchering" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Strength", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "butcherPheasant",
+      "status": "active",
+      "name": "Butcher Pheasant",
+      "data": {
+        "description": "Prepare cuts of meat from your own carcass.",
+        "selection": {
+          "id": "butchering",
+          "name": "Butchering",
+          "subject": "Pheasant Carcass",
+          "focus": "Standard"
+        },
+        "inputs": [
+          { "item": "pheasantCarcass", "quantity": 1 }
+        ],
+        "output": { "item": "rawMeat", "quantity": 1 },
+        "durationSeconds": 300,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "butchering" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Strength", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "butcherDeer",
+      "status": "active",
+      "name": "Butcher Deer",
+      "data": {
+        "description": "Prepare cuts of meat from your own carcass.",
+        "selection": {
+          "id": "butchering",
+          "name": "Butchering",
+          "subject": "Skinned Deer Carcass",
+          "focus": "Standard"
+        },
+        "inputs": [
+          { "item": "skinnedDeerCarcass", "quantity": 1 }
+        ],
+        "output": { "item": "rawMeat", "quantity": 8 },
+        "durationSeconds": 1200,
+        "staminaCost": 8,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "butchering" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Strength", "perMinute": 0.3 }
+        ]
+      }
+    }
+  ]
+}

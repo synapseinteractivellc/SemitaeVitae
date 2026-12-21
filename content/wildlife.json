@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "wildlife",
+  "definitions": [
+    {
+      "id": "wildRabbit",
+      "status": "active",
+      "name": "Wild Rabbit",
+      "data": {
+        "description": "Small game common in meadow grass and woodland edges.",
+        "methods": [
+          "huntWildlife",
+          "trapWildlife"
+        ],
+        "carcass": "wildRabbitCarcass"
+      }
+    },
+    {
+      "id": "pheasant",
+      "status": "active",
+      "name": "Pheasant",
+      "data": {
+        "description": "A game bird that requires careful detection and approach.",
+        "methods": [
+          "huntWildlife",
+          "trapWildlife"
+        ],
+        "carcass": "pheasantCarcass"
+      }
+    },
+    {
+      "id": "deer",
+      "status": "active",
+      "name": "Deer",
+      "data": {
+        "description": "Larger prey found on the Hunting Grounds.",
+        "methods": [
+          "huntWildlife"
+        ],
+        "carcass": "deerCarcass"
+      }
+    },
+    {
+      "id": "hornedRabbit",
+      "status": "active",
+      "name": "Horned Rabbit",
+      "data": {
+        "description": "A potentially dangerous rabbit-like creature with one horn it can use offensively. Encounters are unavailable.",
+        "methods": []
+      }
+    }
+  ]
+}

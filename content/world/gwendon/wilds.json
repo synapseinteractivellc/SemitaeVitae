@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "woodlandMeadows",
+      "status": "active",
+      "name": "Woodland Meadows",
+      "data": {
+        "description": "Open grass near the forest edge offers a quiet place to learn the signs of small game.",
+        "parent": { "type": "location", "id": "woodlandTrails" },
+        "available": true,
+        "order": 10,
+        "travel": {
+          "from": "woodlandTrails",
+          "seconds": 300
+        },
+        "offerings": [
+          {
+            "id": "meadowSearchAnimalTracks",
+            "activity": { "type": "activity", "id": "searchAnimalTracks" }
+          },
+          {
+            "id": "meadowExamineAnimalTracks",
+            "activity": { "type": "activity", "id": "examineAnimalTracks" }
+          },
+          {
+            "id": "meadowFollowAnimalTrails",
+            "activity": { "type": "activity", "id": "followAnimalTrails" }
+          },
+          {
+            "id": "meadowHuntWildRabbit",
+            "activity": { "type": "activity", "id": "huntWildRabbit" }
+          },
+          {
+            "id": "meadowHuntPheasant",
+            "activity": { "type": "activity", "id": "huntPheasant" }
+          },
+          {
+            "id": "meadowTrapWildRabbit",
+            "activity": { "type": "activity", "id": "trapWildRabbit" }
+          },
+          {
+            "id": "meadowTrapPheasant",
+            "activity": { "type": "activity", "id": "trapPheasant" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "huntingGrounds",
+      "status": "active",
+      "name": "Hunting Grounds",
+      "data": {
+        "description": "Gwendon’s hunters follow established trails here in search of small game and deer.",
+        "parent": { "type": "location", "id": "woodlandTrails" },
+        "available": true,
+        "order": 20,
+        "travel": {
+          "from": "woodlandTrails",
+          "seconds": 720
+        },
+        "offerings": [
+          {
+            "id": "searchAnimalTracks",
+            "activity": { "type": "activity", "id": "searchAnimalTracks" }
+          },
+          {
+            "id": "examineAnimalTracks",
+            "activity": { "type": "activity", "id": "examineAnimalTracks" }
+          },
+          {
+            "id": "followAnimalTrails",
+            "activity": { "type": "activity", "id": "followAnimalTrails" }
+          },
+          {
+            "id": "huntWildRabbit",
+            "activity": { "type": "activity", "id": "huntWildRabbit" }
+          },
+          {
+            "id": "huntPheasant",
+            "activity": { "type": "activity", "id": "huntPheasant" }
+          },
+          {
+            "id": "huntDeer",
+            "activity": { "type": "activity", "id": "huntDeer" }
+          },
+          {
+            "id": "trapWildRabbit",
+            "activity": { "type": "activity", "id": "trapWildRabbit" }
+          },
+          {
+            "id": "trapPheasant",
+            "activity": { "type": "activity", "id": "trapPheasant" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "deepWoodlands",
+      "status": "active",
+      "name": "Deep Woodlands",
+      "data": {
+        "description": "The deeper woodlands are not yet available.",
+        "parent": { "type": "location", "id": "woodlandTrails" },
+        "available": false,
+        "order": 30,
+        "offerings": []
+      }
+    }
+  ]
+}

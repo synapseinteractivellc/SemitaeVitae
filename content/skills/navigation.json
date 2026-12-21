@@ -9,7 +9,7 @@
       "name": "Navigation",
       "data": {
         "order": 210,
-        "description": "Use landmarks to follow a route. Train now, with travel effects reserved for later.",
+        "description": "Use landmarks to conserve stamina when following trails and pursuing deer.",
         "classification": {
           "primary": "survival",
           "secondary": [
@@ -41,7 +41,18 @@
           "routeDiscovery",
           "lostResistance"
         ],
-        "contexts": [],
+        "contexts": [
+          {
+            "effectId": "routeEfficiency",
+            "activityId": "followAnimalTrails",
+            "rate": 1
+          },
+          {
+            "effectId": "routeEfficiency",
+            "activityId": "huntDeer",
+            "rate": 1
+          }
+        ],
         "allocation": {
           "inherentShare": 0.4,
           "inherent": {

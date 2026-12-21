@@ -139,7 +139,7 @@ npm run content:demo
 
 The reference is generated from the validated active catalog and the same qualification contracts used by the compiler. The normal check rejects stale reference or bundle bytes. Source files remain authoritative. The existing staging step recompiles and checks bundle identity before copying only allowed public assets. No command above deploys.
 
-The historical Growth benchmark uses the frozen Foundations catalog. The Village Artisan checks 50 skills, 128 activity configurations, 26 locations including Gwendon and 57 items. Review release-specific assertions alongside approved changes.
+The historical Growth benchmark uses the frozen Foundations catalog. Into the Wilds checks 53 skills, 141 activity configurations, 29 locations including Gwendon, 62 items and four wildlife definitions. Review release-specific assertions alongside approved changes.
 
 Each selectable configuration is a normal activity with its own stable ID and offering. Supply a `selection` object with the shared group ID and name and the specific subject and focus labels. One authored pair represents one option. The first offered configuration per subject is its initial preview. Reuse the group ID and name consistently, and keep subject/focus pairs unique. The save stores the selected activity ID per group independently of the active offering.
 
@@ -152,6 +152,10 @@ For selectable production use one distinct subject per product in a family and k
 Production uses whole stacks. An activity can specify an output such as `{"item":"ironIngot","quantity":1}` and an optional list of distinct ingredients such as `"inputs":[{"item":"ironOre","quantity":2}]`. Both reference active item IDs and use positive integer quantities. Include items in the release manifest. Review the generated Production table and test interruption and ingredient exhaustion.
 
 For gathering with no ingredients, an optional `successChance` strictly between 0 and 1 sets the base probability. Omit it for guaranteed production. Skill contexts using the success handler must target probabilistic activities. Their rate is percentage points per allocated effectiveness point. No activity receives a success bonus from its tags.
+
+For multi-output processing, use one primary `output` and a nonempty `additionalOutputs` array of distinct stacks. Outputs cannot overlap inputs. The ledger checks all quantities before committing. See [wildlife processing](../content/activities/wilds.json).
+
+For wildlife, register the species and allowed methods in [wildlife.json](../content/wildlife.json). An empty methods list and no carcass keep a species unavailable. A hunting or trapping activity references its wildlife ID, uses the species name as its selection subject and awards exactly one corresponding carcass on success. Location offerings control the target list.
 
 ### Review record to copy
 

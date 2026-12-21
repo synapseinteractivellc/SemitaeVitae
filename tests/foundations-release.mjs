@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const original = (revision, path) => execFileSync('git', ['show', revision + ':' + path], { cwd: root, encoding: 'utf8' });
 const growth = path => original('9583000', path);
-const label = 'v0.0.6.2.5 — The Village Artisan';
+const label = 'v0.0.6.2.6 — Into the Wilds';
 
 function arithmetic(load) {
   const scripts = [...load('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
@@ -273,7 +273,7 @@ async function play(dir, assets) {
       await layout('examination');
       await page.click('[data-tab="Village"]');
       await page.click('[data-location="tavern"]');
-      const recipe = '.action-tile:has([data-recipe]) select';
+      const recipe = '.action-tile:has(option[value="cookFish"]) select';
       await page.selectOption(recipe,'cookFish');
       assert.match(await page.innerText('#content'),/1 × Freshwater Fish \(owned 1\).*Maximum from materials: 1 unit/);
       await page.click('[data-offering="cookFish"]');
@@ -305,6 +305,30 @@ async function play(dir, assets) {
         await layout(id);
         await page.click('#back');
       }
+      await page.click('[data-location="woodlandTrails"]');
+      assert.ok(await page.isDisabled('[data-location="deepWoodlands"]'));
+      await page.click('[data-location="huntingGrounds"]');
+      const hunt = '.action-tile:has(option[value="huntDeer"])';
+      await page.selectOption(hunt+' select','huntDeer');
+      assert.match(await page.innerText(hunt+' [data-outcome]'),/25% chance/);
+      await page.click('[data-offering="huntDeer"]');
+      await layout('hunt');
+      await page.click('#back');
+      await page.click('[data-location="woodlandMeadows"]');
+      assert.equal(await page.locator('option[value="huntDeer"]').count(),0);
+      assert.equal(await page.locator('#content select option').count(),4);
+      await page.selectOption('.action-tile:has([data-action="trapWildRabbit"]) select',{ label:'Pheasant' });
+      await page.click('[data-action="trapPheasant"]');
+      await page.click('#save');
+      await page.reload();
+      assert.equal(await page.evaluate(()=>activeAction.offeringId),'meadowTrapPheasant');
+      await layout('meadow');
+      await page.click('#back');
+      await page.click('#back');
+      await page.click('[data-location="tannery"]');
+      await page.selectOption('.action-tile:has([data-action="skinAnimal"]) select','skinDeer');
+      assert.match(await page.innerText('#content'),/1 × Deer Carcass.*4 × Raw Hide.*1 × Skinned Deer Carcass/);
+      await layout('skinning');
       assert.deepEqual(errors, []);
       console.log('Staged play and save checks passed at width', width);
       await page.close();
@@ -314,8 +338,8 @@ async function play(dir, assets) {
 
 compareGrowth();
 const records = compile(readSources(join(root, 'content')));
-assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [50,128,26,57]);
-assert.equal(records.length, 532);
+assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [53,141,29,62]);
+assert.equal(records.length, 568);
 assert.equal(read(bundle), approved);
 assert.equal(read('tests/growth-baseline.json').replaceAll('\r',''), original('b8b4b5b','tests/growth-baseline.json').replaceAll('\r',''));
 const parent = join(root, 'tests');

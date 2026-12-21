@@ -208,6 +208,7 @@
       "status": "active",
       "name": "Skin Animal",
       "data": {
+        "selection": {"id":"skinning","name":"Skinning","subject":"Facility-provided","focus":"Standard"},
         "description": "Remove a hide from a carcass provided by the tannery.",
         "durationSeconds": 600,
         "staminaCost": 5,
@@ -247,6 +248,7 @@
       "status": "active",
       "name": "Butcher Animal",
       "data": {
+        "selection": {"id":"butchering","name":"Butchering","subject":"Facility-provided","focus":"Standard"},
         "description": "Prepare cuts of meat from a carcass supplied by the tavern.",
         "durationSeconds": 600,
         "staminaCost": 5,

@@ -56,11 +56,11 @@ function sample() {
   return files;
 }
 
-test('registry metadata covers The Village Artisan and active handlers', () => {
+test('registry metadata covers Into the Wilds and active handlers', () => {
   harness.run(() => {
-    assert.equal(SemitaeContent.list('skill').length, 50);
-    assert.equal(SemitaeContent.list('activity').length, 128);
-    assert.equal(SemitaeContent.list('location').length, 26);
+    assert.equal(SemitaeContent.list('skill').length, 53);
+    assert.equal(SemitaeContent.list('activity').length, 141);
+    assert.equal(SemitaeContent.list('location').length, 29);
     const registered = SemitaeContent.list('qualification').map(q => q.id).sort();
     assert.deepEqual(registered, ['any', 'all', ...requirementHandlers.keys()].sort());
     for (const [id, skill] of Object.entries(SKILLS)) {

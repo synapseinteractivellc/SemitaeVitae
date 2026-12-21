@@ -173,10 +173,10 @@ test('production bundle matches reviewed inputs and excludes fixture data', () =
   const code = readFileSync(path('js/generated/content.bundle.js'), 'utf8');
   assert.equal(code, bundle(data));
   assert.ok(data.length > 0);
-  assert.equal(data.filter(r => r.type === 'skill').length, 50);
+  assert.equal(data.filter(r => r.type === 'skill').length, 53);
   assert.ok(!data.some(r => r.id.startsWith('example')));
-  assert.equal(data.filter(r => r.type === 'activity').length, 128);
-  assert.equal(data.filter(r => r.type === 'location').length, 26);
+  assert.equal(data.filter(r => r.type === 'activity').length, 141);
+  assert.equal(data.filter(r => r.type === 'location').length, 29);
 });
 
 test('CLI rebuilds reproducibly, refuses stale bundles and preserves output on failure', t => {

@@ -369,6 +369,16 @@
             "effectId": "recovery",
             "activityId": "mineCopperOre",
             "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "huntDeer",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "huntDeer",
+            "rate": 1
           }
         ],
         "allocation": {

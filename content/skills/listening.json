@@ -9,7 +9,7 @@
       "name": "Listening",
       "data": {
         "order": 360,
-        "description": "Distinguish and locate sounds. Detection and combat effects are inactive.",
+        "description": "Distinguish wildlife sounds while hunting. Combat effects remain inactive.",
         "classification": {
           "primary": "perceptual"
         },
@@ -36,7 +36,23 @@
           "soundLocalization",
           "auditoryEvasion"
         ],
-        "contexts": [],
+        "contexts": [
+          {
+            "effectId": "auditoryDetection",
+            "activityId": "huntWildRabbit",
+            "rate": 0.5
+          },
+          {
+            "effectId": "auditoryDetection",
+            "activityId": "huntPheasant",
+            "rate": 0.5
+          },
+          {
+            "effectId": "auditoryDetection",
+            "activityId": "huntDeer",
+            "rate": 0.5
+          }
+        ],
         "allocation": {
           "inherentShare": 0.4,
           "inherent": {

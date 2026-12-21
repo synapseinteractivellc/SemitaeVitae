@@ -42,17 +42,19 @@ export function syntheticSources(size) {
   const files = readSources(projectFile('content'));
   const manifest = JSON.parse(files.get('release.json'));
   // Production now exceeds 25 places. In the small in-memory fixture only,
-  // omit two empty leaves and ancillary Artisan training edges to leave room
+  // omit empty leaves, duplicate meadow offerings and secondary training links
   // for the synthetic site and its links within the original fixed budgets.
   if (size === 'small') {
-    const omit = d => !['generalStore','outskirts'].includes(d.id);
-    const places = JSON.parse(files.get('world/gwendon/places.json'));
-    places.definitions = places.definitions.filter(omit);
-    manifest.include = manifest.include.filter(d => d.type !== 'location' || omit(d));
-    files.set('world/gwendon/places.json', JSON.stringify(places));
-    const artisan = JSON.parse(files.get('activities/artisan.json'));
-    for (const { data } of artisan.definitions) data.contributions = data.contributions.slice(0, 1);
-    files.set('activities/artisan.json', JSON.stringify(artisan));
+    const keep = d => !['generalStore','outskirts','villageSquare','deepWoodlands','woodlandMeadows'].includes(d.id);
+    manifest.include = manifest.include.filter(d => d.type !== 'location' || keep(d));
+    for (const [file, text] of files) {
+      const mod = JSON.parse(text);
+      if (mod.type === 'location') mod.definitions = mod.definitions.filter(keep);
+      else if (mod.type === 'activity' && file !== 'activities/growth.json') {
+        for (const { data } of mod.definitions) data.contributions = data.contributions.slice(0, 1);
+      } else continue;
+      files.set(file, JSON.stringify(mod));
+    }
   }
   const originals = [];
   for (const [file, text] of files) {

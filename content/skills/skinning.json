@@ -54,6 +54,26 @@
             "effectId": "efficiency",
             "activityId": "skinAnimal",
             "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "skinWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "skinDeer",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "skinWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "skinDeer",
+            "rate": 1
           }
         ],
         "allocation": {

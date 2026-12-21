@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "item",
+  "definitions": [
+    {"id": "wildRabbitCarcass", "status": "active", "name": "Wild Rabbit Carcass", "data": {"classification": "Carcass", "rarity": "common", "properties": ["Wild Rabbit", "Hide intact"]}},
+    {"id": "skinnedWildRabbitCarcass", "status": "active", "name": "Skinned Wild Rabbit Carcass", "data": {"classification": "Carcass", "rarity": "common", "properties": ["Wild Rabbit", "Hide removed and ready for butchering"]}},
+    {"id": "pheasantCarcass", "status": "active", "name": "Pheasant Carcass", "data": {"classification": "Carcass", "rarity": "common", "properties": ["Pheasant", "Ready for butchering"]}},
+    {"id": "deerCarcass", "status": "active", "name": "Deer Carcass", "data": {"classification": "Carcass", "rarity": "common", "properties": ["Deer", "Hide intact"]}},
+    {"id": "skinnedDeerCarcass", "status": "active", "name": "Skinned Deer Carcass", "data": {"classification": "Carcass", "rarity": "common", "properties": ["Deer", "Hide removed and ready for butchering"]}}
+  ]
+}

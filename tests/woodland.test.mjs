@@ -44,7 +44,7 @@ scenario('six random harvests pay ordinary costs and progression regardless of t
     ['fishRiver',.50,'freshwaterFish',1],
     ['searchGemstones',.25,'roughGemstone',1],
   ];
-  assert.deepEqual(Object.keys(ACTIONS).filter(id => ACTIONS[id].successChance !== undefined).sort(),
+  assert.deepEqual(Object.keys(ACTIONS).filter(id => ACTIONS[id].successChance !== undefined && !ACTIONS[id].wildlife).sort(),
     rows.map(r => r[0]).sort());
   for (const [id, chance, item, quantity] of rows) {
     const c = fixture(['observation']);
@@ -102,7 +102,15 @@ scenario('proportional rates, scope, ordinary focuses and 100% ceiling', () => {
     assert.equal(SKILL_EFFECTS[skill.id].inherentShare,.4);
     assert.equal(refinementDefinitions(skill.id).length,skill.id==='navigation'?4:5);
   }
-  assert.equal(skillEffects(c.skills[3]).benefits.length,0);
+  const routes = skillEffects(c.skills[3]).benefits;
+  assert.equal(routes.length,2);
+  for (const benefit of routes) {
+    assert.equal(benefit.stat,'efficiency');
+    assert.deepEqual(benefit.actions,['followAnimalTrails','huntDeer']);
+  }
+  close(actionProfile(c,'followAnimalTrails').staminaCost,5/1.04);
+  close(actionProfile(c,'huntDeer').staminaCost,12/1.04);
+  close(actionProfile(c,'huntWildRabbit').staminaCost,5);
   const chance = id => actionProfile(c,id).successChance;
   close(chance('gatherMedicinalHerbs'),.80);
   close(chance('gatherMushrooms'),.875);

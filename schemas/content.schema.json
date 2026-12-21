@@ -3,7 +3,7 @@
   "definitions": {
     "id": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*(?:[.][a-zA-Z0-9]+)*$" },
     "recordId": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*(?:[.][a-zA-Z0-9]+)*$" },
-    "kind": { "enum": ["skill", "activity", "item", "location", "classification", "tag", "attribute", "rarity", "tier", "effect", "qualification"] },
+    "kind": { "enum": ["skill", "activity", "item", "wildlife", "location", "classification", "tag", "attribute", "rarity", "tier", "effect", "qualification"] },
     "reference": {
       "type": "object",
       "additionalProperties": false,
@@ -213,6 +213,14 @@
         }
       }
     },
+    "wildlife": {
+      "type": "object", "additionalProperties": false, "required": ["description","methods"],
+      "properties": {
+        "description": { "$ref": "#/definitions/description" },
+        "methods": { "type": "array", "uniqueItems": true, "items": { "enum": ["huntWildlife","trapWildlife"] } },
+        "carcass": { "$ref": "#/definitions/id" }
+      }
+    },
     "item": {
       "dependencies": { "classification": ["rarity"], "rarity": ["classification"] },
       "type": "object", "additionalProperties": false,
@@ -231,7 +239,7 @@
     },
     "activity": {
       "type": "object",
-      "dependencies": { "inputs": ["output"], "successChance": ["output"] },
+      "dependencies": { "inputs": ["output"], "successChance": ["output"], "additionalOutputs": ["output", "inputs"], "wildlife": ["output", "successChance", "selection"] },
       "additionalProperties": false,
       "required": ["description", "durationSeconds", "staminaCost", "exertion", "fatigueTag", "familiarityFloor", "contributions", "attributeEffort"],
       "properties": {
@@ -255,6 +263,9 @@
         },
         "successChance": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
         "output": { "$ref": "#/definitions/stack" },
+        "additionalOutputs": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/stack" } },
+        "wildlife": { "$ref": "#/definitions/id" },
+        "feedback": { "$ref": "#/definitions/description" },
         "exertion": { "enum": ["strenuous", "light", "resting"] },
         "fatigueTag": { "enum": ["strenuous", "light", "meditation", "resting"] },
         "familiarityFloor": { "type": "number", "minimum": 0, "maximum": 1 },

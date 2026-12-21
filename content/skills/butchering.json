@@ -57,6 +57,36 @@
             "effectId": "efficiency",
             "activityId": "butcherAnimal",
             "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "butcherWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "butcherPheasant",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "butcherDeer",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "butcherWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "butcherPheasant",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "butcherDeer",
+            "rate": 1
           }
         ],
         "allocation": {

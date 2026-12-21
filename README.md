@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Current pre-alpha release · **v0.0.6.2.5 — The Village Artisan** (December 21, 2026). The broader Diversity catalog remains in development.
+> Current pre-alpha release · **v0.0.6.2.6 — Into the Wilds** (December 21, 2026). The broader Diversity catalog remains in development.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -8,7 +8,9 @@
 
 Developer references: [Content authoring guide](docs/content-authoring.md) · [Generated content reference](docs/content-reference.md) · [Foundations acceptance report](docs/foundations-completion.md) · [Persistence architecture](docs/foundations-persistence.md) · [Indexing and performance](docs/foundations-indexes.md)
 
-## Current release — The Village Artisan
+## Current release — Into the Wilds
+
+Follow animal trails, hunt small game or set a trap beyond Woodland Trails. Take your catch to the Tannery and Tavern to turn hides and meat into goods. This release concludes Diversity’s major content expansion. See the [Diversity review](docs/diversity-review.md).
 
 Work the village fields, process hides and meat, or follow a gemstone from the Iron Mine to a finished ring. Nine new skills complete the eight primary Crafting and nine primary Gathering skills.
 
@@ -18,8 +20,8 @@ Visit the Training Yard for martial and physical training, swim at the Riverbank
 
 The Foundations architecture preserves Growth's playable content while moving definitions into validated JSON, shared registries, derived indexes and an explicit publication manifest. It separates permanent accomplishments from current skill ownership and presentation history, and restores interrupted activities, recovery and sleep.
 
-- Ten general skill slots, 50 discoverable Common skills and 128 repeatable activity configurations.
-- Twenty accessible sites and one locked site in Gwendon, plus four open Training Yard areas. Inventory tracks 57 items.
+- Ten general skill slots, 53 discoverable Common skills and 141 repeatable activity configurations.
+- 26 accessible destinations beyond Gwendon’s directory, including four Training Yard areas and two wilderness sites. Inventory tracks 62 item types.
 - Character creation, local persistence, contextual skill discovery, acceptance, declining and configurable rediscovery.
 - Skill levels 1–100, XP, familiarity, diminishing returns, breakthroughs at 50 and 75, hybrid refinements and permanent mastery records.
 - Twelve attributes, natural development, free-point allocation and contextual skill benefits.
@@ -29,7 +31,7 @@ The Foundations architecture preserves Growth's playable content while moving de
 
 Foundations baseline commit · [`84d4ed9`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/84d4ed98c30a208aafc9355307ae1ca29948558d). [Deployment \#29](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50596264033) succeeded. Final acceptance reported 146/146 automated tests, five browser suites and 14,600 matching skill-effect comparisons against Growth. Physical mobile performance and existing-browser cache behavior remain verification items.
 
-**Mind and Mana saves carry forward.** Existing recipe IDs, quantities, examination progress and active orders are preserved. Pre-Mind schema 2 saves start with full Focus, empty examination records and Mana and Focus targets of 100%. Continue in the same browser and origin. The schema 2 slot, Training Yard ID, prior offerings, familiarity, skill records and possessions remain intact. Older saves begin with no saved training preferences.
+**The Village Artisan saves carry forward.** Existing recipe IDs, quantities, examination progress and active orders are preserved. Pre-Mind schema 2 saves start with full Focus, empty examination records and Mana and Focus targets of 100%. Continue in the same browser and origin. The schema 2 slot, Training Yard ID, prior offerings, familiarity, skill records and possessions remain intact. Older saves begin with no saved training preferences.
 
 **Upgrading from The Working Village.** Existing items and skills are preserved. An unfinished pre-update dagger or sword without a handle stops with a System Log notice. No materials are spent. Carve a handle and restart the order.
 
@@ -37,13 +39,44 @@ Foundations baseline commit · [`84d4ed9`](https://github.com/synapseinteractive
 
 ### Current playable skills and locations
 
-Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing, Balance, Woodcutting, Woodworking, Herbalism, Foraging, Fishing, Navigation, Basic Spearmanship, Basic Axemanship, Basic Dagger Wielding, Basic Archery, Basic Shield Handling, Basic Staves, Basic Throwing, Flexibility, Sprinting, Climbing, Swimming, Jumping, Stealth, Visualization, Listening, Mana Control, Mana Infusion, Ritualism, Soul Awareness, Identify, Leatherworking, Tailoring, Cooking, Alchemy, Enchanting, Jewelcrafting, Farming, Skinning and Butchering.
+Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing, Balance, Woodcutting, Woodworking, Herbalism, Foraging, Fishing, Navigation, Basic Spearmanship, Basic Axemanship, Basic Dagger Wielding, Basic Archery, Basic Shield Handling, Basic Staves, Basic Throwing, Flexibility, Sprinting, Climbing, Swimming, Jumping, Stealth, Visualization, Listening, Mana Control, Mana Infusion, Ritualism, Soul Awareness, Identify, Leatherworking, Tailoring, Cooking, Alchemy, Enchanting, Jewelcrafting, Farming, Skinning, Butchering, Tracking, Hunting and Trapping.
 
-The Village Square and General Store are also accessible. Only the Outskirts remain locked. Exploring the trails trains Navigation without relocating the character or revealing new sites. You cannot forget skills or equip weapons.
+The Village Square and General Store are also accessible. The Outskirts and Deep Woodlands remain locked. Exploring the trails trains Navigation without relocating the character or revealing new sites. You cannot forget skills or equip weapons.
 
 Gather branches in the Woodlands, mine ore, break stone or carry materials at the Iron Mine, or meditate and rest at home.
 
 The Blacksmith uses two ore per ingot. One ingot makes ten nails. A dagger takes one ingot and a sword takes three. Each blade also requires one Tool Handle, carved from a single Branch. Each cycle consumes its ingredients and awards the full output together at completion. A shortage stops repetition. Stopping early discards partial work and keeps ingredients. Recovery, sleep and saved sessions preserve interrupted work. Only one activity runs at a time.
+
+### Into the Wilds
+
+From Woodland Trails, visit **Woodland Meadows** (5 world minutes each way) for rabbits and pheasants or **Hunting Grounds** (12 minutes) for both plus deer. Deep Woodlands is visible and unavailable. The Horned Rabbit has a [wildlife definition](content/wildlife.json) but no available methods or encounters. Routes follow the free travel rules below.
+
+Search for Animal Tracks, Examine Animal Tracks and Follow Animal Trails take 5, 3 and 15 world minutes respectively. Their Stamina/Focus costs are 2/2, 0/3 and 5/3. No prior trail, item or skill is required. Completed exercises provide brief observations. No knowledge record is created.
+
+| Target | World minutes | Stamina / Focus | Base chance | Expected carcasses per hour |
+|---|---:|---:|---:|---:|
+| Hunt Wild Rabbit | 10 | 5 / 2 | 65% | 3.9 |
+| Hunt Pheasant | 15 | 6 / 3 | 45% | 1.8 |
+| Hunt Deer | 30 | 12 / 5 | 25% | 0.5 |
+| Trap Wild Rabbit | 30 | 3 / 2 | 60% | 1.2 |
+| Trap Pheasant | 45 | 4 / 3 | 40% | 0.53 |
+
+Expected rates assume continuous base-speed cycles. All new work costs zero Mana. Hunting uses strenuous exertion. Trapping uses light exertion and occupies the whole cycle, including waiting. Implements, traps and bait are provided. The chance shown is fixed at cycle start. Each completed attempt rolls once. Failure pays the same costs and grants the same progression as success. Success adds one whole carcass. No weapon XP is granted.
+
+**Chance calculation.** Each allocated effectiveness point contributes the following percentage points. Sum only the effects applicable to that activity, cap the wildlife bonus at 20 percentage points, add it to the target’s base chance and clamp to 0–100%. One Common level supplies 0.1 points across the entire skill. The three new skills protect 40% and refine 60%.
+
+| Context | 2 per point | 1 per point | 0.5 per point |
+|---|---|---|---|
+| Hunting | Hunting encounter detection | Hunting approach concealment, Tracking detection and interpretation | Observation visual signs, Listening auditory detection, Stealth visual and auditory concealment |
+| Trapping | Trapping capture success | Trapping concealment and Tracking detection | Observation visual signs |
+
+Tracking speeds track exercises. Hunting improves hunting speed and Stamina efficiency. Trapping improves whole-cycle speed because preparation and waiting share one timer. Its material efficiency is inactive. Navigation conserves Stamina while following trails and hunting deer. Breathing also applies to deer pursuit. Concentration reduces Focus use while examining tracks and trapping. These are direct contextual effects. No separate Synergy progression exists.
+
+**Progression.** Each new skill requires 150 discovery points. Dedicated primary rates are 10 discovery or 10 base XP per nominal minute. Secondary rates range from 2/1 to 4/3. For example, rabbit hunting contributes 4/3 to Tracking, 3/2 each to Observation and Stealth, and 2/1 to Listening. See [all authored rates and attribute effort](docs/content-reference.md#activities).
+
+**Processing.** Choose a carcass source at the Tannery or Tavern. Skin one rabbit for one Raw Hide and one Skinned Wild Rabbit Carcass, or one deer for four Raw Hide and one Skinned Deer Carcass. Both outputs arrive together. Butcher a skinned rabbit or whole pheasant for one Raw Meat, or a skinned deer for eight. Process hides into leather and meat into meals using the existing recipes. The free facility options remain available and leave owned carcasses untouched.
+
+Combat, live capture, persistent traps, creature simulation, ownership of live animals and encounters remain deferred. The seven unimplemented foundational skills are Concealment, Persuasion, Bartering, Deception, Intimidation, Etiquette and Leadership.
 
 ### The Village Artisan
 
@@ -55,7 +88,7 @@ The Blacksmith uses two ore per ingot. One ingot makes ten nails. A dagger takes
 | Tavern | 2 | Butcher animals, bake bread, cook fish, roast meat, make stews and preserve berries |
 | Jeweler’s Workshop | 3 | Polish gemstones and make copper or gemstone rings and pendants |
 
-Trips on these five routes resolve in one step. They advance world time even when the simulation is paused. Walking incurs light fatigue and ordinary light recovery without charging the Time Bank or advancing the interrupted job. Use Return to Gwendon to travel back. Checking Inventory or reloading charges no trip. Other sites retain immediate navigation.
+Trips on these five routes and the two wilderness routes resolve in one step. They advance world time even when the simulation is paused. Walking incurs light fatigue and ordinary light recovery without charging the Time Bank or advancing the interrupted job. Use Return to Gwendon to travel back. Checking Inventory or reloading charges no trip. Other sites retain immediate navigation.
 
 **First order.** Harvest five Wheat and mill them into three Flour. Take the flour to the Tavern, choose Bread and press Begin. Two Flour yield one Bread. Production stops with one Flour left. For a longer chain, harvest Plant Fiber, spin Thread, weave Cloth and sew a shirt.
 
@@ -141,7 +174,7 @@ The game sets the chance at cycle start and saves it with unfinished work. It dr
 
 The twelve woodland activities use the same 10/10 primary and 4/3 secondary discovery/XP rates per nominal world minute. The six woodland skills each require 150 discovery points. Attribute effort follows the ordered activity table at 1, 0.7, 0.4 and 0.3 per minute where present. All twelve use strenuous exertion, the 20% familiarity floor and ordinary fatigue rules. Breathing applies efficiency and active recovery to felling and sawing. Lifting applies efficiency to felling. Scavenge applies speed and efficiency to deadwood. Herbalism speed applies to both gathering and preparation.
 
-All six skills protect 40% and refine 60% proportionally. Each ordinary focus splits its own distribution equally between the original mix and the named effect. Existing gate weights then apply at levels 50 and 75. Balanced keeps the original mix. In Woodworking, Efficiency emphasizes future material savings and Endurance emphasizes stamina efficiency. Inactive effects remain visible on skill cards. Navigation has no active travel effects yet.
+All six skills protect 40% and refine 60% proportionally. Each ordinary focus splits its own distribution equally between the original mix and the named effect. Existing gate weights then apply at levels 50 and 75. Balanced keeps the original mix. In Woodworking, Efficiency emphasizes future material savings and Endurance emphasizes stamina efficiency. Inactive effects remain visible on skill cards. Navigation currently reduces Stamina costs only for Follow Animal Trails and Hunt Deer.
 
 The ten activities added or revised in The Working Village give their primary skill 10 discovery points and 10 base XP per world minute. Secondary skills receive 4 discovery and 3 base XP per minute. These secondary values also apply to Balance and Breathing on existing activities. Existing modifiers still apply. Thresholds are 150 for Mining, Smithing, Lifting and Scavenge, 200 for Balance, 300 for Breathing and 450 for Exercise. See the [activity tables](docs/content-reference.md#activities) for per-activity relationships and effort.
 
@@ -191,7 +224,7 @@ The full skill specifications and Gwendon activity catalog still require consoli
 - Continue the 40% inherent and 60% refinable default for new skills, allowing explicit exceptions.
 - Extend production to other crafts. Smelting already contributes to Smithing.
 - Defer item quality, durability, equipment bonuses and sophisticated inventory management. Further recipes, yields, costs and currency/transaction rules remain to be designed.
-- Review the five Artisan travel times before extending timed routes to other locations. Encounters remain deferred.
+- Review the seven timed routes before extending travel to other locations. Encounters remain deferred.
 - Review discovery rates, XP, repetition decay, natural development and breakthrough availability through playtesting.
 - Skill forgetting is deferred. Future skill loss should not erase actual activity history or acquired items; precise historical qualification behavior remains open.
 
@@ -302,6 +335,7 @@ Future System Assessment should evaluate meaningful growth, mastery, discoveries
 | v0.0.6.2.3 | Body and Blade — selectable training and skill-specific learning | Released |
 | v0.0.6.2.4 | Mind and Mana — study, mana practice and examination | Released |
 | v0.0.6.2.5 | The Village Artisan — interconnected gathering and crafting | Released |
+| v0.0.6.2.6 | Into the Wilds — tracking, hunting, trapping and carcass processing | Released |
 | v0.0.6.3 | Resonance — complementary skill relationships                        | Planned      |
 | v0.0.6.4 | Integration — skill mergers                                          | Planned      |
 | v0.0.6.5 | Transcendence — evolution and higher rarity                          | Planned      |

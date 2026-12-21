@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "hunting",
+      "status": "active",
+      "name": "Hunting",
+      "data": {
+        "order": 520,
+        "description": "Locate and stalk ordinary game while conserving stamina in pursuit.",
+        "classification": {
+          "primary": "survival",
+          "secondary": [
+            "gathering"
+          ]
+        },
+        "tags": [
+          "animal",
+          "detection",
+          "pursuit",
+          "concealment",
+          "food"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Perception",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Endurance",
+            "Agility"
+          ],
+          "tertiary": [
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "wildlifeDetection",
+          "approachConcealment",
+          "speed",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "wildlifeDetection",
+            "activityId": "huntWildRabbit",
+            "rate": 2
+          },
+          {
+            "effectId": "wildlifeDetection",
+            "activityId": "huntPheasant",
+            "rate": 2
+          },
+          {
+            "effectId": "wildlifeDetection",
+            "activityId": "huntDeer",
+            "rate": 2
+          },
+          {
+            "effectId": "approachConcealment",
+            "activityId": "huntWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "approachConcealment",
+            "activityId": "huntPheasant",
+            "rate": 1
+          },
+          {
+            "effectId": "approachConcealment",
+            "activityId": "huntDeer",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "huntWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "huntPheasant",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "huntDeer",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "huntWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "huntPheasant",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "huntDeer",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "wildlifeDetection": 0.35,
+            "approachConcealment": 0.25,
+            "speed": 0.25,
+            "efficiency": 0.15
+          },
+          "original": {
+            "wildlifeDetection": 0.35,
+            "approachConcealment": 0.25,
+            "speed": 0.25,
+            "efficiency": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "detection",
+            "name": "Detection",
+            "exceptional": false,
+            "weights": {
+              "wildlifeDetection": 0.675,
+              "approachConcealment": 0.125,
+              "speed": 0.125,
+              "efficiency": 0.075
+            }
+          },
+          {
+            "id": "stalking",
+            "name": "Stalking",
+            "exceptional": false,
+            "weights": {
+              "wildlifeDetection": 0.175,
+              "approachConcealment": 0.625,
+              "speed": 0.125,
+              "efficiency": 0.075
+            }
+          },
+          {
+            "id": "pursuit",
+            "name": "Pursuit",
+            "exceptional": false,
+            "weights": {
+              "wildlifeDetection": 0.175,
+              "approachConcealment": 0.125,
+              "speed": 0.625,
+              "efficiency": 0.075
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "wildlifeDetection": 0.175,
+              "approachConcealment": 0.125,
+              "speed": 0.125,
+              "efficiency": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

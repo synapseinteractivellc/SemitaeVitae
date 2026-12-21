@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.0.6.2.6 — Into the Wilds (2026-12-21)
+
+- Added Tracking, Hunting and Trapping. Diversity now has 53 Common skills, 141 activity configurations and 62 item types.
+- Connected Woodland Meadows and Hunting Grounds to Woodland Trails. Deep Woodlands remains locked. Horned Rabbits are unavailable.
+- Added three tracking exercises, five hunting and trapping configurations, and contextual wildlife success bonuses. Failed attempts still grant progression.
+- Added five examinable carcass types and five processing recipes. Skinning produces hides and a skinned carcass together. The Tavern accepts skinned rabbits, skinned deer and whole pheasants.
+- Preserved independent facility processing and the schema 2 save slot. Combat, Live Capture, concurrent traps and wildlife simulation remain deferred.
+
 ## v0.0.6.2.5 — The Village Artisan (2026-12-21)
 
 - Added Leatherworking, Tailoring, Cooking, Alchemy, Enchanting, Jewelcrafting, Farming, Skinning and Butchering. The catalog now has 50 Common skills, 128 activity configurations and 57 items.

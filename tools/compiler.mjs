@@ -111,6 +111,10 @@ function checkRelationships(records) {
       });
     }
     const data = record.data;
+    if (record.type === 'wildlife') {
+      if (!!data.methods.length !== !!data.carcass) reject('carcass', 'Only available wildlife must specify a carcass');
+      if (data.carcass) resolveRecord(records, record.status, reject, 'item', data.carcass, 'carcass');
+    }
     if (record.type === 'item' && data.rarity) {
       resolveRecord(records, record.status, reject, 'rarity', data.rarity, 'rarity');
     }
@@ -129,12 +133,29 @@ function checkRelationships(records) {
         group.pairs.add(pair);
       }
       if (data.output) resolveRecord(records, record.status, reject, 'item', data.output.item, 'output/item');
+      if (data.wildlife) {
+        const target = resolveRecord(records, record.status, reject, 'wildlife', data.wildlife, 'wildlife');
+        if (!target.data.methods.includes(data.selection.id)) reject('wildlife', 'Unavailable target for ' + data.selection.id);
+        if (data.selection.subject !== target.name) reject('selection/subject', 'Expected ' + target.name);
+        if (data.output.item !== target.data.carcass || data.output.quantity !== 1) {
+          reject('output', 'Expected one ' + target.data.carcass);
+        }
+      } else if (['huntWildlife', 'trapWildlife'].includes(data.selection?.id)) {
+        reject('wildlife', 'Missing wildlife target');
+      }
+      const products = new Set([data.output?.item]);
+      data.additionalOutputs?.forEach(({ item }, i) => {
+        const path = 'additionalOutputs/' + i + '/item';
+        resolveRecord(records, record.status, reject, 'item', item, path);
+        if (products.has(item)) reject(path, 'Duplicate output ' + item);
+        products.add(item);
+      });
       const ingredients = new Set();
       data.inputs?.forEach(({ item }, i) => {
         const path = 'inputs/' + i + '/item';
         resolveRecord(records, record.status, reject, 'item', item, path);
         if (ingredients.has(item)) reject(path, 'Duplicate ingredient ' + item);
-        if (item === data.output.item) reject(path, 'Input and output must differ');
+        if (products.has(item)) reject(path, 'Input and output must differ');
         ingredients.add(item);
       });
       if (data.inputs && data.successChance !== undefined) reject('successChance', 'Random outcomes require input-free gathering');

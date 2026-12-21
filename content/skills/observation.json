@@ -21,7 +21,7 @@
         "discoveryThreshold": 400,
         "effects": [
           "training",
-          "detection",
+          "visualSigns",
           "appraisal"
         ],
         "contexts": [
@@ -29,6 +29,31 @@
             "effectId": "training",
             "activityId": "gatherBranches",
             "rate": 1
+          },
+          {
+            "effectId": "visualSigns",
+            "activityId": "huntWildRabbit",
+            "rate": 0.5
+          },
+          {
+            "effectId": "visualSigns",
+            "activityId": "huntPheasant",
+            "rate": 0.5
+          },
+          {
+            "effectId": "visualSigns",
+            "activityId": "huntDeer",
+            "rate": 0.5
+          },
+          {
+            "effectId": "visualSigns",
+            "activityId": "trapWildRabbit",
+            "rate": 0.5
+          },
+          {
+            "effectId": "visualSigns",
+            "activityId": "trapPheasant",
+            "rate": 0.5
           }
         ],
         "allocation": {
@@ -37,8 +62,8 @@
             "training": 1
           },
           "original": {
-            "detection": 0.5,
-            "appraisal": 0.5
+            "appraisal": 0.5,
+            "visualSigns": 0.5
           }
         },
         "insights": {},
@@ -48,8 +73,8 @@
             "name": "Detection",
             "exceptional": false,
             "weights": {
-              "detection": 0.8,
-              "appraisal": 0.2
+              "appraisal": 0.2,
+              "visualSigns": 0.8
             }
           },
           {
@@ -57,8 +82,8 @@
             "name": "Appraisal",
             "exceptional": false,
             "weights": {
-              "detection": 0.2,
-              "appraisal": 0.8
+              "appraisal": 0.8,
+              "visualSigns": 0.2
             }
           }
         ]

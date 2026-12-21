@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "trapping",
+      "status": "active",
+      "name": "Trapping",
+      "data": {
+        "order": 530,
+        "description": "Prepare and conceal traps along animal trails. Materials are supplied.",
+        "classification": {
+          "primary": "survival",
+          "secondary": [
+            "gathering"
+          ]
+        },
+        "tags": [
+          "animal",
+          "capture",
+          "preparation",
+          "concealment",
+          "precision",
+          "mechanism"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Intelligence",
+            "Control"
+          ],
+          "secondary": [
+            "Perception",
+            "Wisdom"
+          ],
+          "tertiary": [
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "captureSuccess",
+          "trapConcealment",
+          "speed",
+          "trapResourceEfficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "captureSuccess",
+            "activityId": "trapWildRabbit",
+            "rate": 2
+          },
+          {
+            "effectId": "captureSuccess",
+            "activityId": "trapPheasant",
+            "rate": 2
+          },
+          {
+            "effectId": "trapConcealment",
+            "activityId": "trapWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "trapConcealment",
+            "activityId": "trapPheasant",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "trapWildRabbit",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "trapPheasant",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "captureSuccess": 0.4,
+            "trapConcealment": 0.25,
+            "speed": 0.2,
+            "trapResourceEfficiency": 0.15
+          },
+          "original": {
+            "captureSuccess": 0.4,
+            "trapConcealment": 0.25,
+            "speed": 0.2,
+            "trapResourceEfficiency": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "capture",
+            "name": "Capture",
+            "exceptional": false,
+            "weights": {
+              "captureSuccess": 0.7,
+              "trapConcealment": 0.125,
+              "speed": 0.1,
+              "trapResourceEfficiency": 0.075
+            }
+          },
+          {
+            "id": "concealment",
+            "name": "Concealment",
+            "exceptional": false,
+            "weights": {
+              "captureSuccess": 0.2,
+              "trapConcealment": 0.625,
+              "speed": 0.1,
+              "trapResourceEfficiency": 0.075
+            }
+          },
+          {
+            "id": "preparation",
+            "name": "Preparation",
+            "exceptional": false,
+            "weights": {
+              "captureSuccess": 0.2,
+              "trapConcealment": 0.125,
+              "speed": 0.6,
+              "trapResourceEfficiency": 0.075
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "captureSuccess": 0.2,
+              "trapConcealment": 0.125,
+              "speed": 0.1,
+              "trapResourceEfficiency": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

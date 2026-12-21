@@ -261,12 +261,16 @@ function updateActionButtons() {
       const stack = ({ item, quantity }) => quantity + ' × ' + SemitaeContent.get('item', item).name +
         ' (owned ' + (character.inventory[item] ?? 0).toLocaleString() + ')';
       const required = action.inputs ? 'Requires ' + action.inputs.map(stack).join(' + ') + ' → ' : '';
-      let line = required + (action.successChance === undefined ? 'Produces ' : 'On success · ') + stack(action.output);
+      let line = required + (action.successChance === undefined ? 'Produces ' : 'On success · ') + action.products.map(stack).join(" + ");
       if (action.inputs) {
         const cycles = materialLimit(character, action.inputs);
-        const units = cycles * action.output.quantity;
-        line += ' · Maximum from materials: ' + units.toLocaleString() + (units === 1 ? ' unit' : ' units') +
-          ' (' + cycles.toLocaleString() + (cycles === 1 ? ' cycle)' : ' cycles)');
+        if (action.products.length > 1) {
+          line += ' · Maximum cycles from materials: ' + cycles.toLocaleString();
+        } else {
+          const units = cycles * action.output.quantity;
+          line += ' · Maximum from materials: ' + units.toLocaleString() + (units === 1 ? ' unit' : ' units') +
+            ' (' + cycles.toLocaleString() + (cycles === 1 ? ' cycle)' : ' cycles)');
+        }
       }
       if (recipe.textContent !== line) recipe.textContent = line;
     }
@@ -478,7 +482,8 @@ function selectionControls(action, choices) {
     return `<label>${label}<select data-practice="${field}">${entries.join('')}</select></label>`;
   }
   if (action.output || s.id === 'enchanting') {
-    const label = action.output ? 'Product' : 'Practice';
+    const label = action.wildlife ? 'Target' : ['skinning','butchering'].includes(s.id) ?
+      'Carcass source' : action.output ? 'Product' : 'Practice';
     return '<div class="practice-controls">' + select(label, 'subject', choices) + '</div>';
   }
   const focuses = choices.filter(o => o.selection.subject === s.subject);

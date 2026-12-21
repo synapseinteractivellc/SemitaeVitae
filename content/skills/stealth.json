@@ -48,6 +48,36 @@
             "effectId": "speed",
             "activityId": "silentMovement",
             "rate": 1
+          },
+          {
+            "effectId": "visualConcealment",
+            "activityId": "huntWildRabbit",
+            "rate": 0.5
+          },
+          {
+            "effectId": "visualConcealment",
+            "activityId": "huntPheasant",
+            "rate": 0.5
+          },
+          {
+            "effectId": "visualConcealment",
+            "activityId": "huntDeer",
+            "rate": 0.5
+          },
+          {
+            "effectId": "auditoryConcealment",
+            "activityId": "huntWildRabbit",
+            "rate": 0.5
+          },
+          {
+            "effectId": "auditoryConcealment",
+            "activityId": "huntPheasant",
+            "rate": 0.5
+          },
+          {
+            "effectId": "auditoryConcealment",
+            "activityId": "huntDeer",
+            "rate": 0.5
           }
         ],
         "allocation": {

@@ -46,10 +46,12 @@ export function reference(files) {
   section('Skill effects and contexts', ['Skill', 'Declared effects', 'Effect → activity × rate'],
     list('skill').map(s => [link(s), ids(s.data.effects), s.data.contexts.map(c =>
       code(c.effectId) + ' → ' + code(c.activityId) + ' × ' + c.rate).join(', ') || '—']));
+  section('Wildlife', ['ID', 'Species', 'Methods', 'Carcass', 'Notes'], list('wildlife').map(w =>
+    [link(w), escape(w.name), w.data.methods.join(', ') || 'Unavailable', w.data.carcass ?? '—', escape(w.data.description)]));
   section('Items', ['ID', 'Name', 'Classification', 'Rarity', 'Examination properties'], list('item').map(i => [link(i), escape(i.name), i.data.classification ?? '—', i.data.rarity ?? '—', i.data.properties?.map(escape).join(' · ') ?? '—']));
   const stack = value => value ? value.quantity + ' × ' + code(value.item) : '—';
   section('Production', ['Activity', 'Required per cycle', 'Output on success', 'Base chance'],
-    list('activity').filter(a => a.data.output).map(a => [link(a), a.data.inputs?.map(stack).join(' + ') ?? '—', stack(a.data.output), Math.round((a.data.successChance ?? 1) * 100) + '%']));
+    list('activity').filter(a => a.data.output).map(a => [link(a), a.data.inputs?.map(stack).join(' + ') ?? '—', [a.data.output, ...(a.data.additionalOutputs ?? [])].map(stack).join(" + "), Math.round((a.data.successChance ?? 1) * 100) + '%']));
   section('Practice selections', ['Activity', 'Subject', 'Focus', 'Configuration', 'Learning rules by skill'],
     list('activity').filter(a => a.data.selection).map(a => {
       const s = a.data.selection;

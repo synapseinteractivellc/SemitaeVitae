@@ -11,7 +11,7 @@ function world(files) {
     source('js/content/world.js'), 'WORLD'].join('\n'));
 }
 
-test('Gwendon contains The Village Artisan sites and canonical offerings', () => {
+test('Gwendon contains Into the Wilds sites and canonical offerings', () => {
   const files = readSources(projectFile('content'));
   const w = world(files);
   assert.equal(w.location('gwendon').data.parent, null);
@@ -49,9 +49,10 @@ test('Gwendon contains The Village Artisan sites and canonical offerings', () =>
   assert.equal(w.offering('templeMeditation').locationId,'temple');
   const additions = {
     farmlands: 'harvestWheat harvestVegetables harvestFiberCrops tendFields millWheat',
-    tannery: 'skinAnimal tanHide craftLeatherGloves craftLeatherBoots craftLeatherArmor',
+    huntingGrounds: 'searchAnimalTracks examineAnimalTracks followAnimalTrails huntWildRabbit huntPheasant huntDeer trapWildRabbit trapPheasant',
+    tannery: 'skinWildRabbit skinDeer skinAnimal tanHide craftLeatherGloves craftLeatherBoots craftLeatherArmor',
     tailorsWorkshop: 'spinThread weaveCloth sewClothShirt sewClothTrousers craftPaddedArmor',
-    tavern: 'butcherAnimal bakeBread cookFish roastMeat cookVegetableStew makeBerryPreserve cookHeartyStew',
+    tavern: 'butcherWildRabbit butcherPheasant butcherDeer butcherAnimal bakeBread cookFish roastMeat cookVegetableStew makeBerryPreserve cookHeartyStew',
     herbalist: 'prepareMinorHealingSalve prepareMinorStaminaPotion prepareMinorManaPotion prepareMinorFocusPotion',
     ironMine: 'mineCopperOre searchGemstones',
     blacksmith: 'smeltCopperOre',
@@ -64,7 +65,7 @@ test('Gwendon contains The Village Artisan sites and canonical offerings', () =>
     assert.equal(w.offering(id).locationId, locationId);
     assert.equal(w.offering(id).id, id);
   }
-  assert.equal(compile(files).filter(r => r.type === 'skill').length, 50);
+  assert.equal(compile(files).filter(r => r.type === 'skill').length, 53);
 });
 
 test('local contributions replace both channels independently and never mutate shared defaults', () => {
@@ -73,7 +74,7 @@ test('local contributions replace both channels independently and never mutate s
   assert.ok(Object.isFrozen(local) && Object.isFrozen(local.discovery));
   assert.deepEqual({ ...local.discovery }, { footwork: 3 });
   assert.deepEqual({ ...local.experience }, { running: 7 });
-  assert.equal(Object.keys(w.activities).length, 128);
+  assert.equal(Object.keys(w.activities).length, 141);
   for (const a of [w.activities.running, w.offering('running'), w.offering('annexDefault')]) {
     assert.deepEqual([a.duration, a.staminaCost, a.discovery.running, a.experience.running], [120, 4, 10, 10]);
   }
