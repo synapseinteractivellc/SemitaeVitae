@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "basicSpearmanship",
+      "status": "active",
+      "name": "Basic Spearmanship",
+      "data": {
+        "order": 220,
+        "description": "Control reach and direction with a spear.",
+        "classification": {
+          "primary": "martial",
+          "secondary": [
+            "physical"
+          ]
+        },
+        "tags": [
+          "spear",
+          "melee",
+          "offense",
+          "defense",
+          "positioning",
+          "weaponHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Agility",
+            "Control"
+          ],
+          "secondary": [
+            "Strength",
+            "Reaction"
+          ],
+          "tertiary": [
+            "Perception",
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "attackPower",
+          "accuracy",
+          "defense",
+          "attackSpeed"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "attackPower": 0.225,
+            "accuracy": 0.35,
+            "defense": 0.275,
+            "attackSpeed": 0.15
+          },
+          "original": {
+            "attackPower": 0.225,
+            "accuracy": 0.35,
+            "defense": 0.275,
+            "attackSpeed": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "power",
+            "name": "Power",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.6125,
+              "accuracy": 0.175,
+              "defense": 0.1375,
+              "attackSpeed": 0.075
+            }
+          },
+          {
+            "id": "precision",
+            "name": "Precision",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.1125,
+              "accuracy": 0.675,
+              "defense": 0.1375,
+              "attackSpeed": 0.075
+            }
+          },
+          {
+            "id": "defense",
+            "name": "Defense",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.1125,
+              "accuracy": 0.175,
+              "defense": 0.6375,
+              "attackSpeed": 0.075
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.1125,
+              "accuracy": 0.175,
+              "defense": 0.1375,
+              "attackSpeed": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

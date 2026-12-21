@@ -51,6 +51,21 @@ function finishProduction(c, { id, inputs, output, successChance }, random) {
   c.inventory = next;
 }
 
+// Resolve each channel independently of availability, success and other skills.
+function canLearn(c, action, id) {
+  const rule = action?.learning?.[id];
+  return !rule || evaluateRequirement(c, rule, c.skills.find(s => s?.id === id));
+}
+
+function learningNotice(c, action) {
+  const missing = Object.keys(action.learning ?? {}).filter(id => !canLearn(c, action, id));
+  if (!missing.length) return '';
+  const names = missing.map(id => SKILLS[id].name).join(', ');
+  const other = Object.keys({ ...action.experience, ...action.discovery }).some(id => !missing.includes(id));
+  return 'You can practise, but cannot yet develop ' + names + ' through this exercise.' +
+    (other ? ' Other skills can still develop.' : '');
+}
+
 function canPerformAction(c, action) {
   return offeringAvailable(c, action) && !productionBlock(c, action) && c.resources.Stamina + RESOURCE_EPSILON >=
     actionProfile(c, action.id, action.offeringId).staminaCost;
@@ -67,8 +82,10 @@ function startAction(c, id, offeringId = id) {
   if (!canPerformAction(c, action)) return false;
   stopAction('Switched activity.', c);
   activeAction = makeSession(c, id, offeringId);
-  actionStatus = '';
+  if (action.selection) c.selections[action.selection.id] = id;
+  actionStatus = learningNotice(c, action);
   addSystemLog(c, `Started: ${action.name}.`);
+  if (actionStatus) addSystemLog(c, actionStatus);
   return true;
 }
 

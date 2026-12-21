@@ -26,6 +26,8 @@ export function inventory(records) {
     relationships += (data.contributions?.length ?? 0) + (data.contexts?.length ?? 0) + Number(!!data.parent);
     for (const o of data.offerings ?? []) relationships += 1 + (o.overrides?.contributions?.length ?? 0);
     root(data.requirement);
+    for (const c of data.contributions ?? []) root(c.learning);
+    for (const o of data.offerings ?? []) for (const c of o.overrides?.contributions ?? []) root(c.learning);
     for (const item of Object.values(data.insights ?? {}).flat()) {
       root(item.rule);
       root(item.hintRule);

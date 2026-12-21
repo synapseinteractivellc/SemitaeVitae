@@ -16,6 +16,7 @@ try {
   await page.press('#name', 'Enter');
   await page.click('[data-speed="0"]');
   await page.click('[data-location="trainingYard"]');
+  await page.click('[data-location="exerciseYard"]');
   await page.click('[data-offering="running"]');
   await page.evaluate(() => {
     advanceSimulation(character, 120);

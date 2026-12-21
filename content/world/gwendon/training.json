@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "martialYard",
+      "status": "active",
+      "name": "Martial Yard",
+      "data": {
+        "description": "Practise melee forms, shield handling and footwork. Training equipment is provided.",
+        "parent": { "type": "location", "id": "trainingYard" },
+        "available": true,
+        "order": 10,
+        "offerings": [
+          {
+            "id": "swordPractice",
+            "activity": { "type": "activity", "id": "swordPractice" }
+          },
+          {
+            "id": "unarmedPractice",
+            "activity": { "type": "activity", "id": "unarmedPractice" }
+          },
+          {
+            "id": "spearPractice",
+            "activity": { "type": "activity", "id": "spearPractice" }
+          },
+          {
+            "id": "axePractice",
+            "activity": { "type": "activity", "id": "axePractice" }
+          },
+          {
+            "id": "daggerPractice",
+            "activity": { "type": "activity", "id": "daggerPractice" }
+          },
+          {
+            "id": "shieldPractice",
+            "activity": { "type": "activity", "id": "shieldPractice" }
+          },
+          {
+            "id": "staffPractice",
+            "activity": { "type": "activity", "id": "staffPractice" }
+          },
+          {
+            "id": "defensiveForms",
+            "activity": { "type": "activity", "id": "defensiveForms" }
+          },
+          {
+            "id": "combinedWeaponDrill",
+            "activity": { "type": "activity", "id": "combinedWeaponDrill" }
+          },
+          {
+            "id": "thrustingDrills",
+            "activity": { "type": "activity", "id": "thrustingDrills" }
+          },
+          {
+            "id": "rapidStrikes",
+            "activity": { "type": "activity", "id": "rapidStrikes" }
+          },
+          {
+            "id": "practiceFootwork",
+            "activity": { "type": "activity", "id": "practiceFootwork" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "archeryRange",
+      "status": "active",
+      "name": "Archery Range",
+      "data": {
+        "description": "Choose a bow or throwing weapons. Targets and ammunition are provided.",
+        "parent": { "type": "location", "id": "trainingYard" },
+        "available": true,
+        "order": 20,
+        "offerings": [
+          {
+            "id": "bowPractice",
+            "activity": { "type": "activity", "id": "bowPractice" }
+          },
+          {
+            "id": "throwingPractice",
+            "activity": { "type": "activity", "id": "throwingPractice" }
+          },
+          {
+            "id": "precisionShooting",
+            "activity": { "type": "activity", "id": "precisionShooting" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "exerciseYard",
+      "status": "active",
+      "name": "Exercise Yard",
+      "data": {
+        "description": "Train strength, mobility, endurance and breath control.",
+        "parent": { "type": "location", "id": "trainingYard" },
+        "available": true,
+        "order": 30,
+        "offerings": [
+          {
+            "id": "running",
+            "activity": { "type": "activity", "id": "running" }
+          },
+          {
+            "id": "liftWeights",
+            "activity": { "type": "activity", "id": "liftWeights" }
+          },
+          {
+            "id": "physicalExercise",
+            "activity": { "type": "activity", "id": "physicalExercise" }
+          },
+          {
+            "id": "stretching",
+            "activity": { "type": "activity", "id": "stretching" }
+          },
+          {
+            "id": "sprintDrills",
+            "activity": { "type": "activity", "id": "sprintDrills" }
+          },
+          {
+            "id": "controlledBreathing",
+            "activity": { "type": "activity", "id": "controlledBreathing" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "obstacleCourse",
+      "status": "active",
+      "name": "Obstacle Course",
+      "data": {
+        "description": "Practise a single movement or put six skills to work on the course.",
+        "parent": { "type": "location", "id": "trainingYard" },
+        "available": true,
+        "order": 40,
+        "offerings": [
+          {
+            "id": "climbTrainingWall",
+            "activity": { "type": "activity", "id": "climbTrainingWall" }
+          },
+          {
+            "id": "practiceJumps",
+            "activity": { "type": "activity", "id": "practiceJumps" }
+          },
+          {
+            "id": "practiceBalance",
+            "activity": { "type": "activity", "id": "practiceBalance" }
+          },
+          {
+            "id": "completeObstacleCourse",
+            "activity": { "type": "activity", "id": "completeObstacleCourse" }
+          }
+        ]
+      }
+    }
+  ]
+}

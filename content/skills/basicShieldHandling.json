@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "basicShieldHandling",
+      "status": "active",
+      "name": "Basic Shield Handling",
+      "data": {
+        "order": 260,
+        "description": "Position a shield and brace behind it.",
+        "classification": {
+          "primary": "martial",
+          "secondary": [
+            "physical"
+          ]
+        },
+        "tags": [
+          "shield",
+          "melee",
+          "defense",
+          "stability",
+          "positioning",
+          "equipmentHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Strength",
+            "Reaction"
+          ],
+          "secondary": [
+            "Control",
+            "Endurance"
+          ],
+          "tertiary": [
+            "Perception",
+            "Agility"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "blockingExecution",
+          "damageMitigation",
+          "efficiency",
+          "shieldBash"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "shieldPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "combinedWeaponDrill",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "blockingExecution": 0.45,
+            "damageMitigation": 0.35,
+            "efficiency": 0.2,
+            "shieldBash": 0
+          },
+          "original": {
+            "blockingExecution": 0.45,
+            "damageMitigation": 0.35,
+            "efficiency": 0.2,
+            "shieldBash": 0
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "interception",
+            "name": "Interception",
+            "exceptional": false,
+            "weights": {
+              "blockingExecution": 0.725,
+              "damageMitigation": 0.175,
+              "efficiency": 0.1,
+              "shieldBash": 0
+            }
+          },
+          {
+            "id": "mitigation",
+            "name": "Mitigation",
+            "exceptional": false,
+            "weights": {
+              "blockingExecution": 0.225,
+              "damageMitigation": 0.675,
+              "efficiency": 0.1,
+              "shieldBash": 0
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "blockingExecution": 0.225,
+              "damageMitigation": 0.175,
+              "efficiency": 0.6,
+              "shieldBash": 0
+            }
+          },
+          {
+            "id": "shieldBash",
+            "name": "Shield Bash",
+            "exceptional": false,
+            "weights": {
+              "blockingExecution": 0.3,
+              "damageMitigation": 0.25,
+              "efficiency": 0.15,
+              "shieldBash": 0.3
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

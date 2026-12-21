@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "jumping",
+      "status": "active",
+      "name": "Jumping",
+      "data": {
+        "order": 330,
+        "description": "Coordinate takeoff and landing.",
+        "classification": {
+          "primary": "physical"
+        },
+        "tags": [
+          "jumping",
+          "mobility",
+          "power",
+          "coordination",
+          "traversal"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Strength",
+            "Agility"
+          ],
+          "secondary": [
+            "Control"
+          ],
+          "tertiary": [
+            "Reaction"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "jumpHeight",
+          "jumpDistance",
+          "landingControl",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "practiceJumps",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "jumpHeight": 0.3,
+            "jumpDistance": 0.3,
+            "landingControl": 0.25,
+            "efficiency": 0.15
+          },
+          "original": {
+            "jumpHeight": 0.3,
+            "jumpDistance": 0.3,
+            "landingControl": 0.25,
+            "efficiency": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "height",
+            "name": "Height",
+            "exceptional": false,
+            "weights": {
+              "jumpHeight": 0.65,
+              "jumpDistance": 0.15,
+              "landingControl": 0.125,
+              "efficiency": 0.075
+            }
+          },
+          {
+            "id": "distance",
+            "name": "Distance",
+            "exceptional": false,
+            "weights": {
+              "jumpHeight": 0.15,
+              "jumpDistance": 0.65,
+              "landingControl": 0.125,
+              "efficiency": 0.075
+            }
+          },
+          {
+            "id": "landing",
+            "name": "Landing",
+            "exceptional": false,
+            "weights": {
+              "jumpHeight": 0.15,
+              "jumpDistance": 0.15,
+              "landingControl": 0.625,
+              "efficiency": 0.075
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "jumpHeight": 0.15,
+              "jumpDistance": 0.15,
+              "landingControl": 0.125,
+              "efficiency": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

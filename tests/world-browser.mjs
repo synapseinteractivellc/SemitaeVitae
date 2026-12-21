@@ -29,7 +29,9 @@ try {
     const annex = '[data-location="exampleAnnex"]';
     assert.equal(await page.locator(annex).count(), moved ? 0 : 1);
     await page.click('[data-location="trainingYard"]');
+    await page.click('[data-location="exerciseYard"]');
     assert.equal(await page.textContent('[data-action-cost="running"]'), '4.00 SP');
+    await page.click('#back');
     if (!moved) await page.click('#back');
     await page.click(annex);
     assert.equal(await heading(), moved ? 'New <Annex> & Field' : 'Practice Annex');

@@ -145,7 +145,7 @@ test('source-aware diagnostics explain failed and passing branches with actual v
   assert.equal(local.experience.running, 7);
   assert.equal(local.discovery.footwork, 3);
   const classification = inspectContent(prod, 'classification', 'martial');
-  assert.ok(classification.primary.some(item => item.key === 'skill:footwork' && item.file === 'skills/footwork.json'));
+  assert.ok(classification.secondary.some(item => item.key === 'skill:footwork' && item.file === 'skills/footwork.json'));
   assert.equal(inspectContent(prod, 'location', 'gwendon').parent, null);
   assert.throws(() => inspectContent(prod, 'location', 'ghost'), /location:ghost.*release.json/);
   assert.throws(() => inspectContent(sampleWorld(p => { p.data.offerings[0].activity.id = 'ghost'; }), 'location', 'exampleAnnex'),

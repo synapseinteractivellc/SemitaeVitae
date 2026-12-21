@@ -12,7 +12,9 @@ function contributionRates(contributions) {
   const rates = field => Object.freeze(Object.fromEntries(contributions
     .filter(entry => entry[field] > 0)
     .map(entry => [entry.skill.id, entry[field]])));
-  return { discovery: rates('discovery'), experience: rates('experience') };
+  const learning = Object.freeze(Object.fromEntries(contributions.filter(e => e.learning)
+    .map(e => [e.skill.id, e.learning])));
+  return { discovery: rates('discovery'), experience: rates('experience'), learning };
 }
 
 function indexWorld(catalog) {
@@ -30,7 +32,7 @@ function indexWorld(catalog) {
       skillActivities.add(skill.id, catalog.get('activity', id));
     }
     activities[id] = Object.freeze({
-      id, name, inputs: data.inputs, output: data.output, successChance: data.successChance,
+      id, name, selection: data.selection, inputs: data.inputs, output: data.output, successChance: data.successChance,
       description: data.description, duration: data.durationSeconds,
       staminaCost: data.staminaCost, exertion: data.exertion, fatigueTag: data.fatigueTag,
       familiarityFloor: data.familiarityFloor, requirement: data.requirement,

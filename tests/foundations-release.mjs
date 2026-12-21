@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const original = (revision, path) => execFileSync('git', ['show', revision + ':' + path], { cwd: root, encoding: 'utf8' });
 const growth = path => original('9583000', path);
-const label = 'v0.0.6.2.2 — The Living Woodland';
+const label = 'v0.0.6.2.3 — Body and Blade';
 
 function arithmetic(load) {
   const scripts = [...load('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
@@ -130,14 +130,23 @@ async function play(dir, assets) {
       assert.equal(await page.locator('[data-location]:disabled').count(), 2);
       await layout('village');
       await page.click('[data-location="trainingYard"]');
+      assert.equal(await page.locator('.tiles [data-location]:enabled').count(), 4);
+      await page.click('[data-location="martialYard"]');
+      assert.equal(await page.locator('[data-practice="subject"] option').count(), 8);
+      await layout('martial yard');
       await page.click('[data-offering="swordPractice"]');
       await page.evaluate(() => { advanceSimulation(character, 600); renderSkillNotification(); });
       assert.equal(await page.innerText('#discovered-skill-name'), 'Basic Swordsmanship');
       await page.click('#accept-skill');
       await page.evaluate(() => { advanceSimulation(character, 15); });
+      await page.selectOption('[data-practice="subject"]',{label:'Spear'});
+      await page.selectOption('[data-practice="focus"]',{label:'Thrusting Drills'});
+      assert.match(await page.innerText('[data-learning]'), /level 10.*unmet/);
+      assert.equal(await page.innerText('[data-action-cost="thrustingDrills"]'),'6.00 SP');
       await page.click('#save');
       await page.reload();
-      assert.equal(await page.innerText('#content h1'), 'Training Yard');
+      assert.equal(await page.innerText('#content h1'), 'Martial Yard');
+      assert.equal(await page.inputValue('[data-practice="focus"]'),'thrustingDrills');
       assert.deepEqual(await page.evaluate(() => [
         localStorage.getItem('semitae-vitae.growth.v1'),
         JSON.parse(localStorage.getItem('semitae-vitae.foundations.v2')).schema,
@@ -201,6 +210,32 @@ async function play(dir, assets) {
       await page.click('#back');
       await page.click('[data-location="woodlands"]');
       await layout('woodlands');
+      await page.click('#back');
+      await page.click('[data-location="trainingYard"]');
+      await page.click('[data-location="martialYard"]');
+      await page.click('[data-offering="thrustingDrills"]');
+      assert.match(await page.innerText('#action-status'), /Basic Spearmanship/);
+      await page.selectOption('[data-practice="subject"]',{label:'Sword and Shield'});
+      assert.equal(await page.inputValue('[data-practice="focus"]'),'combinedWeaponDrill');
+      assert.equal(await page.locator('[data-practice="focus"] option').count(),1);
+      await layout('combined drill');
+      await page.click('#back');
+      await page.click('[data-location="archeryRange"]');
+      await page.selectOption('[data-practice="focus"]',{label:'Precision Shooting'});
+      await page.click('#save');
+      await page.reload();
+      assert.equal(await page.inputValue('[data-practice="focus"]'),'precisionShooting');
+      assert.equal(await page.evaluate(()=>activeAction.id),'thrustingDrills');
+      await page.selectOption('[data-practice="subject"]',{label:'Throwing Weapons'});
+      assert.equal(await page.locator('[data-practice="focus"] option').count(),1);
+      await layout('archery');
+      await page.click('#back');
+      await page.click('[data-location="exerciseYard"]');
+      assert.equal(await page.locator('[data-action]').count(),6);
+      await page.click('#back');
+      await page.click('[data-location="obstacleCourse"]');
+      assert.equal(await page.locator('[data-action]').count(),4);
+      await layout('course');
       assert.deepEqual(errors, []);
       console.log('Staged play and save checks passed at width', width);
       await page.close();
@@ -210,8 +245,8 @@ async function play(dir, assets) {
 
 compareGrowth();
 const records = compile(readSources(join(root, 'content')));
-assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [21,27,15,17]);
-assert.equal(records.length, 275);
+assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [34,56,19,24]);
+assert.equal(records.length, 347);
 assert.equal(read(bundle), approved);
 assert.equal(read('tests/growth-baseline.json').replaceAll('\r',''), original('b8b4b5b','tests/growth-baseline.json').replaceAll('\r',''));
 const parent = join(root, 'tests');

@@ -11,7 +11,10 @@
         "order": 30,
         "description": "The ability to maintain balance, positioning and control while moving.",
         "classification": {
-          "primary": "martial"
+          "primary": "physical",
+          "secondary": [
+            "martial"
+          ]
         },
         "tags": [
           "martial",

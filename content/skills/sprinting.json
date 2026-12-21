@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "sprinting",
+      "status": "active",
+      "name": "Sprinting",
+      "data": {
+        "order": 300,
+        "description": "Build speed over a short distance.",
+        "classification": {
+          "primary": "physical"
+        },
+        "tags": [
+          "sprinting",
+          "mobility",
+          "speed",
+          "acceleration",
+          "exertion"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Strength",
+            "Agility"
+          ],
+          "secondary": [
+            "Endurance"
+          ],
+          "tertiary": [
+            "Reaction",
+            "Control"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "acceleration",
+          "maximumSpeed",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "sprintDrills",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "acceleration": 0.35,
+            "maximumSpeed": 0.4,
+            "efficiency": 0.25
+          },
+          "original": {
+            "acceleration": 0.35,
+            "maximumSpeed": 0.4,
+            "efficiency": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "acceleration",
+            "name": "Acceleration",
+            "exceptional": false,
+            "weights": {
+              "acceleration": 0.675,
+              "maximumSpeed": 0.2,
+              "efficiency": 0.125
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "acceleration": 0.175,
+              "maximumSpeed": 0.7,
+              "efficiency": 0.125
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "acceleration": 0.175,
+              "maximumSpeed": 0.2,
+              "efficiency": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ const SAVE_KEY = 'semitae-vitae.foundations.v2';
 const SAVE_SCHEMA = 2;
 const PREVIOUS_SAVE_KEY = 'semitae-vitae.growth.v1';
 const CHARACTER_FIELDS = [
-  'inventory', 'name', 'age', 'race', 'raceTier', 'raceLevel', 'class', 'locationId',
+  'selections', 'inventory', 'name', 'age', 'race', 'raceTier', 'raceLevel', 'class', 'locationId',
   'attributes', 'attributeSources', 'resources', 'freePoints', 'skills',
   'discoveryProgress', 'declinedSkills', 'pendingDiscoveries', 'pendingRefinements',
   'discoveredRefinements', 'elapsedWorldTime', 'timeBank', 'manualPause', 'devView',
@@ -231,6 +231,7 @@ function validateDevelopment(c, archive) {
 
 function validateCharacter(c) {
   exactFields(c, CHARACTER_FIELDS, 'state');
+  saveMap(c.selections, 'selections', (group, id) => knownActivity(id) && ACTIONS[id].selection?.id === group);
   saveMap(c.inventory, 'inventory', (id, quantity) => !!SemitaeContent.get('item', id) && saveCount(quantity));
   requireSave(saveObject(c) && validName(c.name) && c.race === 'Human' && c.class === null &&
     c.raceTier === 'Red' && c.raceLevel === 1 && c.age === 16, 'identity');
@@ -337,6 +338,8 @@ function decodeSave(raw) {
   exactFields(presentation, ['journal', 'systemLog'], 'presentation');
   requireSave(saveCount(savedAt) && saveObject(accomplishments) && saveObject(presentation), 'sections');
   if (saveObject(state) && !Object.hasOwn(state, 'inventory')) upgradeFoundations(doc);
+  // Characters created before selectable activities have no preferences.
+  if (saveObject(state) && !Object.hasOwn(state, 'selections')) state.selections = {};
   validateCharacter(state);
   validateDevelopment(state, accomplishments);
   const { actionStatistics, skillHistory, skillEvents, firstSteps } = accomplishments;

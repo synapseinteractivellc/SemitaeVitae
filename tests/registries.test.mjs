@@ -56,11 +56,11 @@ function sample() {
   return files;
 }
 
-test('registry metadata covers the Living Woodland and active handlers', () => {
+test('registry metadata covers Body and Blade and active handlers', () => {
   harness.run(() => {
-    assert.equal(SemitaeContent.list('skill').length, 21);
-    assert.equal(SemitaeContent.list('activity').length, 27);
-    assert.equal(SemitaeContent.list('location').length, 15);
+    assert.equal(SemitaeContent.list('skill').length, 34);
+    assert.equal(SemitaeContent.list('activity').length, 56);
+    assert.equal(SemitaeContent.list('location').length, 19);
     const registered = SemitaeContent.list('qualification').map(q => q.id).sort();
     assert.deepEqual(registered, ['any', 'all', ...requirementHandlers.keys()].sort());
     for (const [id, skill] of Object.entries(SKILLS)) {

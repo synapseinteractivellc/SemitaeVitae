@@ -15,7 +15,7 @@ function createCharacter(name) {
   return {
     locationId: STARTING_LOCATION, name, age: 16, race: 'Human', raceTier: 'Red', raceLevel: 1, class: null,
     attributes: Object.fromEntries(attributeNames.map((name) => [name, 10])),
-    inventory: {},
+    inventory: {}, selections: {},
     skills: Array(10).fill(null), discoveryProgress: {}, declinedSkills: {}, pendingDiscoveries: [],
     resources: { Health: 110, Stamina: 100, Mana: 80 },
     elapsedWorldTime: 0, timeBank: 0, manualPause: false, lastSavedAt: Date.now(),

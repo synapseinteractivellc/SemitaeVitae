@@ -23,7 +23,7 @@ function measureGame() {
   const cat = SemitaeContent;
   const growth = cat.list('skill').filter(r => !r.id.startsWith('synthetic')).map(r => r.id);
   const activities = cat.list('activity').filter(r => r.id.startsWith('synthetic'));
-  const rules = cat.list('skill').flatMap(record => [...contentRequirements(record)].map(q => q.rule));
+  const rules = ['skill','activity','location'].flatMap(type => cat.list(type)).flatMap(record => [...contentRequirements(record)].map(q => q.rule));
   const metrics = {};
   for (const key of ['catalog', 'world', 'skills']) {
     metrics[key + 'Ms'] = performance.getEntriesByName(key, 'measure')[0].duration;

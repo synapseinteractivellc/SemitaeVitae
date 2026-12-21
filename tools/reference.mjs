@@ -50,6 +50,12 @@ export function reference(files) {
   const stack = value => value ? value.quantity + ' × ' + code(value.item) : '—';
   section('Production', ['Activity', 'Required per cycle', 'Output on success', 'Base chance'],
     list('activity').filter(a => a.data.output).map(a => [link(a), a.data.inputs?.map(stack).join(' + ') ?? '—', stack(a.data.output), Math.round((a.data.successChance ?? 1) * 100) + '%']));
+  section('Practice selections', ['Activity', 'Subject', 'Focus', 'Configuration', 'Learning rules by skill'],
+    list('activity').filter(a => a.data.selection).map(a => {
+      const s = a.data.selection;
+      return [escape(s.name), escape(s.subject), escape(s.focus), link(a),
+        a.data.contributions.filter(c => c.learning).map(c => code(c.skill.id) + ' ' + code(JSON.stringify(c.learning))).join(', ') || 'Open'];
+    }), 'Learning rules affect only the listed skill. All configurations may be attempted.');
   section('Activities', ['ID', 'Name', 'World seconds', 'Stamina', 'Skill discovery/XP per minute', 'Attribute effort per minute'],
     list('activity').map(a => [link(a), escape(a.name), a.data.durationSeconds, a.data.staminaCost,
       rates(a.data.contributions), a.data.attributeEffort.map(e => code(e.attribute) + ' ' + e.perMinute).join(', ') || '—']));

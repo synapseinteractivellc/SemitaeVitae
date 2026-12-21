@@ -52,7 +52,13 @@
           { "attribute": "Reaction", "perMinute": 0.6 },
           { "attribute": "Endurance", "perMinute": 0.5 },
           { "attribute": "Focus", "perMinute": 0.4 }
-        ]
+        ],
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Sword",
+          "focus": "Fundamentals"
+        }
       }
     },
     {
@@ -99,7 +105,13 @@
           { "attribute": "Agility", "perMinute": 1 },
           { "attribute": "Reaction", "perMinute": 0.8 },
           { "attribute": "Control", "perMinute": 0.5 }
-        ]
+        ],
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Unarmed",
+          "focus": "Fundamentals"
+        }
       }
     },
     {

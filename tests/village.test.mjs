@@ -5,12 +5,12 @@ import harness from './growth-harness.cjs';
 
 const scenario = (title, fn) => test(title, () => harness.run(fn));
 
-scenario('each of the 21 skills is discoverable from an open offering and fits the ordinary gates', () => {
-  const ids = 'basicSwordsmanship unarmedCombat footwork running observation meditation concentration manaSense mining smithing lifting exercise scavenge breathing balance woodcutting woodworking herbalism foraging fishing navigation'.split(' ');
+scenario('each of the 34 skills is discoverable from an open offering and fits the ordinary gates', () => {
+  const ids = 'basicSwordsmanship unarmedCombat footwork running observation meditation concentration manaSense mining smithing lifting exercise scavenge breathing balance woodcutting woodworking herbalism foraging fishing navigation basicSpearmanship basicAxemanship basicDaggerWielding basicArchery basicShieldHandling basicStaves basicThrowing flexibility sprinting climbing swimming jumping stealth'.split(' ');
   assert.deepEqual(Object.keys(SKILLS).sort(), ids.sort());
   for (const id of ids) {
     const c = fixture();
-    const action = WORLD.offeringsForSkill(id).find(a => a.discovery[id] && offeringAvailable(c, a));
+    const action = WORLD.offeringsForSkill(id).find(a => a.discovery[id] && canLearn(c,a,id) && offeringAvailable(c, a));
     assert.ok(action, id);
     processSkillDiscovery(c, action.id, 60 * Math.ceil(SKILLS[id].discoveryThreshold / action.discovery[id]), action);
     assert.ok(c.pendingDiscoveries.includes(id), id);

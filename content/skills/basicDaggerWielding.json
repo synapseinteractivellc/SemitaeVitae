@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "basicDaggerWielding",
+      "status": "active",
+      "name": "Basic Dagger Wielding",
+      "data": {
+        "order": 240,
+        "description": "Handle a dagger with speed and precision.",
+        "classification": {
+          "primary": "martial",
+          "secondary": [
+            "physical"
+          ]
+        },
+        "tags": [
+          "dagger",
+          "melee",
+          "offense",
+          "defense",
+          "precision",
+          "speed",
+          "weaponHandling",
+          "counter"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Agility",
+            "Reaction"
+          ],
+          "secondary": [
+            "Control",
+            "Perception"
+          ],
+          "tertiary": [
+            "Strength",
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "attackPower",
+          "accuracy",
+          "defense",
+          "attackSpeed"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "attackPower": 0.15,
+            "accuracy": 0.35,
+            "defense": 0.1,
+            "attackSpeed": 0.4
+          },
+          "original": {
+            "attackPower": 0.15,
+            "accuracy": 0.35,
+            "defense": 0.1,
+            "attackSpeed": 0.4
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "power",
+            "name": "Power",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.575,
+              "accuracy": 0.175,
+              "defense": 0.05,
+              "attackSpeed": 0.2
+            }
+          },
+          {
+            "id": "precision",
+            "name": "Precision",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.075,
+              "accuracy": 0.675,
+              "defense": 0.05,
+              "attackSpeed": 0.2
+            }
+          },
+          {
+            "id": "defense",
+            "name": "Defense",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.075,
+              "accuracy": 0.175,
+              "defense": 0.55,
+              "attackSpeed": 0.2
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.075,
+              "accuracy": 0.175,
+              "defense": 0.05,
+              "attackSpeed": 0.7
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

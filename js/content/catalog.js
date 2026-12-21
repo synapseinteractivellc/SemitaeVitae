@@ -78,6 +78,15 @@ function createContentCatalog(version, records) {
 
 // Paths are relative to the definition. Source file positions stay build-side.
 function* contentRequirements({ data }) {
+  function* learningRules(entries, path) {
+    for (const [i, entry] of (entries ?? []).entries()) {
+      if (entry.learning) yield { path: path + '/' + i + '/learning', rule: entry.learning };
+    }
+  }
+  yield* learningRules(data.contributions, '/data/contributions');
+  for (const [i, o] of (data.offerings ?? []).entries()) {
+    yield* learningRules(o.overrides?.contributions, '/data/offerings/' + i + '/overrides/contributions');
+  }
   if (data.requirement) yield { path: '/data/requirement', rule: data.requirement };
   for (const [level, paths] of Object.entries(data.insights ?? {})) {
     for (const [i, insight] of paths.entries()) {

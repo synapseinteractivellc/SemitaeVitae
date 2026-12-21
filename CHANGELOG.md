@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.0.6.2.3 — Body and Blade (2026-12-20)
+
+- Added seven Martial and six Physical skills, bringing Gwendon to 34 discoverable Common skills. Footwork is Physical with Martial secondary and retains its identity.
+- Expanded the Training Yard into the Martial Yard, Archery Range, Exercise Yard and Obstacle Course. Added swimming at the Riverbank and silent movement on Woodland Trails.
+- Added subject and focus selectors to Weapon Practice and Ranged Practice. Each configuration tracks its own history and familiarity. Selections persist separately from active work.
+- Opened five specialized drills to everyone. Level 10 learning rules apply independently to each primary skill. The full obstacle course develops six skills at lower individual rates.
+- Added iron spears, axes and throwing knives plus wooden bows, shields, arrows and shafts. The facilities supply training gear. Crafted equipment remains a possession.
+- Preserved older characters, items, accomplishments and interrupted work. Combat, injuries, drowning and equipment functionality remain deferred.
+
 ## v0.0.6.2.2 — The Living Woodland (2026-12-20)
 
 - Added Woodcutting, Woodworking, Herbalism, Foraging, Fishing and Navigation with ordinary refinements. Gwendon now has 21 discoverable Common skills and 27 activities.
@@ -22,7 +31,7 @@
 
 *Your choices begin to define who you become.*
 
-The Working Village and The Living Woodland are the first two playable increments. Further updates will address the remaining scope.
+Body and Blade is the third playable increment. Further updates will address the remaining scope.
 
 - Reconcile the approved catalog of 60 Common skills across 11 classifications; target approximately 30–40 discoverable skills initially.
 - Expand Gwendon toward approximately 15–20 accessible locations, with activities driven by meaningful gameplay rather than quotas.

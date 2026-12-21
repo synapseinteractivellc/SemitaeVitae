@@ -19,6 +19,13 @@
     {"id": "wildBerry", "status": "active", "name": "Wild Berry", "data": {}},
     {"id": "mushroom", "status": "active", "name": "Mushroom", "data": {}},
     {"id": "edibleRoot", "status": "active", "name": "Edible Root", "data": {}},
-    {"id": "freshwaterFish", "status": "active", "name": "Freshwater Fish", "data": {}}
+    {"id": "freshwaterFish", "status": "active", "name": "Freshwater Fish", "data": {}},
+    {"id": "ironSpear", "status": "active", "name": "Iron Spear", "data": {}},
+    {"id": "ironAxe", "status": "active", "name": "Iron Axe", "data": {}},
+    {"id": "ironThrowingKnife", "status": "active", "name": "Iron Throwing Knife", "data": {}},
+    {"id": "woodenBow", "status": "active", "name": "Wooden Bow", "data": {}},
+    {"id": "woodenShield", "status": "active", "name": "Wooden Shield", "data": {}},
+    {"id": "woodenArrow", "status": "active", "name": "Wooden Arrow", "data": {}},
+    {"id": "woodenShaft", "status": "active", "name": "Wooden Shaft", "data": {}}
   ]
 }

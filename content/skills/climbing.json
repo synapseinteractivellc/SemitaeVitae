@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "climbing",
+      "status": "active",
+      "name": "Climbing",
+      "data": {
+        "order": 310,
+        "description": "Use holds and footholds to climb efficiently.",
+        "classification": {
+          "primary": "physical",
+          "secondary": [
+            "survival"
+          ]
+        },
+        "tags": [
+          "climbing",
+          "mobility",
+          "grip",
+          "traversal",
+          "exertion"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Strength",
+            "Agility"
+          ],
+          "secondary": [
+            "Endurance",
+            "Control"
+          ],
+          "tertiary": [
+            "Perception",
+            "Willpower"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "efficiency",
+          "speed",
+          "climbingSuccess"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "climbTrainingWall",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "completeObstacleCourse",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "climbTrainingWall",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "completeObstacleCourse",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "efficiency": 0.4,
+            "speed": 0.35,
+            "climbingSuccess": 0.25
+          },
+          "original": {
+            "efficiency": 0.4,
+            "speed": 0.35,
+            "climbingSuccess": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "efficiency": 0.7,
+              "speed": 0.175,
+              "climbingSuccess": 0.125
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "efficiency": 0.2,
+              "speed": 0.675,
+              "climbingSuccess": 0.125
+            }
+          },
+          {
+            "id": "technique",
+            "name": "Technique",
+            "exceptional": false,
+            "weights": {
+              "efficiency": 0.2,
+              "speed": 0.175,
+              "climbingSuccess": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

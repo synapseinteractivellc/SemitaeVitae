@@ -152,6 +152,13 @@ export function checkRegistries(records, fail, resolveRecord) {
 
     data.tags?.forEach((tag, i) => lookup('tag', tag, 'tags/' + i));
     if (data.requirement) checkRule(data.requirement, 'requirement', lookup, reject);
+    function validateLearning(entries, path) {
+      entries?.forEach(({ learning }, i) => {
+        if (learning) checkRule(learning, path + '/' + i + '/learning', lookup, reject);
+      });
+    }
+    validateLearning(data.contributions, 'contributions');
+    data.offerings?.forEach((o,i) => validateLearning(o.overrides?.contributions, 'offerings/' + i + '/overrides/contributions'));
     if (type !== 'skill') continue;
     if (data.classification) {
       const { primary, secondary } = data.classification;

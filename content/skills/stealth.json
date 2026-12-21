@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "stealth",
+      "status": "active",
+      "name": "Stealth",
+      "data": {
+        "order": 340,
+        "description": "Move quietly and choose cover.",
+        "classification": {
+          "primary": "physical",
+          "secondary": [
+            "survival"
+          ]
+        },
+        "tags": [
+          "concealment",
+          "mobility",
+          "visual",
+          "auditory",
+          "positioning"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Agility",
+            "Control"
+          ],
+          "secondary": [
+            "Perception",
+            "Focus"
+          ],
+          "tertiary": [
+            "Wisdom"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "visualConcealment",
+          "auditoryConcealment",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "silentMovement",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "visualConcealment": 0.4,
+            "auditoryConcealment": 0.4,
+            "speed": 0.2
+          },
+          "original": {
+            "visualConcealment": 0.4,
+            "auditoryConcealment": 0.4,
+            "speed": 0.2
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "concealment",
+            "name": "Concealment",
+            "exceptional": false,
+            "weights": {
+              "visualConcealment": 0.7,
+              "auditoryConcealment": 0.2,
+              "speed": 0.1
+            }
+          },
+          {
+            "id": "silence",
+            "name": "Silence",
+            "exceptional": false,
+            "weights": {
+              "visualConcealment": 0.2,
+              "auditoryConcealment": 0.7,
+              "speed": 0.1
+            }
+          },
+          {
+            "id": "mobility",
+            "name": "Mobility",
+            "exceptional": false,
+            "weights": {
+              "visualConcealment": 0.2,
+              "auditoryConcealment": 0.2,
+              "speed": 0.6
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

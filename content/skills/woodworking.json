@@ -72,6 +72,46 @@
             "effectId": "efficiency",
             "activityId": "carveWoodenStaff",
             "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftWoodenBow",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "craftWoodenBow",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftWoodenShield",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "craftWoodenShield",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftWoodenArrows",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "craftWoodenArrows",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftWoodenShaft",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "craftWoodenShaft",
+            "rate": 1
           }
         ],
         "allocation": {

@@ -154,6 +154,146 @@
             "effectId": "recovery",
             "activityId": "sawLogs",
             "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "spearPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "spearPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "axePractice",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "axePractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "shieldPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "shieldPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "staffPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "staffPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "bowPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "bowPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "combinedWeaponDrill",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "combinedWeaponDrill",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "rapidStrikes",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "rapidStrikes",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "practiceFootwork",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "practiceFootwork",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "stretching",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "stretching",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "sprintDrills",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "sprintDrills",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "controlledBreathing",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "controlledBreathing",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "climbTrainingWall",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "climbTrainingWall",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "completeObstacleCourse",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "completeObstacleCourse",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "swimLaps",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "swimLaps",
+            "rate": 1
           }
         ],
         "allocation": {

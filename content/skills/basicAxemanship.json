@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "basicAxemanship",
+      "status": "active",
+      "name": "Basic Axemanship",
+      "data": {
+        "order": 230,
+        "description": "Direct the weight of an axe through a controlled swing.",
+        "classification": {
+          "primary": "martial",
+          "secondary": [
+            "physical"
+          ]
+        },
+        "tags": [
+          "axe",
+          "melee",
+          "offense",
+          "defense",
+          "power",
+          "weaponHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Strength",
+            "Agility"
+          ],
+          "secondary": [
+            "Control",
+            "Reaction"
+          ],
+          "tertiary": [
+            "Endurance"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "attackPower",
+          "accuracy",
+          "defense",
+          "attackSpeed"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "attackPower": 0.45,
+            "accuracy": 0.2,
+            "defense": 0.15,
+            "attackSpeed": 0.2
+          },
+          "original": {
+            "attackPower": 0.45,
+            "accuracy": 0.2,
+            "defense": 0.15,
+            "attackSpeed": 0.2
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "power",
+            "name": "Power",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.725,
+              "accuracy": 0.1,
+              "defense": 0.075,
+              "attackSpeed": 0.1
+            }
+          },
+          {
+            "id": "precision",
+            "name": "Precision",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.225,
+              "accuracy": 0.6,
+              "defense": 0.075,
+              "attackSpeed": 0.1
+            }
+          },
+          {
+            "id": "defense",
+            "name": "Defense",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.225,
+              "accuracy": 0.1,
+              "defense": 0.575,
+              "attackSpeed": 0.1
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.225,
+              "accuracy": 0.1,
+              "defense": 0.075,
+              "attackSpeed": 0.6
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

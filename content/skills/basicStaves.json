@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "basicStaves",
+      "status": "active",
+      "name": "Basic Staves",
+      "data": {
+        "order": 270,
+        "description": "Coordinate both ends of a staff.",
+        "classification": {
+          "primary": "martial",
+          "secondary": [
+            "physical"
+          ]
+        },
+        "tags": [
+          "staff",
+          "melee",
+          "offense",
+          "defense",
+          "coordination",
+          "weaponHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Agility",
+            "Control"
+          ],
+          "secondary": [
+            "Strength",
+            "Reaction"
+          ],
+          "tertiary": [
+            "Perception"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "attackPower",
+          "accuracy",
+          "defense",
+          "attackSpeed"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "attackPower": 0.2,
+            "accuracy": 0.2,
+            "defense": 0.35,
+            "attackSpeed": 0.25
+          },
+          "original": {
+            "attackPower": 0.2,
+            "accuracy": 0.2,
+            "defense": 0.35,
+            "attackSpeed": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "power",
+            "name": "Power",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.6,
+              "accuracy": 0.1,
+              "defense": 0.175,
+              "attackSpeed": 0.125
+            }
+          },
+          {
+            "id": "precision",
+            "name": "Precision",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.1,
+              "accuracy": 0.6,
+              "defense": 0.175,
+              "attackSpeed": 0.125
+            }
+          },
+          {
+            "id": "defense",
+            "name": "Defense",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.1,
+              "accuracy": 0.1,
+              "defense": 0.675,
+              "attackSpeed": 0.125
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.1,
+              "accuracy": 0.1,
+              "defense": 0.175,
+              "attackSpeed": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

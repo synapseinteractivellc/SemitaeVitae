@@ -11,28 +11,38 @@ function world(files) {
     source('js/content/world.js'), 'WORLD'].join('\n'));
 }
 
-test('Gwendon contains the Living Woodland sites and canonical offerings', () => {
+test('Gwendon contains Body and Blade sites and canonical offerings', () => {
   const files = readSources(projectFile('content'));
   const w = world(files);
   assert.equal(w.location('gwendon').data.parent, null);
   assert.equal(w.children('gwendon').length, 14);
   assert.ok(!w.location('exampleAnnex'));
-  const sites = { swordPractice: 'trainingYard', unarmedPractice: 'trainingYard',
-    running: 'trainingYard', gatherBranches: 'woodlands', meditation: 'yourHome', resting: 'yourHome',
+  const sites = { swordPractice: 'martialYard', unarmedPractice: 'martialYard',
+    running: 'exerciseYard', gatherBranches: 'woodlands', meditation: 'yourHome', resting: 'yourHome',
     mineIronOre: 'ironMine', breakStone: 'ironMine', carryMaterials: 'ironMine',
     smeltIronOre: 'blacksmith', forgeIronNails: 'blacksmith', forgeIronDagger: 'blacksmith',
-    forgeIronSword: 'blacksmith', liftWeights: 'trainingYard', physicalExercise: 'trainingYard',
+    forgeIronSword: 'blacksmith', liftWeights: 'exerciseYard', physicalExercise: 'exerciseYard',
     fellTree: 'loggingGrounds', collectDeadwood: 'woodlands', sawLogs: 'carpentersWorkshop',
     carveToolHandle: 'carpentersWorkshop', carveWoodenStaff: 'carpentersWorkshop',
     gatherMedicinalHerbs: 'woodlandTrails', prepareMedicinalHerbs: 'herbalist',
     gatherWildBerries: 'woodlands', gatherMushrooms: 'woodlands', gatherEdibleRoots: 'woodlands',
-    fishRiver: 'riverbank', exploreWoodlandTrails: 'woodlandTrails' };
+    fishRiver: 'riverbank', exploreWoodlandTrails: 'woodlandTrails',
+    swimLaps: 'riverbank', silentMovement: 'woodlandTrails', sprintDrills: 'exerciseYard',
+    stretching: 'exerciseYard', controlledBreathing: 'exerciseYard', practiceFootwork: 'martialYard',
+    spearPractice: 'martialYard', axePractice: 'martialYard', daggerPractice: 'martialYard',
+    shieldPractice: 'martialYard', staffPractice: 'martialYard', defensiveForms: 'martialYard',
+    rapidStrikes: 'martialYard', thrustingDrills: 'martialYard', combinedWeaponDrill: 'martialYard',
+    bowPractice: 'archeryRange', throwingPractice: 'archeryRange', precisionShooting: 'archeryRange',
+    climbTrainingWall: 'obstacleCourse', practiceBalance: 'obstacleCourse', practiceJumps: 'obstacleCourse',
+    completeObstacleCourse: 'obstacleCourse', forgeIronSpear: 'blacksmith', forgeIronAxe: 'blacksmith',
+    forgeThrowingKnife: 'blacksmith', craftWoodenBow: 'carpentersWorkshop', craftWoodenShield: 'carpentersWorkshop',
+    craftWoodenArrows: 'carpentersWorkshop', craftWoodenShaft: 'carpentersWorkshop' };
   assert.deepEqual(Object.keys(w.activities).sort(), Object.keys(sites).sort());
   for (const [id, locationId] of Object.entries(sites)) {
     assert.equal(w.offering(id).locationId, locationId);
     assert.equal(w.offering(id).id, id);
   }
-  assert.equal(compile(files).filter(r => r.type === 'skill').length, 21);
+  assert.equal(compile(files).filter(r => r.type === 'skill').length, 34);
 });
 
 test('local contributions replace both channels independently and never mutate shared defaults', () => {
@@ -41,7 +51,7 @@ test('local contributions replace both channels independently and never mutate s
   assert.ok(Object.isFrozen(local) && Object.isFrozen(local.discovery));
   assert.deepEqual({ ...local.discovery }, { footwork: 3 });
   assert.deepEqual({ ...local.experience }, { running: 7 });
-  assert.equal(Object.keys(w.activities).length, 27);
+  assert.equal(Object.keys(w.activities).length, 56);
   for (const a of [w.activities.running, w.offering('running'), w.offering('annexDefault')]) {
     assert.deepEqual([a.duration, a.staminaCost, a.discovery.running, a.experience.running], [120, 4, 10, 10]);
   }
@@ -57,7 +67,7 @@ test('adding or moving an independent file leaves both parents and activity sour
   }
   const w = world(files);
   assert.equal(w.children('gwendon').length, 14);
-  assert.equal(w.children('trainingYard')[0].id, 'exampleAnnex');
+  assert.ok(w.children('trainingYard').some(p => p.id === 'exampleAnnex'));
   assert.equal(w.offering('annexLaps').location, 'Renamed Annex');
   assert.equal(w.offering('annexLaps').locationId, 'exampleAnnex');
 });

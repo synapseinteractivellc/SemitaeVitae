@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "flexibility",
+      "status": "active",
+      "name": "Flexibility",
+      "data": {
+        "order": 290,
+        "description": "Maintain control through an extended range of movement.",
+        "classification": {
+          "primary": "physical"
+        },
+        "tags": [
+          "mobility",
+          "flexibility",
+          "coordination",
+          "physicalDevelopment"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Agility"
+          ],
+          "secondary": [
+            "Control"
+          ],
+          "tertiary": [
+            "Vitality"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "extendedMovement",
+          "efficiency",
+          "overextensionResistance"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "stretching",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "extendedMovement": 0.45,
+            "efficiency": 0.3,
+            "overextensionResistance": 0.25
+          },
+          "original": {
+            "extendedMovement": 0.45,
+            "efficiency": 0.3,
+            "overextensionResistance": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "mobility",
+            "name": "Mobility",
+            "exceptional": false,
+            "weights": {
+              "extendedMovement": 0.725,
+              "efficiency": 0.15,
+              "overextensionResistance": 0.125
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "extendedMovement": 0.225,
+              "efficiency": 0.65,
+              "overextensionResistance": 0.125
+            }
+          },
+          {
+            "id": "resilience",
+            "name": "Resilience",
+            "exceptional": false,
+            "weights": {
+              "extendedMovement": 0.225,
+              "efficiency": 0.15,
+              "overextensionResistance": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

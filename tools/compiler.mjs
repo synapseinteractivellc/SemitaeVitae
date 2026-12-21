@@ -93,6 +93,7 @@ function resolveRecord(records, status, reject, type, id, path) {
 
 function checkRelationships(records) {
   const parents = new Map();
+  const selections = new Map();
   const offerings = new Map();
   for (const [source, { file, prefix, record }] of records) {
     const reject = (path, message) => fail(file, source, prefix + '/data/' + path, message);
@@ -111,6 +112,15 @@ function checkRelationships(records) {
     }
     const data = record.data;
     if (record.type === 'activity') {
+      if (data.selection) {
+        const { id, name, subject, focus } = data.selection;
+        if (!selections.has(id)) selections.set(id, { name, pairs: new Set() });
+        const group = selections.get(id);
+        if (group.name !== name) reject('selection/name', 'Inconsistent activity name for ' + id);
+        const pair = JSON.stringify([subject, focus]);
+        if (group.pairs.has(pair)) reject('selection/focus', 'Duplicate configuration for ' + id + ' ' + pair);
+        group.pairs.add(pair);
+      }
       if (data.output) resolveRecord(records, record.status, reject, 'item', data.output.item, 'output/item');
       const ingredients = new Set();
       data.inputs?.forEach(({ item }, i) => {

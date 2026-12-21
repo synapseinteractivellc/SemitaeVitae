@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "swimming",
+      "status": "active",
+      "name": "Swimming",
+      "data": {
+        "order": 320,
+        "description": "Coordinate strokes and breathing in water.",
+        "classification": {
+          "primary": "physical",
+          "secondary": [
+            "survival"
+          ]
+        },
+        "tags": [
+          "swimming",
+          "aquatic",
+          "mobility",
+          "traversal",
+          "exertion"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Endurance",
+            "Agility"
+          ],
+          "secondary": [
+            "Strength",
+            "Control"
+          ],
+          "tertiary": [
+            "Vitality"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "efficiency",
+          "speed",
+          "maneuverability",
+          "breathDuration"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "swimLaps",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "swimLaps",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "efficiency": 0.4,
+            "speed": 0.35,
+            "maneuverability": 0.25,
+            "breathDuration": 0
+          },
+          "original": {
+            "efficiency": 0.4,
+            "speed": 0.35,
+            "maneuverability": 0.25,
+            "breathDuration": 0
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "efficiency": 0.7,
+              "speed": 0.175,
+              "maneuverability": 0.125,
+              "breathDuration": 0
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "efficiency": 0.2,
+              "speed": 0.675,
+              "maneuverability": 0.125,
+              "breathDuration": 0
+            }
+          },
+          {
+            "id": "maneuverability",
+            "name": "Maneuverability",
+            "exceptional": false,
+            "weights": {
+              "efficiency": 0.2,
+              "speed": 0.175,
+              "maneuverability": 0.625,
+              "breathDuration": 0
+            }
+          },
+          {
+            "id": "submersion",
+            "name": "Submersion",
+            "exceptional": false,
+            "weights": {
+              "efficiency": 0.25,
+              "speed": 0.2,
+              "maneuverability": 0.15,
+              "breathDuration": 0.4
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

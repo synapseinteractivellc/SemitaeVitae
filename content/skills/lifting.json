@@ -58,6 +58,11 @@
             "effectId": "efficiency",
             "activityId": "fellTree",
             "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "climbTrainingWall",
+            "rate": 1
           }
         ],
         "allocation": {

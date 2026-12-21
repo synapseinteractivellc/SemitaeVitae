@@ -56,7 +56,7 @@ function processGrowth(c, id, seconds, training = 0, action = ACTIONS[id], attri
   }
 
   for (const skill of c.skills) {
-    if (!skill || skill.level >= 100 || !action?.experience[skill.id]) continue;
+    if (!skill || skill.level >= 100 || !action?.experience[skill.id] || !canLearn(c, action, skill.id)) continue;
     const previous = skill.familiarity[id] || 0;
     skill.familiarity[id] = previous + minutes;
     if (skillBlocked(skill)) {

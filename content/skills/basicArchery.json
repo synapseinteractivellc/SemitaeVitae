@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "basicArchery",
+      "status": "active",
+      "name": "Basic Archery",
+      "data": {
+        "order": 250,
+        "description": "Draw and release a bow with consistent aim.",
+        "classification": {
+          "primary": "martial",
+          "secondary": [
+            "physical"
+          ]
+        },
+        "tags": [
+          "bow",
+          "ranged",
+          "offense",
+          "precision",
+          "coordination",
+          "weaponHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control",
+            "Perception"
+          ],
+          "secondary": [
+            "Strength",
+            "Focus"
+          ],
+          "tertiary": [
+            "Agility"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "attackPower",
+          "accuracy",
+          "attackSpeed",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "bowPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "precisionShooting",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "attackPower": 0.25,
+            "accuracy": 0.5,
+            "attackSpeed": 0.15,
+            "efficiency": 0.1
+          },
+          "original": {
+            "attackPower": 0.25,
+            "accuracy": 0.5,
+            "attackSpeed": 0.15,
+            "efficiency": 0.1
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "power",
+            "name": "Power",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.625,
+              "accuracy": 0.25,
+              "attackSpeed": 0.075,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "precision",
+            "name": "Precision",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.125,
+              "accuracy": 0.75,
+              "attackSpeed": 0.075,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.125,
+              "accuracy": 0.25,
+              "attackSpeed": 0.575,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "attackPower": 0.125,
+              "accuracy": 0.25,
+              "attackSpeed": 0.075,
+              "efficiency": 0.55
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

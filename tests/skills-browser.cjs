@@ -16,13 +16,13 @@ async function checkVillageAndSave(browser) {
   await page.click('[data-speed="0"]');
   const locations = {
     'Village Square': [],
-    'Training Yard': ['swordPractice', 'unarmedPractice', 'running', 'liftWeights', 'physicalExercise'],
+    'Training Yard': [],
     Woodlands: ['gatherBranches','collectDeadwood','gatherWildBerries','gatherMushrooms','gatherEdibleRoots'],
-    'Logging Grounds': ['fellTree'], "Carpenter's Workshop": ['sawLogs','carveToolHandle','carveWoodenStaff'],
-    Riverbank: ['fishRiver'], 'Woodland Trails': ['gatherMedicinalHerbs','exploreWoodlandTrails'],
+    'Logging Grounds': ['fellTree'], "Carpenter's Workshop": ['sawLogs','carveToolHandle','carveWoodenStaff','craftWoodenBow','craftWoodenShield','craftWoodenArrows','craftWoodenShaft'],
+    Riverbank: ['fishRiver','swimLaps'], 'Woodland Trails': ['gatherMedicinalHerbs','exploreWoodlandTrails','silentMovement'],
     'General Store': [],
     'Your Home': ['meditation', 'resting'],
-    Library: null, Blacksmith: ['smeltIronOre', 'forgeIronNails', 'forgeIronDagger', 'forgeIronSword'],
+    Library: null, Blacksmith: ['smeltIronOre', 'forgeIronNails', 'forgeIronDagger', 'forgeIronSword','forgeIronSpear','forgeIronAxe','forgeThrowingKnife'],
     'Iron Mine': ['mineIronOre', 'breakStone', 'carryMaterials'], Herbalist: ['prepareMedicinalHerbs'], Outskirts: null,
   };
   assert.equal(await page.locator('[data-location]').count(), 14);

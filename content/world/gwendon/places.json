@@ -20,32 +20,11 @@
       "status": "active",
       "name": "Training Yard",
       "data": {
-        "description": "Practice and martial training.",
+        "description": "Choose a training area. All practice equipment is free and movement between areas is immediate.",
         "parent": { "type": "location", "id": "gwendon" },
         "available": true,
         "order": 20,
-        "offerings": [
-          {
-            "id": "swordPractice",
-            "activity": { "type": "activity", "id": "swordPractice" }
-          },
-          {
-            "id": "unarmedPractice",
-            "activity": { "type": "activity", "id": "unarmedPractice" }
-          },
-          {
-            "id": "running",
-            "activity": { "type": "activity", "id": "running" }
-          },
-          {
-            "id": "liftWeights",
-            "activity": { "type": "activity", "id": "liftWeights" }
-          },
-          {
-            "id": "physicalExercise",
-            "activity": { "type": "activity", "id": "physicalExercise" }
-          }
-        ]
+        "offerings": []
       }
     },
     {
@@ -151,6 +130,18 @@
           {
             "id": "forgeIronSword",
             "activity": { "type": "activity", "id": "forgeIronSword" }
+          },
+          {
+            "id": "forgeIronSpear",
+            "activity": { "type": "activity", "id": "forgeIronSpear" }
+          },
+          {
+            "id": "forgeIronAxe",
+            "activity": { "type": "activity", "id": "forgeIronAxe" }
+          },
+          {
+            "id": "forgeThrowingKnife",
+            "activity": { "type": "activity", "id": "forgeThrowingKnife" }
           }
         ]
       }

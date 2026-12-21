@@ -183,7 +183,9 @@ function updateActiveAction() {
   const feedback = activity?.successChance != null ? gatheringFeedback(activity) : '';
   if (feedback !== outcome.textContent) outcome.textContent = feedback;
   outcome.hidden = !feedback;
-  getElement('action-status').textContent = timeSpeed === 0 ? 'Simulation paused.' : actionStatus;
+  const status = activeAction?.profile.selection ? learningNotice(character, activeAction.profile) : actionStatus;
+  const message = (timeSpeed === 0 ? 'Simulation paused. ' : '') + status;
+  if (getElement('action-status').textContent !== message) getElement('action-status').textContent = message;
   if (!activeAction) {
     getElement('action-name').textContent = 'Idle';
     getElement('action-location').textContent = 'No active action.';
@@ -239,6 +241,11 @@ function updateActionDurations() {
     const { action: id, offering } = button.dataset;
     const tile = button.closest('.action-tile');
     const profile = activeAction?.offeringId === offering ? activeAction.profile : actionProfile(character, id, offering);
+    const requirements = tile.querySelector('[data-learning]');
+    if (requirements) {
+      const line = learningText(profile);
+      if (requirements.textContent !== line) requirements.textContent = line;
+    }
     if (profile.successChance !== null) {
       const message = gatheringFeedback(profile);
       const result = tile.querySelector('[data-outcome]');
@@ -246,7 +253,8 @@ function updateActionDurations() {
     }
     tile.querySelector('[data-action-cost]').textContent = profile.staminaCost.toFixed(2) + ' SP';
     const duration = profile.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed();
-    tile.querySelector('[data-action-duration]').textContent = Number(duration.toFixed(2)) + 's';
+    tile.querySelector('[data-action-duration]').textContent = Number(duration.toFixed(2)) + 's' +
+      (profile.selection ? ' · ' + Number((profile.duration / 60).toFixed(2)) + ' world min' : '');
     tile.querySelector('[data-action-benefits]').textContent = Object.entries(contextualBenefits(character, id))
       .filter(([key, value]) => key !== 'success' && value > 0)
       .map(([key, value]) => `${BENEFIT_LABELS[key] ?? key}: +${(value * 100).toFixed(2)}%`).join(' · ');
@@ -387,14 +395,60 @@ function locationTile(place) {
   </article>`;
 }
 
-function offeringTile(action) {
+// Group only the configurations actually offered here. A preference is an
+// activity ID, while the running session continues to own its offering ID.
+function selectionControls(action, choices) {
+  const s = action.selection;
+  const subjects = new Map();
+  for (const option of choices) {
+    if (!subjects.has(option.selection.subject)) subjects.set(option.selection.subject, option);
+  }
+  function select(label, field, options) {
+    const entries = options.map(o => {
+      const selected = o.selection[field] === s[field] ? ' selected' : '';
+      return `<option value="${o.offeringId}"${selected}>${escapeContent(o.selection[field])}</option>`;
+    });
+    return `<label>${label}<select data-practice="${field}">${entries.join('')}</select></label>`;
+  }
+  const focuses = choices.filter(o => o.selection.subject === s.subject);
+  return '<div class="practice-controls">' + select('Subject', 'subject', [...subjects.values()]) +
+    select('Focus', 'focus', focuses) + '</div>';
+}
+
+function offeringList(offerings) {
+  const groups = new Map();
+  for (const action of offerings) {
+    const key = action.selection?.id ?? action;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(action);
+  }
+  return [...groups].map(([key, choices]) => {
+    const selected = choices.find(o => o.selection && o.id === character.selections[key]) ?? choices[0];
+    return offeringTile(selected, choices);
+  }).join('');
+}
+
+function learningText(action) {
+  const rules = Object.entries(action.learning ?? {});
+  if (!rules.length) return 'No learning prerequisites.';
+  return rules.map(([id, rule]) => {
+    const requirement = rule.type === 'skillLevel' ? SKILLS[rule.skillId].name + ' level ' + rule.min :
+      'additional learning qualifications';
+    return SKILLS[id].name + ' progression requires ' + requirement +
+      (canLearn(character, action, id) ? ' (met).' : ' (unmet).');
+  }).join(' ') + ' You can always attempt the exercise.';
+}
+
+function offeringTile(action, choices) {
   const count = character.actionStatistics[action.id]?.completedCycles ?? 0;
   return `<article class="tile action-tile">
-    <div class="action-heading"><h3>${escapeContent(action.name)}</h3>
+    <div class="action-heading"><h3>${escapeContent(action.selection?.name ?? action.name)}</h3>
       <div class="action-statistics"><strong data-action-count="${action.id}">${count.toLocaleString()}</strong>
         <span class="muted">Completed</span></div>
     </div>
+    ${action.selection ? selectionControls(action, choices) : ''}
     <p>${escapeContent(action.description)}</p>
+    ${action.selection || Object.keys(action.learning).length ? '<p class="muted" data-learning></p>' : ''}
     ${action.output ? '<p class="recipe" data-recipe></p>' : ''}
     ${action.successChance !== undefined ? '<p class="current" data-outcome role="status"></p>' : ''}
     <div class="action-details">
@@ -418,7 +472,7 @@ function renderLocation(id) {
     ${heading ? `<p class="eyebrow">${escapeContent(heading)}</p>` : ''}
     <h1>${escapeContent(place.name)}</h1><p>${escapeContent(place.data.description)}</p>
     ${children.length ? `<div class="tiles">${children.map(locationTile).join('')}</div>` : ''}
-    ${offerings.length ? `<div class="action-list">${offerings.map(offeringTile).join('')}</div>` : ''}
+    ${offerings.length ? `<div class="action-list">${offeringList(offerings)}</div>` : ''}
     ${!children.length && !offerings.length ? '<p class="muted">Actions will unlock in a future release.</p>' : ''}
     ${parent && id !== STARTING_LOCATION ? `<button id="back" data-location="${parent.id}">Return to ${escapeContent(parent.name)}</button>` : ''}`;
   updateActionButtons();
@@ -456,6 +510,23 @@ getElement('content').addEventListener('click', (event) => {
 
 // Delegation keeps the checkbox functional after the Skills tab is rerendered.
 getElement('content').addEventListener('change', (event) => {
+  const selector = event.target.closest('[data-practice]');
+  if (selector && character) {
+    const action = WORLD.offering(selector.value);
+    if (!action?.selection || action.locationId !== character.locationId) return;
+    character.selections[action.selection.id] = action.id;
+    const field = selector.dataset.practice;
+    const tile = selector.closest('.action-tile');
+    const choices = WORLD.offeringsAt(action.locationId).filter(o => o.selection?.id === action.selection.id);
+    const container = tile.parentElement;
+    tile.outerHTML = offeringTile(action, choices);
+    updateActionButtons();
+    updateActionDurations();
+    container.querySelector('[data-offering="' + action.offeringId + '"]').closest('.action-tile')
+      .querySelector('[data-practice="' + field + '"]').focus({ preventScroll: true });
+    saveCharacter(true);
+    return;
+  }
   const checkbox = event.target.closest('[data-rediscovery]');
   if (!character || !checkbox) return;
   const skillId = checkbox.dataset.rediscovery;
@@ -543,7 +614,7 @@ function updateProgressionDiagnostics(c){
   const render=(target,lines)=>{const el=getElement(target);const value=lines.join('\n');if(el.textContent!==value){el.style.whiteSpace='pre-line';el.textContent=value;}};
   const skills=[`Current activity: ${action?.name??'None'}`, 'Projected next-cycle gains (current modifiers)'];
   for(const skill of c.skills.filter(Boolean)){
-    const rate=action?.experience[skill.id]??0;
+    const rate=canLearn(c,action,skill.id) ? action?.experience[skill.id]??0 : 0;
     const familiar=skill.familiarity?.[id]??0;
     const multiplier=familiarityMultiplier(id,familiar);
     const base=rate*minutes, xp=growthSkillXP(id,skill.id,minutes,familiar,(1+training)*effect,action);

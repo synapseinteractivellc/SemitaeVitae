@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Current pre-alpha release · **v0.0.6.2.2 — The Living Woodland** (December 20, 2026). The broader Diversity catalog remains in development.
+> Current pre-alpha release · **v0.0.6.2.3 — Body and Blade** (December 20, 2026). The broader Diversity catalog remains in development.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -8,14 +8,14 @@
 
 Developer references: [Content authoring guide](docs/content-authoring.md) · [Generated content reference](docs/content-reference.md) · [Foundations acceptance report](docs/foundations-completion.md) · [Persistence architecture](docs/foundations-persistence.md) · [Indexing and performance](docs/foundations-indexes.md)
 
-## Current release — The Living Woodland
+## Current release — Body and Blade
 
-Follow Gwendon’s familiar paths to the Riverbank or Woodland Trails. Fell trees at the Logging Grounds, carve handles at the Carpenter’s Workshop and take them to the Blacksmith. The Herbalist now prepares medicinal herbs. Facilities and tools are free. All finished items are yours.
+Visit the Training Yard for martial and physical training, swim at the Riverbank or practise silent movement on the Woodland Trails. Fell trees at the Logging Grounds, carve handles at the Carpenter’s Workshop and take them to the Blacksmith. The Herbalist now prepares medicinal herbs. Facilities and tools are free. All finished items are yours.
 
 The Foundations architecture preserves Growth's playable content while moving definitions into validated JSON, shared registries, derived indexes and an explicit publication manifest. It separates permanent accomplishments from current skill ownership and presentation history, and restores interrupted activities, recovery and sleep.
 
-- Ten general skill slots, 21 discoverable Common skills and 27 repeatable activities.
-- Twelve accessible sites and two locked sites in Gwendon. Inventory tracks 17 items.
+- Ten general skill slots, 34 discoverable Common skills and 56 repeatable activity configurations.
+- Twelve accessible sites and two locked sites in Gwendon, plus four open Training Yard areas. Inventory tracks 24 items.
 - Character creation, local persistence, contextual skill discovery, acceptance, declining and configurable rediscovery.
 - Skill levels 1–100, XP, familiarity, diminishing returns, breakthroughs at 50 and 75, hybrid refinements and permanent mastery records.
 - Twelve attributes, natural development, free-point allocation and contextual skill benefits.
@@ -25,19 +25,51 @@ The Foundations architecture preserves Growth's playable content while moving de
 
 Foundations baseline commit · [`84d4ed9`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/84d4ed98c30a208aafc9355307ae1ca29948558d). [Deployment \#29](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50596264033) succeeded. Final acceptance reported 146/146 automated tests, five browser suites and 14,600 matching skill-effect comparisons against Growth. Physical mobile performance and existing-browser cache behavior remain verification items.
 
-**Working Village saves carry forward.** Existing items and skills are preserved. An unfinished pre-update dagger or sword without a handle stops with a System Log notice. No materials are spent. Carve a handle and restart the order.
+**Living Woodland saves carry forward.** Continue in the same browser and origin. The schema 2 slot, Training Yard ID, prior offerings, familiarity, skill records and possessions remain intact. Older saves begin with no saved training preferences.
+
+**Upgrading from The Working Village.** Existing items and skills are preserved. An unfinished pre-update dagger or sword without a handle stops with a System Log notice. No materials are spent. Carve a handle and restart the order.
 
 **Upgrading directly from Foundations.** Reload in the same browser and origin. The first load adds an empty inventory and converts Conditioning to Exercise and Gathering to Scavenge. Slots, levels, experience, gate credit, mastery, discovery and decline records carry over. Replaced specialization choices become Balanced. A branch cycle keeps its fraction complete at the new duration and cost. Unarmed Combat keeps its ID as Basic Unarmed Fighting. Earlier Growth saves stay separate. The schema 2 slot remains `semitae-vitae.foundations.v2`. Use one tab at a time. Stale-write protection does not synchronize tabs.
 
 ### Current playable skills and locations
 
-Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing, Balance, Woodcutting, Woodworking, Herbalism, Foraging, Fishing and Navigation.
+Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing, Balance, Woodcutting, Woodworking, Herbalism, Foraging, Fishing, Navigation, Basic Spearmanship, Basic Axemanship, Basic Dagger Wielding, Basic Archery, Basic Shield Handling, Basic Staves, Basic Throwing, Flexibility, Sprinting, Climbing, Swimming, Jumping and Stealth.
 
 The Village Square and General Store are also accessible. The Library and Outskirts remain locked. Moving between sites is immediate. Exploring the trails trains Navigation without relocating the character or revealing new sites. You cannot forget skills or equip weapons.
 
-The Training Yard offers sword and unarmed practice, running, weightlifting and physical exercise. Gather branches in the Woodlands, mine ore, break stone or carry materials at the Iron Mine, or meditate and rest at home.
+Gather branches in the Woodlands, mine ore, break stone or carry materials at the Iron Mine, or meditate and rest at home.
 
 The Blacksmith uses two ore per ingot. One ingot makes ten nails. A dagger takes one ingot and a sword takes three. Each blade also requires one Tool Handle, carved from a single Branch. Each cycle consumes its ingredients and awards the full output together at completion. A shortage stops repetition. Stopping early discards partial work and keeps ingredients. Recovery, sleep and saved sessions preserve interrupted work. Only one activity runs at a time.
+
+### Training in Gwendon
+
+- **Martial Yard** offers Weapon Practice and Practice Footwork. Choose Sword, Unarmed, Spear, Axe, Dagger, Shield or Staff for fundamentals. Choose Sword and Shield for the Combined Weapon Drill.
+- **Archery Range** offers Ranged Practice with Bow and Throwing Weapons.
+- **Exercise Yard** provides Run Laps, Lift Weights, Physical Exercise, Stretching, Sprint Drills and Controlled Breathing.
+- **Obstacle Course** offers the training wall, jumps, balance practice and a full course.
+- **Riverbank** adds Swim Laps and **Woodland Trails** adds Practice Silent Movement.
+
+Movement remains immediate and free. An existing activity can continue while browsing. Each practice tile remembers the last valid subject and focus in the character save. Changing either previews a configuration. Press Begin to switch practice. A running or suspended session retains its original offering through recovery, sleep and reload. No player materials or equipment are required for drills.
+
+Anyone can attempt a specialized drill. At level 10 the relevant skill starts learning from it. Defensive Forms uses Basic Swordsmanship, Thrusting Drills uses Basic Spearmanship, Precision Shooting uses Basic Archery and Rapid Strikes uses Basic Unarmed Fighting. The Combined Weapon Drill checks Basic Swordsmanship and Basic Shield Handling separately. Each unmet rule suppresses only that skill’s discovery, XP, familiarity and dedication. Other skills, attributes and activity counts continue to develop. A single start notice explains unmet rules. The game rechecks learning on each completion.
+
+The Blacksmith now forges iron spears, axes and throwing knives. The Carpenter’s Workshop makes wooden bows, shields, arrows and shafts. A spear needs a wooden shaft, an axe needs a tool handle and a shield needs an ingot. Crafted gear remains inventory only. See the [recipes](docs/content-reference.md#production) and [training configurations](docs/content-reference.md#practice-selections).
+
+### Body and Blade playtest values
+
+| Training | Discovery per world minute | Base XP per world minute |
+|---|---:|---:|
+| New fundamentals, dedicated physical training and crafting, primary | 10 | 10 |
+| Secondary contributions | 4 | 3 |
+| Single specialized primary, once qualified | 10 | 12 |
+| Combined drill, per qualified primary | 10 | 7 |
+| Full obstacle course, per skill | 3 | 3 |
+
+Existing activities retain their authored rates. All thirteen additions need 150 discovery points. Each new activity uses the existing 20% familiarity floor. Stretching, Controlled Breathing, Practice Balance and silent movement use light exertion. Other additions use strenuous exertion. Exercise intensity and passive recovery can make slow drills sustainable. Watch how quickly Controlled Breathing develops compared with indirect practice.
+
+The full course distributes 18 base XP per minute across six skills if all are owned. Each receives 30 per ten-minute cycle, compared with 100 over ten minutes of dedicated training before modifiers. Specialized practice provides a separate familiarity pool and higher single-skill XP. Fundamentals have no new cap. Monitor the value of switching drills to avoid familiarity decay and how soon a character fills ten slots.
+
+Footwork is now Physical with Martial secondary, preserving its ID and benefits. The catalog has nine primarily Martial and twelve primarily Physical skills. New skills protect 40% of effectiveness and refine 60%. Balanced keeps the original allocation. Ordinary focuses place half their profile on the focus and distribute the other half proportionally. Shield Bash and Submersion use their own authored profiles. Only supported training speed, efficiency and recovery benefits apply. Attack speed and related combat effects remain inactive. Combat, equipment, injuries, drowning, detection and exceptional refinements are deferred.
 
 ### Woodland gathering
 
@@ -55,7 +87,7 @@ The game sets the chance at cycle start and saves it with unfinished work. It dr
 
 ### Diversity playtest values
 
-The twelve woodland activities use the same 10/10 primary and 4/3 secondary discovery/XP rates per nominal world minute. The six new skills each require 150 discovery points. Attribute effort follows the ordered activity table at 1, 0.7, 0.4 and 0.3 per minute where present. All twelve use strenuous exertion, the 20% familiarity floor and ordinary fatigue rules. Breathing applies efficiency and active recovery to felling and sawing. Lifting applies efficiency to felling. Scavenge applies speed and efficiency to deadwood. Herbalism speed applies to both gathering and preparation.
+The twelve woodland activities use the same 10/10 primary and 4/3 secondary discovery/XP rates per nominal world minute. The six woodland skills each require 150 discovery points. Attribute effort follows the ordered activity table at 1, 0.7, 0.4 and 0.3 per minute where present. All twelve use strenuous exertion, the 20% familiarity floor and ordinary fatigue rules. Breathing applies efficiency and active recovery to felling and sawing. Lifting applies efficiency to felling. Scavenge applies speed and efficiency to deadwood. Herbalism speed applies to both gathering and preparation.
 
 All six skills protect 40% and refine 60% proportionally. Each ordinary focus splits its own distribution equally between the original mix and the named effect. Existing gate weights then apply at levels 50 and 75. Balanced keeps the original mix. In Woodworking, Efficiency emphasizes future material savings and Endurance emphasizes stamina efficiency. Inactive effects remain visible on skill cards. Navigation has no active travel effects yet.
 
@@ -215,6 +247,7 @@ Future System Assessment should evaluate meaningful growth, mastery, discoveries
 | v0.0.6.2 | Diversity — skills, activities, resources and Gwendon | In progress |
 | v0.0.6.2.1 | The Working Village — mining, smithing and inventory | Released |
 | v0.0.6.2.2 | The Living Woodland — gathering, woodworking and fishing | Released |
+| v0.0.6.2.3 | Body and Blade — selectable training and skill-specific learning | Released |
 | v0.0.6.3 | Resonance — complementary skill relationships                        | Planned      |
 | v0.0.6.4 | Integration — skill mergers                                          | Planned      |
 | v0.0.6.5 | Transcendence — evolution and higher rarity                          | Planned      |

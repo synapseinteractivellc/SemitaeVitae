@@ -87,6 +87,36 @@
             "effectId": "efficiency",
             "activityId": "forgeIronSword",
             "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "forgeIronSpear",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "forgeIronSpear",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "forgeIronAxe",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "forgeIronAxe",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "forgeThrowingKnife",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "forgeThrowingKnife",
+            "rate": 1
           }
         ],
         "allocation": {

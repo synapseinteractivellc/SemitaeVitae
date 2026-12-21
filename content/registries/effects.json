@@ -52,6 +52,25 @@
     {"id": "catchQuality", "status": "active", "name": "Catch Quality", "data": {"implementation": "inactive"}},
     {"id": "routeEfficiency", "status": "active", "name": "Route Efficiency", "data": {"implementation": "inactive"}},
     {"id": "routeDiscovery", "status": "active", "name": "Route Discovery", "data": {"implementation": "inactive"}},
-    {"id": "lostResistance", "status": "active", "name": "Lost Resistance", "data": {"implementation": "inactive"}}
+    {"id": "lostResistance", "status": "active", "name": "Lost Resistance", "data": {"implementation": "inactive"}},
+    {"id": "attackPower", "status": "active", "name": "Attack Power", "data": {"implementation": "inactive"}},
+    {"id": "attackSpeed", "status": "active", "name": "Attack Speed", "data": {"implementation": "inactive"}},
+    {"id": "blockingExecution", "status": "active", "name": "Blocking Execution", "data": {"implementation": "inactive"}},
+    {"id": "damageMitigation", "status": "active", "name": "Damage Mitigation", "data": {"implementation": "inactive"}},
+    {"id": "shieldBash", "status": "active", "name": "Shield Bash", "data": {"implementation": "inactive"}},
+    {"id": "throwingPower", "status": "active", "name": "Throwing Power", "data": {"implementation": "inactive"}},
+    {"id": "throwingSpeed", "status": "active", "name": "Throwing Speed", "data": {"implementation": "inactive"}},
+    {"id": "extendedMovement", "status": "active", "name": "Extended Movement", "data": {"implementation": "inactive"}},
+    {"id": "overextensionResistance", "status": "active", "name": "Overextension Resistance", "data": {"implementation": "inactive"}},
+    {"id": "acceleration", "status": "active", "name": "Acceleration", "data": {"implementation": "inactive"}},
+    {"id": "maximumSpeed", "status": "active", "name": "Maximum Speed", "data": {"implementation": "inactive"}},
+    {"id": "climbingSuccess", "status": "active", "name": "Climbing Success", "data": {"implementation": "inactive"}},
+    {"id": "maneuverability", "status": "active", "name": "Maneuverability", "data": {"implementation": "inactive"}},
+    {"id": "breathDuration", "status": "active", "name": "Breath Duration", "data": {"implementation": "inactive"}},
+    {"id": "jumpHeight", "status": "active", "name": "Jump Height", "data": {"implementation": "inactive"}},
+    {"id": "jumpDistance", "status": "active", "name": "Jump Distance", "data": {"implementation": "inactive"}},
+    {"id": "landingControl", "status": "active", "name": "Landing Control", "data": {"implementation": "inactive"}},
+    {"id": "visualConcealment", "status": "active", "name": "Visual Concealment", "data": {"implementation": "inactive"}},
+    {"id": "auditoryConcealment", "status": "active", "name": "Auditory Concealment", "data": {"implementation": "inactive"}}
   ]
 }

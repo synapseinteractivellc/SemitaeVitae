@@ -41,6 +41,22 @@
           {
             "id": "carveWoodenStaff",
             "activity": { "type": "activity", "id": "carveWoodenStaff" }
+          },
+          {
+            "id": "craftWoodenBow",
+            "activity": { "type": "activity", "id": "craftWoodenBow" }
+          },
+          {
+            "id": "craftWoodenShield",
+            "activity": { "type": "activity", "id": "craftWoodenShield" }
+          },
+          {
+            "id": "craftWoodenArrows",
+            "activity": { "type": "activity", "id": "craftWoodenArrows" }
+          },
+          {
+            "id": "craftWoodenShaft",
+            "activity": { "type": "activity", "id": "craftWoodenShaft" }
           }
         ]
       }
@@ -58,6 +74,10 @@
           {
             "id": "fishRiver",
             "activity": { "type": "activity", "id": "fishRiver" }
+          },
+          {
+            "id": "swimLaps",
+            "activity": { "type": "activity", "id": "swimLaps" }
           }
         ]
       }
@@ -79,6 +99,10 @@
           {
             "id": "exploreWoodlandTrails",
             "activity": { "type": "activity", "id": "exploreWoodlandTrails" }
+          },
+          {
+            "id": "silentMovement",
+            "activity": { "type": "activity", "id": "silentMovement" }
           }
         ]
       }

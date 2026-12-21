@@ -1,0 +1,1208 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "spearPractice",
+      "status": "active",
+      "name": "Practice Spear",
+      "data": {
+        "description": "Keep the point steady while stepping through a thrust.",
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Spear",
+          "focus": "Fundamentals"
+        },
+        "durationSeconds": 120,
+        "staminaCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicSpearmanship" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Reaction", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "axePractice",
+      "status": "active",
+      "name": "Practice Axe",
+      "data": {
+        "description": "Control the arc of a training axe and recover your stance.",
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Axe",
+          "focus": "Fundamentals"
+        },
+        "durationSeconds": 120,
+        "staminaCost": 6,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicAxemanship" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Endurance", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "daggerPractice",
+      "status": "active",
+      "name": "Practice Dagger",
+      "data": {
+        "description": "Practise short cuts and quick changes of grip.",
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Dagger",
+          "focus": "Fundamentals"
+        },
+        "durationSeconds": 120,
+        "staminaCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicDaggerWielding" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Reaction", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "shieldPractice",
+      "status": "active",
+      "name": "Practice Shield",
+      "data": {
+        "description": "Raise the shield and brace from several angles.",
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Shield",
+          "focus": "Fundamentals"
+        },
+        "durationSeconds": 120,
+        "staminaCost": 5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicShieldHandling" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Reaction", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Endurance", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "staffPractice",
+      "status": "active",
+      "name": "Practice Staff",
+      "data": {
+        "description": "Rotate the staff through controlled guards.",
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Staff",
+          "focus": "Fundamentals"
+        },
+        "durationSeconds": 120,
+        "staminaCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicStaves" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Reaction", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "bowPractice",
+      "status": "active",
+      "name": "Practice Bow",
+      "data": {
+        "description": "Set your stance, draw and release at a fixed target.",
+        "selection": {
+          "id": "rangedPractice",
+          "name": "Ranged Practice",
+          "subject": "Bow",
+          "focus": "Fundamentals"
+        },
+        "durationSeconds": 180,
+        "staminaCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicArchery" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "throwingPractice",
+      "status": "active",
+      "name": "Practice Throwing Weapons",
+      "data": {
+        "description": "Repeat a measured release at the throwing line.",
+        "selection": {
+          "id": "rangedPractice",
+          "name": "Ranged Practice",
+          "subject": "Throwing Weapons",
+          "focus": "Fundamentals"
+        },
+        "durationSeconds": 120,
+        "staminaCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicThrowing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Strength", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "defensiveForms",
+      "status": "active",
+      "name": "Sword · Defensive Forms",
+      "data": {
+        "description": "Move between guards while keeping your balance.",
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Sword",
+          "focus": "Defensive Forms"
+        },
+        "durationSeconds": 300,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicSwordsmanship" },
+            "discovery": 10,
+            "experience": 12,
+            "learning": {
+              "type": "skillLevel",
+              "skillId": "basicSwordsmanship",
+              "min": 10
+            }
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Reaction", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Strength", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "combinedWeaponDrill",
+      "status": "active",
+      "name": "Sword and Shield · Combined Weapon Drill",
+      "data": {
+        "description": "Coordinate sword and shield through alternating guards.",
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Sword and Shield",
+          "focus": "Combined Weapon Drill"
+        },
+        "durationSeconds": 300,
+        "staminaCost": 10,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicSwordsmanship" },
+            "discovery": 10,
+            "experience": 7,
+            "learning": {
+              "type": "skillLevel",
+              "skillId": "basicSwordsmanship",
+              "min": 10
+            }
+          },
+          {
+            "skill": { "type": "skill", "id": "basicShieldHandling" },
+            "discovery": 10,
+            "experience": 7,
+            "learning": {
+              "type": "skillLevel",
+              "skillId": "basicShieldHandling",
+              "min": 10
+            }
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Reaction", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "thrustingDrills",
+      "status": "active",
+      "name": "Spear · Thrusting Drills",
+      "data": {
+        "description": "Extend and recover along a narrow line.",
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Spear",
+          "focus": "Thrusting Drills"
+        },
+        "durationSeconds": 180,
+        "staminaCost": 6,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicSpearmanship" },
+            "discovery": 10,
+            "experience": 12,
+            "learning": {
+              "type": "skillLevel",
+              "skillId": "basicSpearmanship",
+              "min": 10
+            }
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "precisionShooting",
+      "status": "active",
+      "name": "Bow · Precision Shooting",
+      "data": {
+        "description": "Group shots at the center of a distant target.",
+        "selection": {
+          "id": "rangedPractice",
+          "name": "Ranged Practice",
+          "subject": "Bow",
+          "focus": "Precision Shooting"
+        },
+        "durationSeconds": 300,
+        "staminaCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "basicArchery" },
+            "discovery": 10,
+            "experience": 12,
+            "learning": {
+              "type": "skillLevel",
+              "skillId": "basicArchery",
+              "min": 10
+            }
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Strength", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "rapidStrikes",
+      "status": "active",
+      "name": "Unarmed · Rapid Strikes",
+      "data": {
+        "description": "Link quick strikes without losing your stance.",
+        "selection": {
+          "id": "weaponPractice",
+          "name": "Weapon Practice",
+          "subject": "Unarmed",
+          "focus": "Rapid Strikes"
+        },
+        "durationSeconds": 180,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "unarmedCombat" },
+            "discovery": 10,
+            "experience": 12,
+            "learning": {
+              "type": "skillLevel",
+              "skillId": "unarmedCombat",
+              "min": 10
+            }
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Reaction", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Endurance", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "practiceFootwork",
+      "status": "active",
+      "name": "Practice Footwork",
+      "data": {
+        "description": "Drill pivots and changes of direction.",
+        "durationSeconds": 120,
+        "staminaCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Reaction", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "stretching",
+      "status": "active",
+      "name": "Stretching",
+      "data": {
+        "description": "Extend each movement slowly and hold the stretch.",
+        "durationSeconds": 300,
+        "staminaCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "flexibility" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Vitality", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "sprintDrills",
+      "status": "active",
+      "name": "Sprint Drills",
+      "data": {
+        "description": "Accelerate from a standing start.",
+        "durationSeconds": 60,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "sprinting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "running" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Reaction", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "controlledBreathing",
+      "status": "active",
+      "name": "Controlled Breathing",
+      "data": {
+        "description": "Set a steady rhythm for each breath.",
+        "durationSeconds": 300,
+        "staminaCost": 1,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 },
+          { "attribute": "Willpower", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "climbTrainingWall",
+      "status": "active",
+      "name": "Climb Training Wall",
+      "data": {
+        "description": "Move between handholds on the practice wall.",
+        "durationSeconds": 180,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "climbing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "lifting" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Control", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "practiceJumps",
+      "status": "active",
+      "name": "Practice Jumps",
+      "data": {
+        "description": "Spring across marked gaps and land under control.",
+        "durationSeconds": 120,
+        "staminaCost": 5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "jumping" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "flexibility" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Reaction", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "practiceBalance",
+      "status": "active",
+      "name": "Practice Balance",
+      "data": {
+        "description": "Cross a narrow beam with measured steps.",
+        "durationSeconds": 180,
+        "staminaCost": 2,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "footwork" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Reaction", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "completeObstacleCourse",
+      "status": "active",
+      "name": "Complete Obstacle Course",
+      "data": {
+        "description": "Run, climb, stretch and jump. Train six skills at a lower rate per skill.",
+        "durationSeconds": 600,
+        "staminaCost": 20,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "climbing" },
+            "discovery": 3,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "jumping" },
+            "discovery": 3,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 3,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "running" },
+            "discovery": 3,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "flexibility" },
+            "discovery": 3,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 3,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.5 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Reaction", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "swimLaps",
+      "status": "active",
+      "name": "Swim Laps",
+      "data": {
+        "description": "Swim an easy marked route in safe water.",
+        "durationSeconds": 300,
+        "staminaCost": 10,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "swimming" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Endurance", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Control", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "silentMovement",
+      "status": "active",
+      "name": "Practice Silent Movement",
+      "data": {
+        "description": "Choose a quiet footing on the familiar trail.",
+        "durationSeconds": 300,
+        "staminaCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "stealth" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Agility", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "forgeIronSpear",
+      "status": "active",
+      "name": "Forge Iron Spear",
+      "data": {
+        "description": "Fit a forged spearhead to the shaft.",
+        "durationSeconds": 1500,
+        "staminaCost": 12,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "smithing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ],
+        "inputs": [
+          { "item": "ironIngot", "quantity": 2 },
+          { "item": "woodenShaft", "quantity": 1 }
+        ],
+        "output": { "item": "ironSpear", "quantity": 1 }
+      }
+    },
+    {
+      "id": "forgeIronAxe",
+      "status": "active",
+      "name": "Forge Iron Axe",
+      "data": {
+        "description": "Forge the axe head and set the handle.",
+        "durationSeconds": 1200,
+        "staminaCost": 10,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "smithing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ],
+        "inputs": [
+          { "item": "ironIngot", "quantity": 2 },
+          { "item": "toolHandle", "quantity": 1 }
+        ],
+        "output": { "item": "ironAxe", "quantity": 1 }
+      }
+    },
+    {
+      "id": "forgeThrowingKnife",
+      "status": "active",
+      "name": "Forge Iron Throwing Knife",
+      "data": {
+        "description": "Shape a compact blade for throwing.",
+        "durationSeconds": 600,
+        "staminaCost": 5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "smithing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ],
+        "inputs": [
+          { "item": "ironIngot", "quantity": 1 }
+        ],
+        "output": { "item": "ironThrowingKnife", "quantity": 1 }
+      }
+    },
+    {
+      "id": "craftWoodenBow",
+      "status": "active",
+      "name": "Craft Wooden Bow",
+      "data": {
+        "description": "Shape the limbs and string the bow.",
+        "durationSeconds": 1800,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "woodworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ],
+        "inputs": [
+          { "item": "log", "quantity": 2 }
+        ],
+        "output": { "item": "woodenBow", "quantity": 1 }
+      }
+    },
+    {
+      "id": "craftWoodenShield",
+      "status": "active",
+      "name": "Craft Wooden Shield",
+      "data": {
+        "description": "Join the planks and reinforce the shield with iron.",
+        "durationSeconds": 1200,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "woodworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ],
+        "inputs": [
+          { "item": "woodenPlank", "quantity": 3 },
+          { "item": "ironIngot", "quantity": 1 }
+        ],
+        "output": { "item": "woodenShield", "quantity": 1 }
+      }
+    },
+    {
+      "id": "craftWoodenArrows",
+      "status": "active",
+      "name": "Craft Wooden Arrows",
+      "data": {
+        "description": "Cut straight shafts and fletch a bundle of ten arrows.",
+        "durationSeconds": 600,
+        "staminaCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "woodworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ],
+        "inputs": [
+          { "item": "branch", "quantity": 2 }
+        ],
+        "output": { "item": "woodenArrow", "quantity": 10 }
+      }
+    },
+    {
+      "id": "craftWoodenShaft",
+      "status": "active",
+      "name": "Craft Wooden Shaft",
+      "data": {
+        "description": "Straighten and smooth a shaft for a spear.",
+        "durationSeconds": 600,
+        "staminaCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "woodworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ],
+        "inputs": [
+          { "item": "log", "quantity": 1 }
+        ],
+        "output": { "item": "woodenShaft", "quantity": 1 }
+      }
+    }
+  ]
+}
