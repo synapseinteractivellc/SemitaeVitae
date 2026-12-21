@@ -18,17 +18,22 @@ async function checkVillageAndSave(browser) {
     'Village Square': [],
     'Training Yard': [],
     Woodlands: ['gatherBranches','collectDeadwood','gatherWildBerries','gatherMushrooms','gatherEdibleRoots'],
-    'Logging Grounds': ['fellTree'], "Carpenter's Workshop": ['sawLogs','carveToolHandle','carveWoodenStaff','craftWoodenBow','craftWoodenShield','craftWoodenArrows','craftWoodenShaft'],
+    'Logging Grounds': ['fellTree'], "Carpenter's Workshop": ['sawLogs','carveToolHandle'],
     Riverbank: ['fishRiver','swimLaps'], 'Woodland Trails': ['gatherMedicinalHerbs','exploreWoodlandTrails','silentMovement','listenSurroundings','localizeSounds'],
     'General Store': [],
+    Farmlands: ['harvestWheat','tendFields','millWheat'],
+    Tannery: ['skinAnimal','tanHide','craftLeatherGloves'],
+    "Tailor's Workshop": ['spinThread','weaveCloth','sewClothShirt'],
+    Tavern: ['butcherAnimal','bakeBread'],
+    "Jeweler's Workshop": ['polishGemstone','craftCopperRing'],
     'Your Home': ['meditation', 'resting'],
     Library: ['readHistory','mentalRehearsal'],
-    "Mage's Workshop": ['senseAmbientMana','senseInternalMana','manipulateMana','maintainManaFlow','infuseStone','manaRecovery'],
+    "Mage's Workshop": ['senseAmbientMana','senseInternalMana','manipulateMana','maintainManaFlow','infuseStone','manaRecovery','runeInscription'],
     Temple: ['meditation','introspection','contemplateSoul','examineSpiritualPhenomena','practiceRitualForms','prepareRitualSpace'],
-    Blacksmith: ['smeltIronOre', 'forgeIronNails', 'forgeIronDagger', 'forgeIronSword','forgeIronSpear','forgeIronAxe','forgeThrowingKnife'],
-    'Iron Mine': ['mineIronOre', 'breakStone', 'carryMaterials'], Herbalist: ['prepareMedicinalHerbs'], Outskirts: null,
+    Blacksmith: ['smeltIronOre', 'forgeIronNails'],
+    'Iron Mine': ['mineIronOre', 'breakStone', 'carryMaterials','mineCopperOre','searchGemstones'], Herbalist: ['prepareMedicinalHerbs','prepareMinorHealingSalve'], Outskirts: null,
   };
-  assert.equal(await page.locator('[data-location]').count(), 16);
+  assert.equal(await page.locator('[data-location]').count(), 21);
   for (const [name, offerings] of Object.entries(locations)) {
     const tile = page.locator('.tiles .tile').filter({ has: page.getByRole('heading', { name, exact: true }) });
     const visit = tile.locator('[data-location]');

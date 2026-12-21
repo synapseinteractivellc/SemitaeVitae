@@ -44,6 +44,18 @@
           {
             "id": "manaRecovery",
             "activity": { "type": "activity", "id": "manaRecovery" }
+          },
+          {
+            "id": "runeInscription",
+            "activity": { "type": "activity", "id": "runeInscription" }
+          },
+          {
+            "id": "magicalBinding",
+            "activity": { "type": "activity", "id": "magicalBinding" }
+          },
+          {
+            "id": "gemstoneEnchantment",
+            "activity": { "type": "activity", "id": "gemstoneEnchantment" }
           }
         ]
       }

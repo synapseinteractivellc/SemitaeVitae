@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "cooking",
+      "status": "active",
+      "name": "Cooking",
+      "data": {
+        "order": 440,
+        "description": "Prepare food through baking, roasting, simmering and preserving.",
+        "classification": {
+          "primary": "crafting",
+          "secondary": [
+            "survival"
+          ]
+        },
+        "tags": [
+          "food",
+          "preparation",
+          "heat",
+          "preservation",
+          "precision"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Wisdom",
+            "Control"
+          ],
+          "secondary": [
+            "Perception",
+            "Intelligence"
+          ],
+          "tertiary": [
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "foodQuality",
+          "ingredientEfficiency",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "bakeBread",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "cookFish",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "roastMeat",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "cookVegetableStew",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "makeBerryPreserve",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "cookHeartyStew",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "foodQuality": 0.45,
+            "ingredientEfficiency": 0.3,
+            "speed": 0.25
+          },
+          "original": {
+            "foodQuality": 0.45,
+            "ingredientEfficiency": 0.3,
+            "speed": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "foodQuality": 0.725,
+              "ingredientEfficiency": 0.15,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "foodQuality": 0.225,
+              "ingredientEfficiency": 0.65,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "foodQuality": 0.225,
+              "ingredientEfficiency": 0.15,
+              "speed": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

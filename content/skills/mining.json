@@ -63,6 +63,26 @@
             "effectId": "efficiency",
             "activityId": "breakStone",
             "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "mineCopperOre",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "searchGemstones",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "mineCopperOre",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "searchGemstones",
+            "rate": 1
           }
         ],
         "allocation": {

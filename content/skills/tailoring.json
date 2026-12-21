@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "tailoring",
+      "status": "active",
+      "name": "Tailoring",
+      "data": {
+        "order": 430,
+        "description": "Spin fiber, weave cloth and sew garments and padded armor.",
+        "classification": {
+          "primary": "crafting"
+        },
+        "tags": [
+          "fiber",
+          "textile",
+          "construction",
+          "precision",
+          "toolHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control",
+            "Agility"
+          ],
+          "secondary": [
+            "Wisdom",
+            "Perception"
+          ],
+          "tertiary": [
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "textileQuality",
+          "materialEfficiency",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "spinThread",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "weaveCloth",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "sewClothShirt",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "sewClothTrousers",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftPaddedArmor",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "textileQuality": 0.45,
+            "materialEfficiency": 0.3,
+            "speed": 0.25
+          },
+          "original": {
+            "textileQuality": 0.45,
+            "materialEfficiency": 0.3,
+            "speed": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "textileQuality": 0.725,
+              "materialEfficiency": 0.15,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "textileQuality": 0.225,
+              "materialEfficiency": 0.65,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "textileQuality": 0.225,
+              "materialEfficiency": 0.15,
+              "speed": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

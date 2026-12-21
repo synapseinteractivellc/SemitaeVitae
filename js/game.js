@@ -117,12 +117,14 @@ function inventoryView() {
     const details = facts.map((fact,i) => i < Math.floor(score) ? escapeContent(fact) : 'Not yet revealed');
     return `<article class="tile"><h3>${escapeContent(item.name)}</h3>
       <strong data-item="${item.id}">${character.inventory[item.id].toLocaleString()}</strong>
+      ${item.data.classification ? '<p>' + escapeContent(item.data.classification) + ' · ' +
+        escapeContent(SemitaeContent.get('rarity', item.data.rarity).name) + '</p>' : ''}
       <p data-properties="${item.id}">Properties · ${details.join(' · ') || 'Undefined'}</p>
       <button data-examine="${item.id}">Examine</button></article>`;
   });
   return '<h1>Inventory</h1><p>Examination repeats without consuming the item. ' +
     'Identify can reveal more detail. Weapons cannot be equipped yet.</p>' +
-    '<p class="muted">Rarity, magical characteristics and condition are not defined for these items.</p>' +
+    '<p class="muted">Rarity is shown where defined. Magical characteristics and condition are undefined.</p>' +
     '<p id="examine-cost"></p><div class="tiles">' + (cards.join('') || '<p>Your inventory is empty.</p>') + '</div>';
 }
 
@@ -149,7 +151,7 @@ function renderTab(tab) {
   let html = '';
   switch (tab) {
     case 'Village':
-      renderLocation(STARTING_LOCATION);
+      renderLocation(WORLD.location(character.locationId)?.data.travel ? character.locationId : STARTING_LOCATION);
       return;
     case 'Character':
       html = `<h1>Attributes</h1><p class="muted">Free attribute points: ${character.freePoints}</p>
@@ -259,7 +261,13 @@ function updateActionButtons() {
       const stack = ({ item, quantity }) => quantity + ' × ' + SemitaeContent.get('item', item).name +
         ' (owned ' + (character.inventory[item] ?? 0).toLocaleString() + ')';
       const required = action.inputs ? 'Requires ' + action.inputs.map(stack).join(' + ') + ' → ' : '';
-      const line = required + (action.successChance === undefined ? 'Produces ' : 'On success · ') + stack(action.output);
+      let line = required + (action.successChance === undefined ? 'Produces ' : 'On success · ') + stack(action.output);
+      if (action.inputs) {
+        const cycles = materialLimit(character, action.inputs);
+        const units = cycles * action.output.quantity;
+        line += ' · Maximum from materials: ' + units.toLocaleString() + (units === 1 ? ' unit' : ' units') +
+          ' (' + cycles.toLocaleString() + (cycles === 1 ? ' cycle)' : ' cycles)');
+      }
       if (recipe.textContent !== line) recipe.textContent = line;
     }
     button.title = blocked || (!offeringAvailable(character, action) ? 'Not yet available' : reason);
@@ -289,14 +297,14 @@ function updateActionDurations() {
       if (result.textContent !== message) result.textContent = message;
     }
     const costs = [profile.staminaCost.toFixed(2) + ' SP'];
-    if (profile.manaCost) costs.push(profile.manaCost.toFixed(2) + ' Mana');
-    if (profile.focusCost) costs.push(profile.focusCost.toFixed(2) + ' Focus');
+    if (profile.manaCost || profile.output || profile.selection?.id === 'enchanting') costs.push(profile.manaCost.toFixed(2) + ' Mana');
+    if (profile.focusCost || profile.output || profile.selection?.id === 'enchanting') costs.push(profile.focusCost.toFixed(2) + ' Focus');
     if (profile.id === 'manaRecovery') costs.push('+' + RESOURCE_DEFINITIONS.Mana.dedicated * 100 + '% Mana/min');
     if (profile.id === 'meditation') costs.push('+' + (profile.focusRecovery * RESOURCE_DEFINITIONS.Focus.dedicated * 100).toFixed(2) + '% Focus/min');
     tile.querySelector('[data-action-cost]').textContent = costs.join(' · ');
     const duration = profile.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed();
     tile.querySelector('[data-action-duration]').textContent = Number(duration.toFixed(2)) + 's' +
-      (profile.selection || profile.manaCost || profile.focusCost || profile.id === 'manaRecovery' ? ' · ' + Number((profile.duration / 60).toFixed(2)) + ' world min' : '');
+      (profile.output || profile.selection || profile.manaCost || profile.focusCost || profile.id === 'manaRecovery' ? ' · ' + Number((profile.duration / 60).toFixed(2)) + ' world min' : '');
     tile.querySelector('[data-action-benefits]').textContent = Object.entries(contextualBenefits(character, id))
       .filter(([key, value]) => key !== 'success' && value > 0)
       .map(([key, value]) => `${BENEFIT_LABELS[key] ?? key}: +${(value * 100).toFixed(2)}%`).join(' · ');
@@ -430,10 +438,27 @@ getElement('nav').addEventListener('click', (event) => {
   if (event.target.dataset.tab) renderTab(event.target.dataset.tab);
 });
 
+function visitLocation(id) {
+  if (!settleSimulation()) return;
+  if (!travelTo(character, id)) {
+    if (activeAction?.id === 'sleeping') actionStatus = 'Wake up before travelling.';
+    return;
+  }
+  renderLocation(id);
+  updateResources();
+  updateTimeDisplay();
+  saveCharacter(true);
+}
+
+function tripLabel(from, to) {
+  const seconds = travelSeconds(from, to);
+  return seconds ? ' · ' + seconds / 60 + ' world min' : '';
+}
+
 function locationTile(place) {
   const locked = !locationAvailable(character, place);
   return `<article class="tile"><h3>${escapeContent(place.name)}</h3><p>${escapeContent(place.data.description)}</p>
-    <button data-location="${place.id}" ${locked ? 'disabled title="Not yet available" aria-label="Not yet available"' : ''}>${locked ? LOCK_ICON : 'Visit'}</button>
+    <button data-location="${place.id}" ${locked ? 'disabled title="Not yet available" aria-label="Not yet available"' : ''}>${locked ? LOCK_ICON : 'Visit' + tripLabel(character.locationId, place.id)}</button>
   </article>`;
 }
 
@@ -452,6 +477,10 @@ function selectionControls(action, choices) {
     });
     return `<label>${label}<select data-practice="${field}">${entries.join('')}</select></label>`;
   }
+  if (action.output || s.id === 'enchanting') {
+    const label = action.output ? 'Product' : 'Practice';
+    return '<div class="practice-controls">' + select(label, 'subject', choices) + '</div>';
+  }
   const focuses = choices.filter(o => o.selection.subject === s.subject);
   return '<div class="practice-controls">' + select('Subject', 'subject', [...subjects.values()]) +
     select(s.id === 'libraryStudy' ? 'Approach' : 'Focus', 'focus', focuses) + '</div>';
@@ -465,7 +494,9 @@ function offeringList(offerings) {
     groups.get(key).push(action);
   }
   return [...groups].map(([key, choices]) => {
-    const selected = choices.find(o => o.selection && o.id === character.selections[key]) ?? choices[0];
+    const job = suspendedAction ?? beforeSleep?.suspended ?? beforeSleep?.active ?? activeAction;
+    const selected = choices.find(o => o.selection && o.id === character.selections[key]) ??
+      choices.find(o => o.offeringId === job?.offeringId) ?? choices[0];
     return offeringTile(selected, choices);
   }).join('');
 }
@@ -516,7 +547,7 @@ function renderLocation(id) {
     ${children.length ? `<div class="tiles">${children.map(locationTile).join('')}</div>` : ''}
     ${offerings.length ? `<div class="action-list">${offeringList(offerings)}</div>` : ''}
     ${!children.length && !offerings.length ? '<p class="muted">Actions will unlock in a future release.</p>' : ''}
-    ${parent && id !== STARTING_LOCATION ? `<button id="back" data-location="${parent.id}">Return to ${escapeContent(parent.name)}</button>` : ''}`;
+    ${parent && id !== STARTING_LOCATION ? `<button id="back" data-location="${parent.id}">Return to ${escapeContent(parent.name)}${tripLabel(id, parent.id)}</button>` : ''}`;
   updateActionButtons();
   updateActionDurations();
 }
@@ -556,7 +587,7 @@ getElement('content').addEventListener('click', (event) => {
     return;
   }
   const locationButton = event.target.closest('[data-location]');
-  if (locationButton && !locationButton.disabled) renderLocation(locationButton.dataset.location);
+  if (locationButton && !locationButton.disabled) visitLocation(locationButton.dataset.location);
 });
 
 // Delegation keeps the checkbox functional after the Skills tab is rerendered.

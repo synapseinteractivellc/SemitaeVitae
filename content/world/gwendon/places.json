@@ -219,6 +219,10 @@
           {
             "id": "forgeThrowingKnife",
             "activity": { "type": "activity", "id": "forgeThrowingKnife" }
+          },
+          {
+            "id": "smeltCopperOre",
+            "activity": { "type": "activity", "id": "smeltCopperOre" }
           }
         ]
       }
@@ -236,6 +240,22 @@
           {
             "id": "prepareMedicinalHerbs",
             "activity": { "type": "activity", "id": "prepareMedicinalHerbs" }
+          },
+          {
+            "id": "prepareMinorHealingSalve",
+            "activity": { "type": "activity", "id": "prepareMinorHealingSalve" }
+          },
+          {
+            "id": "prepareMinorStaminaPotion",
+            "activity": { "type": "activity", "id": "prepareMinorStaminaPotion" }
+          },
+          {
+            "id": "prepareMinorManaPotion",
+            "activity": { "type": "activity", "id": "prepareMinorManaPotion" }
+          },
+          {
+            "id": "prepareMinorFocusPotion",
+            "activity": { "type": "activity", "id": "prepareMinorFocusPotion" }
           }
         ]
       }
@@ -273,6 +293,14 @@
           {
             "id": "carryMaterials",
             "activity": { "type": "activity", "id": "carryMaterials" }
+          },
+          {
+            "id": "mineCopperOre",
+            "activity": { "type": "activity", "id": "mineCopperOre" }
+          },
+          {
+            "id": "searchGemstones",
+            "activity": { "type": "activity", "id": "searchGemstones" }
           }
         ]
       }

@@ -88,6 +88,23 @@
     {"id": "spiritualDetection", "status": "active", "name": "Spiritual Detection", "data": {"implementation": "inactive"}},
     {"id": "spiritualExamination", "status": "active", "name": "Spiritual Examination", "data": {"implementation": "inactive"}},
     {"id": "spiritualLocalization", "status": "active", "name": "Spiritual Localization", "data": {"implementation": "inactive"}},
-    {"id": "spiritualRange", "status": "active", "name": "Spiritual Range", "data": {"implementation": "inactive"}}
+    {"id": "spiritualRange", "status": "active", "name": "Spiritual Range", "data": {"implementation": "inactive"}},
+    {"id": "leatherQuality", "status": "active", "name": "Leather Quality", "data": {"implementation": "inactive"}},
+    {"id": "textileQuality", "status": "active", "name": "Textile Quality", "data": {"implementation": "inactive"}},
+    {"id": "foodQuality", "status": "active", "name": "Food Quality", "data": {"implementation": "inactive"}},
+    {"id": "ingredientEfficiency", "status": "active", "name": "Ingredient Efficiency", "data": {"implementation": "inactive"}},
+    {"id": "alchemicalQuality", "status": "active", "name": "Alchemical Quality", "data": {"implementation": "inactive"}},
+    {"id": "reagentEfficiency", "status": "active", "name": "Reagent Efficiency", "data": {"implementation": "inactive"}},
+    {"id": "preparationStability", "status": "active", "name": "Preparation Stability", "data": {"implementation": "inactive"}},
+    {"id": "enchantmentQuality", "status": "active", "name": "Enchantment Quality", "data": {"implementation": "inactive"}},
+    {"id": "enchantmentStability", "status": "active", "name": "Enchantment Stability", "data": {"implementation": "inactive"}},
+    {"id": "jewelryQuality", "status": "active", "name": "Jewelry Quality", "data": {"implementation": "inactive"}},
+    {"id": "agriculturalYield", "status": "active", "name": "Agricultural Yield", "data": {"implementation": "inactive"}},
+    {"id": "cropQuality", "status": "active", "name": "Crop Quality", "data": {"implementation": "inactive"}},
+    {"id": "cultivationEfficiency", "status": "active", "name": "Cultivation Efficiency", "data": {"implementation": "inactive"}},
+    {"id": "hideQuality", "status": "active", "name": "Hide Quality", "data": {"implementation": "inactive"}},
+    {"id": "hideYield", "status": "active", "name": "Hide Yield", "data": {"implementation": "inactive"}},
+    {"id": "usableYield", "status": "active", "name": "Usable Yield", "data": {"implementation": "inactive"}},
+    {"id": "productQuality", "status": "active", "name": "Product Quality", "data": {"implementation": "inactive"}}
   ]
 }

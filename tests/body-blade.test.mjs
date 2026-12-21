@@ -8,7 +8,7 @@ const scenario = (name, fn) => test(name, () => harness.run(fn));
 scenario('catalog counts, four free training areas, refinement profiles and authored configurations', () => {
   assert.equal(SemitaeContent.byPrimary('martial').length,9);
   assert.equal(SemitaeContent.byPrimary('physical').length,12);
-  assert.equal(Object.keys(SKILLS).length,41);
+  assert.equal(Object.keys(SKILLS).length,50);
   const c = fixture();
   const areas = WORLD.children('trainingYard');
   assert.deepEqual(areas.map(a=>a.id),['martialYard','archeryRange','exerciseYard','obstacleCourse']);

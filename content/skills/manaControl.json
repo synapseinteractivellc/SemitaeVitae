@@ -75,6 +75,16 @@
             "effectId": "speed",
             "activityId": "maintainManaFlow",
             "rate": 1
+          },
+          {
+            "effectId": "manaEfficiency",
+            "activityId": "runeInscription",
+            "rate": 1
+          },
+          {
+            "effectId": "manaEfficiency",
+            "activityId": "magicalBinding",
+            "rate": 1
           }
         ],
         "allocation": {

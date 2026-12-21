@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "butchering",
+      "status": "active",
+      "name": "Butchering",
+      "data": {
+        "order": 500,
+        "description": "Process animal carcasses into usable cuts of meat.",
+        "classification": {
+          "primary": "gathering",
+          "secondary": [
+            "crafting"
+          ]
+        },
+        "tags": [
+          "animal",
+          "food",
+          "extraction",
+          "preparation",
+          "preservation",
+          "precision",
+          "toolHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Perception",
+            "Strength"
+          ],
+          "tertiary": [
+            "Intelligence",
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "usableYield",
+          "productQuality",
+          "speed",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "butcherAnimal",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "butcherAnimal",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "usableYield": 0.35,
+            "productQuality": 0.35,
+            "speed": 0.2,
+            "efficiency": 0.1
+          },
+          "original": {
+            "usableYield": 0.35,
+            "productQuality": 0.35,
+            "speed": 0.2,
+            "efficiency": 0.1
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "yield",
+            "name": "Yield",
+            "exceptional": false,
+            "weights": {
+              "usableYield": 0.675,
+              "productQuality": 0.175,
+              "speed": 0.1,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "usableYield": 0.175,
+              "productQuality": 0.675,
+              "speed": 0.1,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "usableYield": 0.175,
+              "productQuality": 0.175,
+              "speed": 0.6,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "usableYield": 0.175,
+              "productQuality": 0.175,
+              "speed": 0.1,
+              "efficiency": 0.55
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

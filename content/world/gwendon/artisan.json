@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "farmlands",
+      "status": "active",
+      "name": "Farmlands",
+      "data": {
+        "description": "Help bring in the harvest and take home a share of the crops. The mill is open to everyone.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "travel": {
+          "from": "gwendon",
+          "seconds": 300
+        },
+        "available": true,
+        "order": 81,
+        "offerings": [
+          {
+            "id": "harvestWheat",
+            "activity": { "type": "activity", "id": "harvestWheat" }
+          },
+          {
+            "id": "harvestVegetables",
+            "activity": { "type": "activity", "id": "harvestVegetables" }
+          },
+          {
+            "id": "harvestFiberCrops",
+            "activity": { "type": "activity", "id": "harvestFiberCrops" }
+          },
+          {
+            "id": "tendFields",
+            "activity": { "type": "activity", "id": "tendFields" }
+          },
+          {
+            "id": "millWheat",
+            "activity": { "type": "activity", "id": "millWheat" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tannery",
+      "status": "active",
+      "name": "Tannery",
+      "data": {
+        "description": "Skin animals supplied by the village, tan hides and shape leather into sturdy goods.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "travel": {
+          "from": "gwendon",
+          "seconds": 240
+        },
+        "available": true,
+        "order": 82,
+        "offerings": [
+          {
+            "id": "skinAnimal",
+            "activity": { "type": "activity", "id": "skinAnimal" }
+          },
+          {
+            "id": "tanHide",
+            "activity": { "type": "activity", "id": "tanHide" }
+          },
+          {
+            "id": "craftLeatherGloves",
+            "activity": { "type": "activity", "id": "craftLeatherGloves" }
+          },
+          {
+            "id": "craftLeatherBoots",
+            "activity": { "type": "activity", "id": "craftLeatherBoots" }
+          },
+          {
+            "id": "craftLeatherArmor",
+            "activity": { "type": "activity", "id": "craftLeatherArmor" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailorsWorkshop",
+      "status": "active",
+      "name": "Tailor's Workshop",
+      "data": {
+        "description": "Spin plant fibers into thread, weave cloth and sew garments.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "travel": {
+          "from": "gwendon",
+          "seconds": 180
+        },
+        "available": true,
+        "order": 83,
+        "offerings": [
+          {
+            "id": "spinThread",
+            "activity": { "type": "activity", "id": "spinThread" }
+          },
+          {
+            "id": "weaveCloth",
+            "activity": { "type": "activity", "id": "weaveCloth" }
+          },
+          {
+            "id": "sewClothShirt",
+            "activity": { "type": "activity", "id": "sewClothShirt" }
+          },
+          {
+            "id": "sewClothTrousers",
+            "activity": { "type": "activity", "id": "sewClothTrousers" }
+          },
+          {
+            "id": "craftPaddedArmor",
+            "activity": { "type": "activity", "id": "craftPaddedArmor" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tavern",
+      "status": "active",
+      "name": "Tavern",
+      "data": {
+        "description": "Work at the butcher’s block or turn your harvest into meals and preserves.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "travel": {
+          "from": "gwendon",
+          "seconds": 120
+        },
+        "available": true,
+        "order": 84,
+        "offerings": [
+          {
+            "id": "butcherAnimal",
+            "activity": { "type": "activity", "id": "butcherAnimal" }
+          },
+          {
+            "id": "bakeBread",
+            "activity": { "type": "activity", "id": "bakeBread" }
+          },
+          {
+            "id": "cookFish",
+            "activity": { "type": "activity", "id": "cookFish" }
+          },
+          {
+            "id": "roastMeat",
+            "activity": { "type": "activity", "id": "roastMeat" }
+          },
+          {
+            "id": "cookVegetableStew",
+            "activity": { "type": "activity", "id": "cookVegetableStew" }
+          },
+          {
+            "id": "makeBerryPreserve",
+            "activity": { "type": "activity", "id": "makeBerryPreserve" }
+          },
+          {
+            "id": "cookHeartyStew",
+            "activity": { "type": "activity", "id": "cookHeartyStew" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "jewelersWorkshop",
+      "status": "active",
+      "name": "Jeweler's Workshop",
+      "data": {
+        "description": "Polish rough stones, shape copper and set gemstones in jewelry.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "travel": {
+          "from": "gwendon",
+          "seconds": 180
+        },
+        "available": true,
+        "order": 85,
+        "offerings": [
+          {
+            "id": "polishGemstone",
+            "activity": { "type": "activity", "id": "polishGemstone" }
+          },
+          {
+            "id": "craftCopperRing",
+            "activity": { "type": "activity", "id": "craftCopperRing" }
+          },
+          {
+            "id": "craftCopperPendant",
+            "activity": { "type": "activity", "id": "craftCopperPendant" }
+          },
+          {
+            "id": "craftGemstoneRing",
+            "activity": { "type": "activity", "id": "craftGemstoneRing" }
+          },
+          {
+            "id": "craftGemstonePendant",
+            "activity": { "type": "activity", "id": "craftGemstonePendant" }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -111,6 +111,13 @@ function checkRelationships(records) {
       });
     }
     const data = record.data;
+    if (record.type === 'item' && data.rarity) {
+      resolveRecord(records, record.status, reject, 'rarity', data.rarity, 'rarity');
+    }
+    if (record.type === 'location' && data.travel) {
+      if (record.id === data.travel.from) reject('travel/from', 'Travel must connect distinct locations');
+      resolveRecord(records, record.status, reject, 'location', data.travel.from, 'travel/from');
+    }
     if (record.type === 'activity') {
       if (data.selection) {
         const { id, name, subject, focus } = data.selection;

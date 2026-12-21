@@ -27,6 +27,35 @@ function activityEffectiveness(c, action) {
   return fatigueEffect(c);
 }
 
+// Full cycles affordable from the current ledger, independent of recoverable resources.
+function materialLimit(c, inputs) {
+  return Math.min(...inputs.map(({ item, quantity }) => Math.floor((c.inventory[item] ?? 0) / quantity)));
+}
+
+// A route is bidirectional. Browsing, rerendering and restoring a save never charge travel.
+function travelSeconds(from, to) {
+  for (const [id, other] of [[from, to], [to, from]]) {
+    const route = WORLD.location(id)?.data.travel;
+    if (route?.from === other) return route.seconds;
+  }
+  return 0;
+}
+
+function travelTo(c, id) {
+  if (!locationAvailable(c, WORLD.location(id))) return false;
+  const seconds = travelSeconds(c.locationId, id);
+  if (seconds) {
+    if (activeAction?.id === 'sleeping' || hasPendingDiscovery(c) || growthBlocked(c)) return false;
+    // Work is paused while walking. Only the trip advances, with ordinary light exertion.
+    c.elapsedWorldTime += seconds;
+    updateFatigue(c, 'light', seconds);
+    regenerateStamina(c, seconds, 'light');
+    advanceMentalResources(c, seconds);
+  }
+  c.locationId = id;
+  return true;
+}
+
 function productionBlock(c, { inputs, output }) {
   for (const input of inputs ?? []) {
     if ((c.inventory[input.item] ?? 0) < input.quantity) {

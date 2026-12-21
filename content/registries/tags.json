@@ -106,6 +106,17 @@
     {"id": "ceremony", "status": "active", "name": "Ceremony", "data": {}},
     {"id": "soul", "status": "active", "name": "Soul", "data": {}},
     {"id": "system", "status": "active", "name": "System", "data": {}},
-    {"id": "identification", "status": "active", "name": "Identification", "data": {}}
+    {"id": "identification", "status": "active", "name": "Identification", "data": {}},
+    {"id": "leather", "status": "active", "name": "Leather", "data": {}},
+    {"id": "textile", "status": "active", "name": "Textile", "data": {}},
+    {"id": "reagent", "status": "active", "name": "Reagent", "data": {}},
+    {"id": "transformation", "status": "active", "name": "Transformation", "data": {}},
+    {"id": "experimentation", "status": "active", "name": "Experimentation", "data": {}},
+    {"id": "enchantment", "status": "active", "name": "Enchantment", "data": {}},
+    {"id": "inscription", "status": "active", "name": "Inscription", "data": {}},
+    {"id": "binding", "status": "active", "name": "Binding", "data": {}},
+    {"id": "magicalCrafting", "status": "active", "name": "Magical Crafting", "data": {}},
+    {"id": "gemstone", "status": "active", "name": "Gemstone", "data": {}},
+    {"id": "ornamentation", "status": "active", "name": "Ornamentation", "data": {}}
   ]
 }

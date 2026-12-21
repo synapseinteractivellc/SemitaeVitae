@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "skinning",
+      "status": "active",
+      "name": "Skinning",
+      "data": {
+        "order": 490,
+        "description": "Separate hides for leather production.",
+        "classification": {
+          "primary": "gathering",
+          "secondary": [
+            "crafting"
+          ]
+        },
+        "tags": [
+          "animal",
+          "extraction",
+          "harvesting",
+          "preservation",
+          "precision"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control",
+            "Perception"
+          ],
+          "secondary": [
+            "Agility",
+            "Wisdom"
+          ],
+          "tertiary": [
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "hideQuality",
+          "hideYield",
+          "speed",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "skinAnimal",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "skinAnimal",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "hideQuality": 0.45,
+            "hideYield": 0.3,
+            "speed": 0.15,
+            "efficiency": 0.1
+          },
+          "original": {
+            "hideQuality": 0.45,
+            "hideYield": 0.3,
+            "speed": 0.15,
+            "efficiency": 0.1
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "hideQuality": 0.725,
+              "hideYield": 0.15,
+              "speed": 0.075,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "yield",
+            "name": "Yield",
+            "exceptional": false,
+            "weights": {
+              "hideQuality": 0.225,
+              "hideYield": 0.65,
+              "speed": 0.075,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "hideQuality": 0.225,
+              "hideYield": 0.15,
+              "speed": 0.575,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "hideQuality": 0.225,
+              "hideYield": 0.15,
+              "speed": 0.075,
+              "efficiency": 0.55
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -309,6 +309,66 @@
             "effectId": "focusEfficiency",
             "activityId": "introspection",
             "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "harvestWheat",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "harvestFiberCrops",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "tendFields",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "millWheat",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "tanHide",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "mineCopperOre",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "harvestWheat",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "harvestFiberCrops",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "tendFields",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "millWheat",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "tanHide",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "mineCopperOre",
+            "rate": 1
           }
         ],
         "allocation": {

@@ -121,6 +121,7 @@
       "status": "active",
       "name": "Carve Tool Handle",
       "data": {
+        "selection": {"id":"woodworking","name":"Woodworking","subject":"Tool Handle","focus":"Production"},
         "description": "Shape a branch into a grip for an iron dagger or sword.",
         "durationSeconds": 300,
         "staminaCost": 3,
@@ -155,6 +156,7 @@
       "status": "active",
       "name": "Carve Wooden Staff",
       "data": {
+        "selection": {"id":"woodworking","name":"Woodworking","subject":"Wooden Staff","focus":"Production"},
         "description": "Trim a log and smooth the shaft.",
         "durationSeconds": 900,
         "staminaCost": 5,

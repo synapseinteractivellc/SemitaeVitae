@@ -116,6 +116,7 @@
       "name": "Smelt Iron Ore",
       "status": "active",
       "data": {
+        "selection": {"id":"smelting","name":"Smelting","subject":"Iron Ingot","focus":"Production"},
         "description": "Tend the furnace and separate iron from slag.",
         "durationSeconds": 600,
         "staminaCost": 3,
@@ -155,6 +156,7 @@
       "name": "Forge Iron Nails",
       "status": "active",
       "data": {
+        "selection": {"id":"smithing","name":"Smithing","subject":"Iron Nails","focus":"Production"},
         "description": "Draw out the iron and shape each nail.",
         "durationSeconds": 300,
         "staminaCost": 4,
@@ -190,6 +192,7 @@
       "name": "Forge Iron Dagger",
       "status": "active",
       "data": {
+        "selection": {"id":"smithing","name":"Smithing","subject":"Iron Dagger","focus":"Production"},
         "description": "Shape the blade, then grind and finish the edge.",
         "durationSeconds": 900,
         "staminaCost": 8,
@@ -226,6 +229,7 @@
       "name": "Forge Iron Sword",
       "status": "active",
       "data": {
+        "selection": {"id":"smithing","name":"Smithing","subject":"Iron Sword","focus":"Production"},
         "description": "Shape the blade, then grind and finish the edge.",
         "durationSeconds": 1800,
         "staminaCost": 15,

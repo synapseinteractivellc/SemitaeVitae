@@ -214,8 +214,11 @@
       }
     },
     "item": {
+      "dependencies": { "classification": ["rarity"], "rarity": ["classification"] },
       "type": "object", "additionalProperties": false,
       "properties": {
+        "classification": { "$ref": "#/definitions/description" },
+        "rarity": { "$ref": "#/definitions/id" },
         "properties": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/definitions/description" } }
       }
     },
@@ -283,6 +286,13 @@
       "required": ["description", "available", "order", "parent", "offerings"],
       "properties": {
         "description": { "$ref": "#/definitions/description" },
+        "travel": {
+          "type": "object", "additionalProperties": false, "required": ["from","seconds"],
+          "properties": {
+            "from": { "$ref": "#/definitions/id" },
+            "seconds": { "$ref": "#/definitions/duration" }
+          }
+        },
         "available": { "type": "boolean" },
         "order": { "type": "integer", "minimum": 0 },
         "tags": { "$ref": "#/definitions/ids" },

@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Current pre-alpha release · **v0.0.6.2.4 — Mind and Mana** (December 20, 2026). The broader Diversity catalog remains in development.
+> Current pre-alpha release · **v0.0.6.2.5 — The Village Artisan** (December 21, 2026). The broader Diversity catalog remains in development.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -8,7 +8,9 @@
 
 Developer references: [Content authoring guide](docs/content-authoring.md) · [Generated content reference](docs/content-reference.md) · [Foundations acceptance report](docs/foundations-completion.md) · [Persistence architecture](docs/foundations-persistence.md) · [Indexing and performance](docs/foundations-indexes.md)
 
-## Current release — Mind and Mana
+## Current release — The Village Artisan
+
+Work the village fields, process hides and meat, or follow a gemstone from the Iron Mine to a finished ring. Nine new skills complete the eight primary Crafting and nine primary Gathering skills.
 
 Read at the Library, experiment with mana at the Mage’s Workshop or meditate in the Temple. Examine your possessions through Inventory to discover Identify.
 
@@ -16,8 +18,8 @@ Visit the Training Yard for martial and physical training, swim at the Riverbank
 
 The Foundations architecture preserves Growth's playable content while moving definitions into validated JSON, shared registries, derived indexes and an explicit publication manifest. It separates permanent accomplishments from current skill ownership and presentation history, and restores interrupted activities, recovery and sleep.
 
-- Ten general skill slots, 41 discoverable Common skills and 91 repeatable activity configurations.
-- Fifteen accessible sites and one locked site in Gwendon, plus four open Training Yard areas. Inventory tracks 24 items.
+- Ten general skill slots, 50 discoverable Common skills and 128 repeatable activity configurations.
+- Twenty accessible sites and one locked site in Gwendon, plus four open Training Yard areas. Inventory tracks 57 items.
 - Character creation, local persistence, contextual skill discovery, acceptance, declining and configurable rediscovery.
 - Skill levels 1–100, XP, familiarity, diminishing returns, breakthroughs at 50 and 75, hybrid refinements and permanent mastery records.
 - Twelve attributes, natural development, free-point allocation and contextual skill benefits.
@@ -27,7 +29,7 @@ The Foundations architecture preserves Growth's playable content while moving de
 
 Foundations baseline commit · [`84d4ed9`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/84d4ed98c30a208aafc9355307ae1ca29948558d). [Deployment \#29](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50596264033) succeeded. Final acceptance reported 146/146 automated tests, five browser suites and 14,600 matching skill-effect comparisons against Growth. Physical mobile performance and existing-browser cache behavior remain verification items.
 
-**Body and Blade saves carry forward.** Earlier schema 2 saves start with full Focus, empty examination records and Mana and Focus targets of 100%. Continue in the same browser and origin. The schema 2 slot, Training Yard ID, prior offerings, familiarity, skill records and possessions remain intact. Older saves begin with no saved training preferences.
+**Mind and Mana saves carry forward.** Existing recipe IDs, quantities, examination progress and active orders are preserved. Pre-Mind schema 2 saves start with full Focus, empty examination records and Mana and Focus targets of 100%. Continue in the same browser and origin. The schema 2 slot, Training Yard ID, prior offerings, familiarity, skill records and possessions remain intact. Older saves begin with no saved training preferences.
 
 **Upgrading from The Working Village.** Existing items and skills are preserved. An unfinished pre-update dagger or sword without a handle stops with a System Log notice. No materials are spent. Carve a handle and restart the order.
 
@@ -35,20 +37,44 @@ Foundations baseline commit · [`84d4ed9`](https://github.com/synapseinteractive
 
 ### Current playable skills and locations
 
-Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing, Balance, Woodcutting, Woodworking, Herbalism, Foraging, Fishing, Navigation, Basic Spearmanship, Basic Axemanship, Basic Dagger Wielding, Basic Archery, Basic Shield Handling, Basic Staves, Basic Throwing, Flexibility, Sprinting, Climbing, Swimming, Jumping, Stealth, Visualization, Listening, Mana Control, Mana Infusion, Ritualism, Soul Awareness and Identify.
+Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing, Balance, Woodcutting, Woodworking, Herbalism, Foraging, Fishing, Navigation, Basic Spearmanship, Basic Axemanship, Basic Dagger Wielding, Basic Archery, Basic Shield Handling, Basic Staves, Basic Throwing, Flexibility, Sprinting, Climbing, Swimming, Jumping, Stealth, Visualization, Listening, Mana Control, Mana Infusion, Ritualism, Soul Awareness, Identify, Leatherworking, Tailoring, Cooking, Alchemy, Enchanting, Jewelcrafting, Farming, Skinning and Butchering.
 
-The Village Square and General Store are also accessible. Only the Outskirts remain locked. Moving between sites is immediate. Exploring the trails trains Navigation without relocating the character or revealing new sites. You cannot forget skills or equip weapons.
+The Village Square and General Store are also accessible. Only the Outskirts remain locked. Exploring the trails trains Navigation without relocating the character or revealing new sites. You cannot forget skills or equip weapons.
 
 Gather branches in the Woodlands, mine ore, break stone or carry materials at the Iron Mine, or meditate and rest at home.
 
 The Blacksmith uses two ore per ingot. One ingot makes ten nails. A dagger takes one ingot and a sword takes three. Each blade also requires one Tool Handle, carved from a single Branch. Each cycle consumes its ingredients and awards the full output together at completion. A shortage stops repetition. Stopping early discards partial work and keeps ingredients. Recovery, sleep and saved sessions preserve interrupted work. Only one activity runs at a time.
+
+### The Village Artisan
+
+| From Gwendon | World minutes each way | Work available |
+|---|---:|---|
+| Farmlands | 5 | Harvest wheat, vegetables and plant fiber, tend fields and mill wheat |
+| Tannery | 4 | Skin animals, tan hides and make leather gloves, boots and armor |
+| Tailor’s Workshop | 3 | Spin thread, weave cloth and sew shirts, trousers and padded armor |
+| Tavern | 2 | Butcher animals, bake bread, cook fish, roast meat, make stews and preserve berries |
+| Jeweler’s Workshop | 3 | Polish gemstones and make copper or gemstone rings and pendants |
+
+Trips on these five routes resolve in one step. They advance world time even when the simulation is paused. Walking incurs light fatigue and ordinary light recovery without charging the Time Bank or advancing the interrupted job. Use Return to Gwendon to travel back. Checking Inventory or reloading charges no trip. Other sites retain immediate navigation.
+
+**First order.** Harvest five Wheat and mill them into three Flour. Take the flour to the Tavern, choose Bread and press Begin. Two Flour yield one Bread. Production stops with one Flour left. For a longer chain, harvest Plant Fiber, spin Thread, weave Cloth and sew a shirt.
+
+**Recipe controls.** The product selector remembers the preview separately from the running order. Press Begin to switch. Smithing, smelting and woodworking use the same controls with their original recipe IDs. Maximum cycles equal the smallest whole ratio of owned to required quantities across ingredients. Multiply by output per cycle for maximum units. This excludes recoverable resource limits. No ingredients are reserved. Inputs and output change together on completion. Missing ingredients stop repetition. Pauses, recovery, sleep and reload preserve unfinished work.
+
+**Other facilities.** Gather copper and search for rough gemstones at the Iron Mine. The Blacksmith smelts two Copper Ore into one Copper Ingot. Gemstone searches roll once on completion at 25%. Failure gives normal progression without an item. Mining improves speed and Stamina efficiency. Detection bonuses remain inactive. The Herbalist makes a healing salve and three potions from Prepared Herbs and foraged materials. The Mage’s Workshop supplies all samples for Rune Inscription, Magical Binding and Gemstone Enchantment.
+
+**Balance.** All nine new Common skills use the 40% inherent and 60% refinable split, Balanced and ordinary refinements. Discovery requires 150 points. Per nominal world minute a primary contributes 10 discovery or 10 base XP, a secondary 4 or 3. Existing fatigue, familiarity (20% floor), breakthroughs and mastery apply. Each specialized profile assigns half its refinable weight to the named effect and splits the remainder in the original proportions.
+
+Duration and each resource cost divide their base by one plus the sum of relevant allocated points divided by 100. Each new skill improves the speed of its own work. Leatherworking, Skinning and Butchering can also reduce Stamina costs. Breathing, Concentration and Mana Control apply only in linked contexts. Enchanting uses light exertion. Other new work uses the existing strenuous production rates. Enchanting costs 5/3, 15/5 or 20/5 Mana/Focus. Alchemy and jewelry cost Focus and Stamina only. See [recipes](docs/content-reference.md#production), [resource costs and rates](docs/content-reference.md#activities), [effects](docs/content-reference.md#skill-effects-and-contexts) and [item properties](docs/content-reference.md#items).
+
+The village supplies unlimited fields, carcasses and minor components. All 33 new items are Common stacks with an authored category and two examinable facts. Finished products are possessions only. Consumption, equipment, crop simulation, functional enchantments, quality, stability rolls, yield and material savings remain deferred. Anatomical Insight is a future Butchering refinement with no current qualification or bonus.
 
 ### Mind and Mana playtest values
 
 - **Library** offers History, Natural World, Magical Theory, Anatomy, Crafting Theory and The System. Read for 10 world minutes and 3 Focus, Study for 20 and 8, or Visualize for 15 and 6. These train mental skills only. Mental Rehearsal takes 10 minutes and 4 Focus.
 - **Mage's Workshop** offers ambient and internal sensing, manipulation, sustained flow, contact infusion and Mana Recovery. Stone, iron and wood are supplied. Infusion never spends or produces inventory.
 - **Temple** offers Meditation, Introspection, Contemplate the Soul, Examine Spiritual Phenomena, Practice Ritual Forms and Prepare Ritual Space. **Woodland Trails** adds Listen to Surroundings and Localize Sounds.
-- **Inventory** lets you examine an owned item repeatedly for 2 world minutes and 2 Focus per base cycle. The first completion reveals one property. Identify shortens later cycles and adds its allocated capability and depth points to the item type's score each completion. The score starts at one and caps at two. Each whole point reveals one authored property. Rarity, condition and magical characteristics are undefined. Nothing is spent from the stack.
+- **Inventory** lets you examine an owned item repeatedly for 2 world minutes and 2 Focus per base cycle. The first completion reveals one property. Identify shortens later cycles and adds its allocated capability and depth points to the item type's score each completion. The score starts at one and caps at two. Each whole point reveals one authored property. Rarity appears on items with authored metadata. Condition and magical characteristics remain undefined. Nothing is spent from the stack.
 
 All new exercises are open before skill discovery. Seven new Common skills each require 150 discovery points. Per nominal world minute, primary contributions give 10 discovery or 10 base XP and secondary contributions give 4 discovery or 3 base XP. Existing fatigue, training bonuses, familiarity (20% floor), gates and mastery apply. Mana Recovery gives neither skill nor attribute progress. See the [activity table](docs/content-reference.md#activities) for every cost and contribution and [skill effects](docs/content-reference.md#skill-effects-and-contexts) for contexts.
 
@@ -75,7 +101,7 @@ These exercises do not cast spells, execute rituals, grant soul powers, teach pr
 - **Obstacle Course** offers the training wall, jumps, balance practice and a full course.
 - **Riverbank** adds Swim Laps and **Woodland Trails** adds Practice Silent Movement.
 
-Movement remains immediate and free. An existing activity can continue while browsing. Each practice tile remembers the last valid subject and focus in the character save. Changing either previews a configuration. Press Begin to switch practice. A running or suspended session retains its original offering through recovery, sleep and reload. No player materials or equipment are required for drills.
+An existing activity can continue while browsing. Each practice tile remembers the last valid subject and focus in the character save. Changing either previews a configuration. Press Begin to switch practice. A running or suspended session retains its original offering through recovery, sleep and reload. No player materials or equipment are required for drills.
 
 Anyone can attempt a specialized drill. At level 10 the relevant skill starts learning from it. Defensive Forms uses Basic Swordsmanship, Thrusting Drills uses Basic Spearmanship, Precision Shooting uses Basic Archery and Rapid Strikes uses Basic Unarmed Fighting. The Combined Weapon Drill checks Basic Swordsmanship and Basic Shield Handling separately. Each unmet rule suppresses only that skill’s discovery, XP, familiarity and dedication. Other skills, attributes and activity counts continue to develop. A single start notice explains unmet rules. The game rechecks learning on each completion.
 
@@ -165,7 +191,7 @@ The full skill specifications and Gwendon activity catalog still require consoli
 - Continue the 40% inherent and 60% refinable default for new skills, allowing explicit exceptions.
 - Extend production to other crafts. Smelting already contributes to Smithing.
 - Defer item quality, durability, equipment bonuses and sophisticated inventory management. Further recipes, yields, costs and currency/transaction rules remain to be designed.
-- Introduce timed travel using free acceleration analogous to sleep: world time advances without Time Bank expenditure. Travel is deferred to a subsequent update. Random encounters are deferred; lightweight extension hooks may be added if useful.
+- Review the five Artisan travel times before extending timed routes to other locations. Encounters remain deferred.
 - Review discovery rates, XP, repetition decay, natural development and breakthrough availability through playtesting.
 - Skill forgetting is deferred. Future skill loss should not erase actual activity history or acquired items; precise historical qualification behavior remains open.
 
@@ -275,6 +301,7 @@ Future System Assessment should evaluate meaningful growth, mastery, discoveries
 | v0.0.6.2.2 | The Living Woodland — gathering, woodworking and fishing | Released |
 | v0.0.6.2.3 | Body and Blade — selectable training and skill-specific learning | Released |
 | v0.0.6.2.4 | Mind and Mana — study, mana practice and examination | Released |
+| v0.0.6.2.5 | The Village Artisan — interconnected gathering and crafting | Released |
 | v0.0.6.3 | Resonance — complementary skill relationships                        | Planned      |
 | v0.0.6.4 | Integration — skill mergers                                          | Planned      |
 | v0.0.6.5 | Transcendence — evolution and higher rarity                          | Planned      |

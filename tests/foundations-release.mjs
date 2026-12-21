@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const original = (revision, path) => execFileSync('git', ['show', revision + ':' + path], { cwd: root, encoding: 'utf8' });
 const growth = path => original('9583000', path);
-const label = 'v0.0.6.2.4 — Mind and Mana';
+const label = 'v0.0.6.2.5 — The Village Artisan';
 
 function arithmetic(load) {
   const scripts = [...load('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
@@ -126,7 +126,7 @@ async function play(dir, assets) {
       await page.press('#name', 'Enter');
       await page.click('[data-speed="0"]');
       assert.equal(await page.innerText('#content h1'), 'Gwendon');
-      assert.equal(await page.locator('[data-location]').count(), 16);
+      assert.equal(await page.locator('[data-location]').count(), 21);
       assert.equal(await page.locator('[data-location]:disabled').count(), 1);
       await layout('village');
       await page.click('[data-location="trainingYard"]');
@@ -202,6 +202,7 @@ async function play(dir, assets) {
       assert.equal(await page.evaluate(() => character.inventory.freshwaterFish), 1);
       await page.click('#back');
       await page.click('[data-location="blacksmith"]');
+      await page.selectOption('.action-tile:has([data-action="forgeIronNails"]) select','forgeIronSword');
       assert.match(await page.innerText('#content'), /3 × Iron Ingot.*1 × Tool Handle.*Iron Sword/);
       await layout('multi-input recipe');
       await page.click('#back');
@@ -270,6 +271,40 @@ async function play(dir, assets) {
       assert.equal(await page.inputValue('#focus-threshold'),'95');
       assert.match(await page.innerText('#resource-Focus-value'),/Focus .*100/);
       await layout('examination');
+      await page.click('[data-tab="Village"]');
+      await page.click('[data-location="tavern"]');
+      const recipe = '.action-tile:has([data-recipe]) select';
+      await page.selectOption(recipe,'cookFish');
+      assert.match(await page.innerText('#content'),/1 × Freshwater Fish \(owned 1\).*Maximum from materials: 1 unit/);
+      await page.click('[data-offering="cookFish"]');
+      await page.evaluate(()=>advanceSimulation(character,300));
+      await page.selectOption(recipe,'cookHeartyStew');
+      assert.match(await page.innerText('#content'),/2 × Raw Meat.*2 × Vegetables.*1 × Mushroom.*Maximum from materials: 0/);
+      await layout('stew');
+      await page.click('#save');
+      await page.reload();
+      assert.equal(await page.inputValue(recipe),'cookHeartyStew');
+      assert.deepEqual(await page.evaluate(()=>[activeAction.id,activeAction.elapsed]),['cookFish',300]);
+      await page.evaluate(()=>advanceSimulation(character,300));
+      assert.deepEqual(await page.evaluate(()=>[activeAction,character.inventory.cookedFish,character.inventory.freshwaterFish]),[null,1,0]);
+      await page.click('[data-tab="Inventory"]');
+      await page.click('[data-examine="cookedFish"]');
+      await page.evaluate(()=>advanceSimulation(character,120));
+      await page.waitForFunction(()=>document.querySelector('[data-properties="cookedFish"]').textContent.includes('Fish dish'));
+      assert.match(await page.innerText('#content'), /Food · Common/);
+      await layout('examined dish');
+      await page.click('[data-tab="Village"]');
+      assert.equal(await page.innerText('#content h1'),'Tavern');
+      await page.click('#back');
+      for (const id of ['farmlands','tannery','tailorsWorkshop','jewelersWorkshop','herbalist','magesWorkshop']) {
+        await page.click('[data-location="' + id + '"]');
+        if (id==='magesWorkshop') {
+          await page.selectOption('.action-tile:has([data-action="runeInscription"]) select','gemstoneEnchantment');
+          assert.match(await page.innerText('[data-action-cost="gemstoneEnchantment"]'),/20.00 Mana.*5.00 Focus/);
+        }
+        await layout(id);
+        await page.click('#back');
+      }
       assert.deepEqual(errors, []);
       console.log('Staged play and save checks passed at width', width);
       await page.close();
@@ -279,8 +314,8 @@ async function play(dir, assets) {
 
 compareGrowth();
 const records = compile(readSources(join(root, 'content')));
-assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [41,91,21,24]);
-assert.equal(records.length, 420);
+assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [50,128,26,57]);
+assert.equal(records.length, 532);
 assert.equal(read(bundle), approved);
 assert.equal(read('tests/growth-baseline.json').replaceAll('\r',''), original('b8b4b5b','tests/growth-baseline.json').replaceAll('\r',''));
 const parent = join(root, 'tests');

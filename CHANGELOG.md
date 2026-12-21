@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.0.6.2.5 — The Village Artisan (2026-12-21)
+
+- Added Leatherworking, Tailoring, Cooking, Alchemy, Enchanting, Jewelcrafting, Farming, Skinning and Butchering. The catalog now has 50 Common skills, 128 activity configurations and 57 items.
+- Added the Farmlands, Tannery, Tailor’s Workshop, Tavern and Jeweler’s Workshop with two-way travel times. Added copper, gemstone searches, alchemy and enchanting practice at existing sites.
+- Connected harvests, hides, meat, fish, herbs, foraged ingredients, metals and gemstones to recipes. Added 33 examinable item types.
+- Grouped recipes into product selectors with owned quantities, output, time, resource costs and maximum production. Existing smithing and woodworking recipes retain their IDs and history.
+- Kept schema 2 saves. Switching previews leaves active and suspended work intact. Item use, equipment, quality and functional enchantments remain deferred.
+
 ## v0.0.6.2.4 — Mind and Mana (2026-12-20)
 
 - Added Visualization, Listening, Mana Control, Mana Infusion, Ritualism, Soul Awareness and Identify. Gwendon now offers 41 Common skills and 91 activity configurations.

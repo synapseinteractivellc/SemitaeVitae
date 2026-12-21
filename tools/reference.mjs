@@ -46,7 +46,7 @@ export function reference(files) {
   section('Skill effects and contexts', ['Skill', 'Declared effects', 'Effect → activity × rate'],
     list('skill').map(s => [link(s), ids(s.data.effects), s.data.contexts.map(c =>
       code(c.effectId) + ' → ' + code(c.activityId) + ' × ' + c.rate).join(', ') || '—']));
-  section('Items', ['ID', 'Name', 'Examination properties'], list('item').map(i => [link(i), escape(i.name), i.data.properties?.map(escape).join(' · ') ?? '—']));
+  section('Items', ['ID', 'Name', 'Classification', 'Rarity', 'Examination properties'], list('item').map(i => [link(i), escape(i.name), i.data.classification ?? '—', i.data.rarity ?? '—', i.data.properties?.map(escape).join(' · ') ?? '—']));
   const stack = value => value ? value.quantity + ' × ' + code(value.item) : '—';
   section('Production', ['Activity', 'Required per cycle', 'Output on success', 'Base chance'],
     list('activity').filter(a => a.data.output).map(a => [link(a), a.data.inputs?.map(stack).join(' + ') ?? '—', stack(a.data.output), Math.round((a.data.successChance ?? 1) * 100) + '%']));
@@ -59,9 +59,9 @@ export function reference(files) {
   section('Activities', ['ID', 'Name', 'World seconds', 'Stamina', 'Mana', 'Focus', 'Skill discovery/XP per minute', 'Attribute effort per minute'],
     list('activity').map(a => [link(a), escape(a.name), a.data.durationSeconds, a.data.staminaCost, a.data.manaCost ?? 0, a.data.focusCost ?? 0,
       rates(a.data.contributions), a.data.attributeEffort.map(e => code(e.attribute) + ' ' + e.perMinute).join(', ') || '—']));
-  section('Locations', ['ID', 'Name', 'Parent', 'Available flag', 'Offerings'],
+  section('Locations', ['ID', 'Name', 'Parent', 'Two-way route (world seconds)', 'Available flag', 'Offerings'],
     list('location').map(p => [link(p), escape(p.name), p.data.parent ? code(p.data.parent.id) : '—',
-      p.data.available, ids(p.data.offerings.map(o => o.id))]));
+      p.data.travel ? code(p.data.travel.from) + ' · ' + p.data.travel.seconds : '—', p.data.available, ids(p.data.offerings.map(o => o.id))]));
   section('Local offerings', ['Offering', 'Location', 'Activity', 'World seconds', 'Stamina', 'Skill discovery/XP per minute'],
     list('location').flatMap(p => p.data.offerings.map(o => [code(o.id), link(p), code(o.activity.id),
       o.overrides?.durationSeconds ?? 'base', o.overrides?.staminaCost ?? 'base',

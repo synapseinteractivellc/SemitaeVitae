@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "farming",
+      "status": "active",
+      "name": "Farming",
+      "data": {
+        "order": 480,
+        "description": "Tend and harvest established crops. Labor speed affects your work only.",
+        "classification": {
+          "primary": "gathering"
+        },
+        "tags": [
+          "botanical",
+          "cultivation",
+          "harvesting",
+          "food",
+          "fiber",
+          "toolHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Wisdom",
+            "Endurance"
+          ],
+          "secondary": [
+            "Strength",
+            "Perception"
+          ],
+          "tertiary": [
+            "Intelligence",
+            "Control"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "agriculturalYield",
+          "cropQuality",
+          "cultivationEfficiency",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "harvestWheat",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "harvestVegetables",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "harvestFiberCrops",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "tendFields",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "millWheat",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "agriculturalYield": 0.35,
+            "cropQuality": 0.25,
+            "cultivationEfficiency": 0.25,
+            "speed": 0.15
+          },
+          "original": {
+            "agriculturalYield": 0.35,
+            "cropQuality": 0.25,
+            "cultivationEfficiency": 0.25,
+            "speed": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "yield",
+            "name": "Yield",
+            "exceptional": false,
+            "weights": {
+              "agriculturalYield": 0.675,
+              "cropQuality": 0.125,
+              "cultivationEfficiency": 0.125,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "agriculturalYield": 0.175,
+              "cropQuality": 0.625,
+              "cultivationEfficiency": 0.125,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "agriculturalYield": 0.175,
+              "cropQuality": 0.125,
+              "cultivationEfficiency": 0.625,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "labor",
+            "name": "Labor",
+            "exceptional": false,
+            "weights": {
+              "agriculturalYield": 0.175,
+              "cropQuality": 0.125,
+              "cultivationEfficiency": 0.125,
+              "speed": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

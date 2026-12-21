@@ -117,6 +117,16 @@
             "effectId": "efficiency",
             "activityId": "forgeThrowingKnife",
             "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "smeltCopperOre",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "smeltCopperOre",
+            "rate": 1
           }
         ],
         "allocation": {

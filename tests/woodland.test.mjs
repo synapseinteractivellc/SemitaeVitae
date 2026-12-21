@@ -35,13 +35,14 @@ scenario('all woodland activities have open sites, authored costs, effort and pr
   }
 });
 
-scenario('five random harvests pay ordinary costs and progression regardless of the roll', () => {
+scenario('six random harvests pay ordinary costs and progression regardless of the roll', () => {
   const rows = [
     ['gatherMedicinalHerbs',.65,'medicinalHerb',1],
     ['gatherWildBerries',.85,'wildBerry',3],
     ['gatherMushrooms',.70,'mushroom',1],
     ['gatherEdibleRoots',.80,'edibleRoot',2],
     ['fishRiver',.50,'freshwaterFish',1],
+    ['searchGemstones',.25,'roughGemstone',1],
   ];
   assert.deepEqual(Object.keys(ACTIONS).filter(id => ACTIONS[id].successChance !== undefined).sort(),
     rows.map(r => r[0]).sort());

@@ -1,0 +1,1700 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "harvestWheat",
+      "status": "active",
+      "name": "Harvest Wheat",
+      "data": {
+        "description": "Cut ripe wheat and keep a share of the grain for the mill.",
+        "selection": {
+          "id": "harvest",
+          "name": "Harvest Crops",
+          "subject": "Wheat",
+          "focus": "Harvest"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 8,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "output": { "item": "wheat", "quantity": 5 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "farming" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "harvestVegetables",
+      "status": "active",
+      "name": "Harvest Vegetables",
+      "data": {
+        "description": "Gather fresh vegetables for the tavern kitchen.",
+        "selection": {
+          "id": "harvest",
+          "name": "Harvest Crops",
+          "subject": "Vegetables",
+          "focus": "Harvest"
+        },
+        "durationSeconds": 300,
+        "staminaCost": 4,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "output": { "item": "vegetables", "quantity": 3 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "farming" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "harvestFiberCrops",
+      "status": "active",
+      "name": "Harvest Fiber Crops",
+      "data": {
+        "description": "Collect stalks for spinning at the tailor’s workshop.",
+        "selection": {
+          "id": "harvest",
+          "name": "Harvest Crops",
+          "subject": "Plant Fiber",
+          "focus": "Harvest"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 6,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "output": { "item": "plantFiber", "quantity": 5 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "farming" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "tendFields",
+      "status": "active",
+      "name": "Tend Fields",
+      "data": {
+        "description": "Clear weeds and maintain the village fields. This work provides practice without a harvest.",
+        "durationSeconds": 900,
+        "staminaCost": 10,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "farming" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "exercise" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "millWheat",
+      "status": "active",
+      "name": "Mill Wheat",
+      "data": {
+        "description": "Grind grain into flour for baking bread at the tavern.",
+        "durationSeconds": 300,
+        "staminaCost": 3,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "wheat", "quantity": 5 }
+        ],
+        "output": { "item": "flour", "quantity": 3 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "farming" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "lifting" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "skinAnimal",
+      "status": "active",
+      "name": "Skin Animal",
+      "data": {
+        "description": "Remove a hide from a carcass provided by the tannery.",
+        "durationSeconds": 600,
+        "staminaCost": 5,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "output": { "item": "rawHide", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "skinning" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "butcherAnimal",
+      "status": "active",
+      "name": "Butcher Animal",
+      "data": {
+        "description": "Prepare cuts of meat from a carcass supplied by the tavern.",
+        "durationSeconds": 600,
+        "staminaCost": 5,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "output": { "item": "rawMeat", "quantity": 3 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "butchering" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Strength", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "tanHide",
+      "status": "active",
+      "name": "Tan Hide",
+      "data": {
+        "description": "Cure a hide using the tannery’s tools and tanning agents.",
+        "durationSeconds": 1800,
+        "staminaCost": 5,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "rawHide", "quantity": 1 }
+        ],
+        "output": { "item": "leather", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "leatherworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "craftLeatherGloves",
+      "status": "active",
+      "name": "Craft Leather Gloves",
+      "data": {
+        "description": "Cut matching pieces and stitch the fingers and palms.",
+        "selection": {
+          "id": "leatherworking",
+          "name": "Leatherworking",
+          "subject": "Leather Gloves",
+          "focus": "Production"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 4,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "leather", "quantity": 2 }
+        ],
+        "output": { "item": "leatherGloves", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "leatherworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "craftLeatherBoots",
+      "status": "active",
+      "name": "Craft Leather Boots",
+      "data": {
+        "description": "Shape and stitch the uppers and soles of a pair of boots.",
+        "selection": {
+          "id": "leatherworking",
+          "name": "Leatherworking",
+          "subject": "Leather Boots",
+          "focus": "Production"
+        },
+        "durationSeconds": 1500,
+        "staminaCost": 6,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "leather", "quantity": 3 }
+        ],
+        "output": { "item": "leatherBoots", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "leatherworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "craftLeatherArmor",
+      "status": "active",
+      "name": "Craft Leather Armor",
+      "data": {
+        "description": "Shape leather panels and fasten them into armor.",
+        "selection": {
+          "id": "leatherworking",
+          "name": "Leatherworking",
+          "subject": "Leather Armor",
+          "focus": "Production"
+        },
+        "durationSeconds": 3600,
+        "staminaCost": 12,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "leather", "quantity": 6 }
+        ],
+        "output": { "item": "leatherArmor", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "leatherworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "spinThread",
+      "status": "active",
+      "name": "Spin Thread",
+      "data": {
+        "description": "Twist harvested plant fiber into thread for weaving.",
+        "durationSeconds": 600,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "plantFiber", "quantity": 3 }
+        ],
+        "output": { "item": "thread", "quantity": 2 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "tailoring" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "weaveCloth",
+      "status": "active",
+      "name": "Weave Cloth",
+      "data": {
+        "description": "Interlace spun threads on a loom to make cloth.",
+        "durationSeconds": 900,
+        "staminaCost": 3,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "thread", "quantity": 4 }
+        ],
+        "output": { "item": "cloth", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "tailoring" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "sewClothShirt",
+      "status": "active",
+      "name": "Sew Cloth Shirt",
+      "data": {
+        "description": "Cut and stitch cloth into a shirt.",
+        "selection": {
+          "id": "tailoring",
+          "name": "Tailoring",
+          "subject": "Cloth Shirt",
+          "focus": "Production"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 3,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "cloth", "quantity": 2 }
+        ],
+        "output": { "item": "clothShirt", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "tailoring" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "sewClothTrousers",
+      "status": "active",
+      "name": "Sew Cloth Trousers",
+      "data": {
+        "description": "Cut two legs and sew them together at the waist.",
+        "selection": {
+          "id": "tailoring",
+          "name": "Tailoring",
+          "subject": "Cloth Trousers",
+          "focus": "Production"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 3,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "cloth", "quantity": 2 }
+        ],
+        "output": { "item": "clothTrousers", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "tailoring" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "craftPaddedArmor",
+      "status": "active",
+      "name": "Craft Padded Armor",
+      "data": {
+        "description": "Quilt layers of cloth into padded armor.",
+        "selection": {
+          "id": "tailoring",
+          "name": "Tailoring",
+          "subject": "Padded Armor",
+          "focus": "Production"
+        },
+        "durationSeconds": 2700,
+        "staminaCost": 6,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "cloth", "quantity": 5 }
+        ],
+        "output": { "item": "paddedArmor", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "tailoring" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Agility", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "bakeBread",
+      "status": "active",
+      "name": "Bake Bread",
+      "data": {
+        "description": "Knead the dough and bake a loaf in the tavern oven.",
+        "selection": {
+          "id": "cooking",
+          "name": "Cooking",
+          "subject": "Bread",
+          "focus": "Production"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "flour", "quantity": 2 }
+        ],
+        "output": { "item": "bread", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "cooking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "cookFish",
+      "status": "active",
+      "name": "Cook Fish",
+      "data": {
+        "description": "Prepare a freshwater fish from the Riverbank.",
+        "selection": {
+          "id": "cooking",
+          "name": "Cooking",
+          "subject": "Cooked Fish",
+          "focus": "Production"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "freshwaterFish", "quantity": 1 }
+        ],
+        "output": { "item": "cookedFish", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "cooking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "roastMeat",
+      "status": "active",
+      "name": "Roast Meat",
+      "data": {
+        "description": "Turn a cut of meat over the tavern fire.",
+        "selection": {
+          "id": "cooking",
+          "name": "Cooking",
+          "subject": "Roasted Meat",
+          "focus": "Production"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "rawMeat", "quantity": 1 }
+        ],
+        "output": { "item": "roastedMeat", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "cooking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "cookVegetableStew",
+      "status": "active",
+      "name": "Cook Vegetable Stew",
+      "data": {
+        "description": "Simmer village vegetables with a foraged root.",
+        "selection": {
+          "id": "cooking",
+          "name": "Cooking",
+          "subject": "Vegetable Stew",
+          "focus": "Production"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 3,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "vegetables", "quantity": 3 },
+          { "item": "edibleRoot", "quantity": 1 }
+        ],
+        "output": { "item": "vegetableStew", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "cooking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "makeBerryPreserve",
+      "status": "active",
+      "name": "Make Berry Preserve",
+      "data": {
+        "description": "Cook down wild berries and seal them in a jar.",
+        "selection": {
+          "id": "cooking",
+          "name": "Cooking",
+          "subject": "Berry Preserve",
+          "focus": "Production"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "wildBerry", "quantity": 5 }
+        ],
+        "output": { "item": "berryPreserve", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "cooking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "cookHeartyStew",
+      "status": "active",
+      "name": "Cook Hearty Stew",
+      "data": {
+        "description": "Combine meat, vegetables and mushroom in the stewpot.",
+        "selection": {
+          "id": "cooking",
+          "name": "Cooking",
+          "subject": "Hearty Stew",
+          "focus": "Production"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 4,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "rawMeat", "quantity": 2 },
+          { "item": "vegetables", "quantity": 2 },
+          { "item": "mushroom", "quantity": 1 }
+        ],
+        "output": { "item": "heartyStew", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "cooking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Intelligence", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "prepareMinorHealingSalve",
+      "status": "active",
+      "name": "Prepare Minor Healing Salve",
+      "data": {
+        "description": "Grind prepared herbs into a smooth salve.",
+        "selection": {
+          "id": "alchemy",
+          "name": "Alchemy",
+          "subject": "Minor Healing Salve",
+          "focus": "Production"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 1,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "preparedHerb", "quantity": 2 }
+        ],
+        "output": { "item": "minorHealingSalve", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "alchemy" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "herbalism" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "prepareMinorStaminaPotion",
+      "status": "active",
+      "name": "Prepare Minor Stamina Potion",
+      "data": {
+        "description": "Mix crushed wild berries with prepared herbs.",
+        "selection": {
+          "id": "alchemy",
+          "name": "Alchemy",
+          "subject": "Minor Stamina Potion",
+          "focus": "Production"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 1,
+        "manaCost": 0,
+        "focusCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "preparedHerb", "quantity": 1 },
+          { "item": "wildBerry", "quantity": 2 }
+        ],
+        "output": { "item": "minorStaminaPotion", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "alchemy" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "herbalism" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "prepareMinorManaPotion",
+      "status": "active",
+      "name": "Prepare Minor Mana Potion",
+      "data": {
+        "description": "Blend mushroom extract with prepared herbs.",
+        "selection": {
+          "id": "alchemy",
+          "name": "Alchemy",
+          "subject": "Minor Mana Potion",
+          "focus": "Production"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 1,
+        "manaCost": 0,
+        "focusCost": 5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "preparedHerb", "quantity": 2 },
+          { "item": "mushroom", "quantity": 1 }
+        ],
+        "output": { "item": "minorManaPotion", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "alchemy" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "herbalism" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "prepareMinorFocusPotion",
+      "status": "active",
+      "name": "Prepare Minor Focus Potion",
+      "data": {
+        "description": "Steep edible roots with prepared herbs.",
+        "selection": {
+          "id": "alchemy",
+          "name": "Alchemy",
+          "subject": "Minor Focus Potion",
+          "focus": "Production"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 1,
+        "manaCost": 0,
+        "focusCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "preparedHerb", "quantity": 1 },
+          { "item": "edibleRoot", "quantity": 2 }
+        ],
+        "output": { "item": "minorFocusPotion", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "alchemy" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "herbalism" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "mineCopperOre",
+      "status": "active",
+      "name": "Mine Copper Ore",
+      "data": {
+        "description": "Extract copper ore for smelting at the Blacksmith.",
+        "durationSeconds": 300,
+        "staminaCost": 7,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "output": { "item": "copperOre", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "mining" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "lifting" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 },
+          { "attribute": "Control", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "searchGemstones",
+      "status": "active",
+      "name": "Search for Gemstones",
+      "data": {
+        "description": "Inspect the rock for exposed stones. Every search provides practice.",
+        "durationSeconds": 600,
+        "staminaCost": 8,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "output": { "item": "roughGemstone", "quantity": 1 },
+        "successChance": 0.25,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "mining" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Control", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "smeltCopperOre",
+      "status": "active",
+      "name": "Smelt Copper Ore",
+      "data": {
+        "description": "Smelt ore into copper for the jeweler’s workshop.",
+        "selection": {
+          "id": "smelting",
+          "name": "Smelting",
+          "subject": "Copper Ingot",
+          "focus": "Production"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 3,
+        "manaCost": 0,
+        "focusCost": 0,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "copperOre", "quantity": 2 }
+        ],
+        "output": { "item": "copperIngot", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "smithing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Strength", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "polishGemstone",
+      "status": "active",
+      "name": "Polish Gemstone",
+      "data": {
+        "description": "Polish a rough gemstone from the Iron Mine for setting in jewelry.",
+        "durationSeconds": 600,
+        "staminaCost": 1,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "roughGemstone", "quantity": 1 }
+        ],
+        "output": { "item": "polishedGemstone", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "jewelcrafting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "craftCopperRing",
+      "status": "active",
+      "name": "Craft Copper Ring",
+      "data": {
+        "description": "Form a copper band ready for a gemstone setting.",
+        "selection": {
+          "id": "jewelcrafting",
+          "name": "Jewelcrafting",
+          "subject": "Copper Ring",
+          "focus": "Production"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "copperIngot", "quantity": 1 }
+        ],
+        "output": { "item": "copperRing", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "jewelcrafting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "craftCopperPendant",
+      "status": "active",
+      "name": "Craft Copper Pendant",
+      "data": {
+        "description": "Shape a copper pendant ready for a gemstone setting.",
+        "selection": {
+          "id": "jewelcrafting",
+          "name": "Jewelcrafting",
+          "subject": "Copper Pendant",
+          "focus": "Production"
+        },
+        "durationSeconds": 900,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "copperIngot", "quantity": 1 }
+        ],
+        "output": { "item": "copperPendant", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "jewelcrafting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "craftGemstoneRing",
+      "status": "active",
+      "name": "Craft Gemstone Ring",
+      "data": {
+        "description": "Set a polished stone in a copper band.",
+        "selection": {
+          "id": "jewelcrafting",
+          "name": "Jewelcrafting",
+          "subject": "Gemstone Ring",
+          "focus": "Production"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "copperRing", "quantity": 1 },
+          { "item": "polishedGemstone", "quantity": 1 }
+        ],
+        "output": { "item": "gemstoneRing", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "jewelcrafting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "craftGemstonePendant",
+      "status": "active",
+      "name": "Craft Gemstone Pendant",
+      "data": {
+        "description": "Mount a polished stone in a copper pendant.",
+        "selection": {
+          "id": "jewelcrafting",
+          "name": "Jewelcrafting",
+          "subject": "Gemstone Pendant",
+          "focus": "Production"
+        },
+        "durationSeconds": 1200,
+        "staminaCost": 2,
+        "manaCost": 0,
+        "focusCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "inputs": [
+          { "item": "copperPendant", "quantity": 1 },
+          { "item": "polishedGemstone", "quantity": 1 }
+        ],
+        "output": { "item": "gemstonePendant", "quantity": 1 },
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "jewelcrafting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.4 },
+          { "attribute": "Wisdom", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "runeInscription",
+      "status": "active",
+      "name": "Rune Inscription",
+      "data": {
+        "description": "Trace runes on supplied practice surfaces. No runes are kept.",
+        "selection": {
+          "id": "enchanting",
+          "name": "Enchanting Practice",
+          "subject": "Rune Inscription",
+          "focus": "Practice"
+        },
+        "durationSeconds": 300,
+        "staminaCost": 0,
+        "manaCost": 5,
+        "focusCost": 3,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "enchanting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "manaControl" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "magicalBinding",
+      "status": "active",
+      "name": "Magical Binding",
+      "data": {
+        "description": "Guide mana into a temporary binding on a workshop sample.",
+        "selection": {
+          "id": "enchanting",
+          "name": "Enchanting Practice",
+          "subject": "Magical Binding",
+          "focus": "Practice"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 15,
+        "focusCost": 5,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "enchanting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "manaControl" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "manaInfusion" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ]
+      }
+    },
+    {
+      "id": "gemstoneEnchantment",
+      "status": "active",
+      "name": "Gemstone Enchantment",
+      "data": {
+        "description": "Practise on a supplied stone. Your gemstones and jewelry are untouched.",
+        "selection": {
+          "id": "enchanting",
+          "name": "Enchanting Practice",
+          "subject": "Gemstone Enchantment",
+          "focus": "Practice"
+        },
+        "durationSeconds": 600,
+        "staminaCost": 0,
+        "manaCost": 20,
+        "focusCost": 5,
+        "exertion": "light",
+        "fatigueTag": "light",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "enchanting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "manaInfusion" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Intelligence", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Wisdom", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ]
+      }
+    }
+  ]
+}

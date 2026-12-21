@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "alchemy",
+      "status": "active",
+      "name": "Alchemy",
+      "data": {
+        "order": 450,
+        "description": "Grind, extract and mix reagents for salves and potions.",
+        "classification": {
+          "primary": "crafting"
+        },
+        "tags": [
+          "reagent",
+          "extraction",
+          "transformation",
+          "preparation",
+          "precision",
+          "experimentation"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Intelligence",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Control",
+            "Perception"
+          ],
+          "tertiary": [
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "alchemicalQuality",
+          "reagentEfficiency",
+          "preparationStability",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "prepareMinorHealingSalve",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "prepareMinorStaminaPotion",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "prepareMinorManaPotion",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "prepareMinorFocusPotion",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "alchemicalQuality": 0.35,
+            "reagentEfficiency": 0.25,
+            "preparationStability": 0.25,
+            "speed": 0.15
+          },
+          "original": {
+            "alchemicalQuality": 0.35,
+            "reagentEfficiency": 0.25,
+            "preparationStability": 0.25,
+            "speed": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "alchemicalQuality": 0.675,
+              "reagentEfficiency": 0.125,
+              "preparationStability": 0.125,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "alchemicalQuality": 0.175,
+              "reagentEfficiency": 0.625,
+              "preparationStability": 0.125,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "stability",
+            "name": "Stability",
+            "exceptional": false,
+            "weights": {
+              "alchemicalQuality": 0.175,
+              "reagentEfficiency": 0.125,
+              "preparationStability": 0.625,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "alchemicalQuality": 0.175,
+              "reagentEfficiency": 0.125,
+              "preparationStability": 0.125,
+              "speed": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

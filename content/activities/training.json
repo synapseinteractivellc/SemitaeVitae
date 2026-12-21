@@ -961,6 +961,7 @@
       "status": "active",
       "name": "Forge Iron Spear",
       "data": {
+        "selection": {"id":"smithing","name":"Smithing","subject":"Iron Spear","focus":"Production"},
         "description": "Fit a forged spearhead to the shaft.",
         "durationSeconds": 1500,
         "staminaCost": 12,
@@ -997,6 +998,7 @@
       "status": "active",
       "name": "Forge Iron Axe",
       "data": {
+        "selection": {"id":"smithing","name":"Smithing","subject":"Iron Axe","focus":"Production"},
         "description": "Forge the axe head and set the handle.",
         "durationSeconds": 1200,
         "staminaCost": 10,
@@ -1033,6 +1035,7 @@
       "status": "active",
       "name": "Forge Iron Throwing Knife",
       "data": {
+        "selection": {"id":"smithing","name":"Smithing","subject":"Iron Throwing Knife","focus":"Production"},
         "description": "Shape a compact blade for throwing.",
         "durationSeconds": 600,
         "staminaCost": 5,
@@ -1068,6 +1071,7 @@
       "status": "active",
       "name": "Craft Wooden Bow",
       "data": {
+        "selection": {"id":"woodworking","name":"Woodworking","subject":"Wooden Bow","focus":"Production"},
         "description": "Shape the limbs and string the bow.",
         "durationSeconds": 1800,
         "staminaCost": 8,
@@ -1103,6 +1107,7 @@
       "status": "active",
       "name": "Craft Wooden Shield",
       "data": {
+        "selection": {"id":"woodworking","name":"Woodworking","subject":"Wooden Shield","focus":"Production"},
         "description": "Join the planks and reinforce the shield with iron.",
         "durationSeconds": 1200,
         "staminaCost": 8,
@@ -1139,6 +1144,7 @@
       "status": "active",
       "name": "Craft Wooden Arrows",
       "data": {
+        "selection": {"id":"woodworking","name":"Woodworking","subject":"Wooden Arrow","focus":"Production"},
         "description": "Cut straight shafts and fletch a bundle of ten arrows.",
         "durationSeconds": 600,
         "staminaCost": 3,
@@ -1174,6 +1180,7 @@
       "status": "active",
       "name": "Craft Wooden Shaft",
       "data": {
+        "selection": {"id":"woodworking","name":"Woodworking","subject":"Wooden Shaft","focus":"Production"},
         "description": "Straighten and smooth a shaft for a spear.",
         "durationSeconds": 600,
         "staminaCost": 4,

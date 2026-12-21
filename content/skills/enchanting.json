@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "enchanting",
+      "status": "active",
+      "name": "Enchanting",
+      "data": {
+        "order": 460,
+        "description": "Practise inscriptions and magical binding on supplied materials. Functional enchantments are inactive.",
+        "classification": {
+          "primary": "crafting",
+          "secondary": [
+            "magical"
+          ]
+        },
+        "tags": [
+          "mana",
+          "enchantment",
+          "inscription",
+          "binding",
+          "precision",
+          "magicalCrafting"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Intelligence",
+            "Control"
+          ],
+          "secondary": [
+            "Wisdom",
+            "Focus"
+          ],
+          "tertiary": [
+            "Perception"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "enchantmentQuality",
+          "enchantmentStability",
+          "materialEfficiency",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "runeInscription",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "magicalBinding",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "gemstoneEnchantment",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "enchantmentQuality": 0.4,
+            "enchantmentStability": 0.3,
+            "materialEfficiency": 0.2,
+            "speed": 0.1
+          },
+          "original": {
+            "enchantmentQuality": 0.4,
+            "enchantmentStability": 0.3,
+            "materialEfficiency": 0.2,
+            "speed": 0.1
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "enchantmentQuality": 0.7,
+              "enchantmentStability": 0.15,
+              "materialEfficiency": 0.1,
+              "speed": 0.05
+            }
+          },
+          {
+            "id": "stability",
+            "name": "Stability",
+            "exceptional": false,
+            "weights": {
+              "enchantmentQuality": 0.2,
+              "enchantmentStability": 0.65,
+              "materialEfficiency": 0.1,
+              "speed": 0.05
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "enchantmentQuality": 0.2,
+              "enchantmentStability": 0.15,
+              "materialEfficiency": 0.6,
+              "speed": 0.05
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "enchantmentQuality": 0.2,
+              "enchantmentStability": 0.15,
+              "materialEfficiency": 0.1,
+              "speed": 0.55
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

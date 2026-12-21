@@ -190,6 +190,61 @@
             "effectId": "attention",
             "activityId": "prepareRitualSpace",
             "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "prepareMinorHealingSalve",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "prepareMinorStaminaPotion",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "prepareMinorManaPotion",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "prepareMinorFocusPotion",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "polishGemstone",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "craftCopperRing",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "craftCopperPendant",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "craftGemstoneRing",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "craftGemstonePendant",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "runeInscription",
+            "rate": 1
+          },
+          {
+            "effectId": "attention",
+            "activityId": "gemstoneEnchantment",
+            "rate": 1
           }
         ],
         "allocation": {

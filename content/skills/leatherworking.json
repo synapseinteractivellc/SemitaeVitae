@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "leatherworking",
+      "status": "active",
+      "name": "Leatherworking",
+      "data": {
+        "order": 420,
+        "description": "Cure hides and cut, shape and stitch leather goods.",
+        "classification": {
+          "primary": "crafting"
+        },
+        "tags": [
+          "animal",
+          "leather",
+          "preservation",
+          "construction",
+          "precision",
+          "toolHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Perception",
+            "Agility"
+          ],
+          "tertiary": [
+            "Endurance",
+            "Intelligence"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "leatherQuality",
+          "materialEfficiency",
+          "speed",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "tanHide",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftLeatherGloves",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftLeatherBoots",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftLeatherArmor",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "tanHide",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "craftLeatherGloves",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "craftLeatherBoots",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "craftLeatherArmor",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "leatherQuality": 0.4,
+            "materialEfficiency": 0.3,
+            "speed": 0.2,
+            "efficiency": 0.1
+          },
+          "original": {
+            "leatherQuality": 0.4,
+            "materialEfficiency": 0.3,
+            "speed": 0.2,
+            "efficiency": 0.1
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "leatherQuality": 0.7,
+              "materialEfficiency": 0.15,
+              "speed": 0.1,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "leatherQuality": 0.2,
+              "materialEfficiency": 0.65,
+              "speed": 0.1,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "leatherQuality": 0.2,
+              "materialEfficiency": 0.15,
+              "speed": 0.6,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "endurance",
+            "name": "Endurance",
+            "exceptional": false,
+            "weights": {
+              "leatherQuality": 0.2,
+              "materialEfficiency": 0.15,
+              "speed": 0.1,
+              "efficiency": 0.55
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

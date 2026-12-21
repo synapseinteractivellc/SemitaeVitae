@@ -139,13 +139,17 @@ npm run content:demo
 
 The reference is generated from the validated active catalog and the same qualification contracts used by the compiler. The normal check rejects stale reference or bundle bytes. Source files remain authoritative. The existing staging step recompiles and checks bundle identity before copying only allowed public assets. No command above deploys.
 
-The historical Growth benchmark uses the frozen Foundations catalog. Mind and Mana checks 41 skills, 91 activity configurations, 21 locations including Gwendon and 24 items. Review release-specific assertions alongside approved changes.
+The historical Growth benchmark uses the frozen Foundations catalog. The Village Artisan checks 50 skills, 128 activity configurations, 26 locations including Gwendon and 57 items. Review release-specific assertions alongside approved changes.
 
 Each selectable configuration is a normal activity with its own stable ID and offering. Supply a `selection` object with the shared group ID and name and the specific subject and focus labels. One authored pair represents one option. The first offered configuration per subject is its initial preview. Reuse the group ID and name consistently, and keep subject/focus pairs unique. The save stores the selected activity ID per group independently of the active offering.
 
 A contribution may include a `learning` rule using the qualification registry. See [the training activities](../content/activities/training.json) for independent checks on two primary skills. Activity requirements control feasibility. Learning controls only one contribution. Gathering success controls only the resource outcome. When replacing contributions on a local offering, include its learning rules in the replacement list.
 
-Each item has a stable ID, name and empty data object. An activity can specify an output such as `{"item":"ironIngot","quantity":1}` and an optional list of distinct ingredients such as `"inputs":[{"item":"ironOre","quantity":2}]`. Both reference active item IDs and use positive integer quantities. Include items in the release manifest. Review the generated Production table and test interruption and ingredient exhaustion.
+Give each item a stable ID and name. Add up to two factual strings in `data.properties` and pair a readable `classification` with a registered `rarity` ID. See [Artisan items](../content/items/artisan.json).
+
+For selectable production use one distinct subject per product in a family and keep the activity ID stable. Set an optional two-way route on the destination using `"travel":{"from":"gwendon","seconds":180}`. Geography remains separate. The current interface supports routes along displayed links. See [Artisan sites](../content/world/gwendon/artisan.json).
+
+Production uses whole stacks. An activity can specify an output such as `{"item":"ironIngot","quantity":1}` and an optional list of distinct ingredients such as `"inputs":[{"item":"ironOre","quantity":2}]`. Both reference active item IDs and use positive integer quantities. Include items in the release manifest. Review the generated Production table and test interruption and ingredient exhaustion.
 
 For gathering with no ingredients, an optional `successChance` strictly between 0 and 1 sets the base probability. Omit it for guaranteed production. Skill contexts using the success handler must target probabilistic activities. Their rate is percentage points per allocated effectiveness point. No activity receives a success bonus from its tags.
 

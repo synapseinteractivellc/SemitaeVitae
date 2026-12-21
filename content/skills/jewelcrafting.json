@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "jewelcrafting",
+      "status": "active",
+      "name": "Jewelcrafting",
+      "data": {
+        "order": 470,
+        "description": "Polish gemstones and shape and set jewelry.",
+        "classification": {
+          "primary": "crafting"
+        },
+        "tags": [
+          "gemstone",
+          "metal",
+          "ornamentation",
+          "precision",
+          "toolHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control",
+            "Perception"
+          ],
+          "secondary": [
+            "Agility",
+            "Wisdom"
+          ],
+          "tertiary": [
+            "Focus",
+            "Intelligence"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "jewelryQuality",
+          "materialEfficiency",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "polishGemstone",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftCopperRing",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftCopperPendant",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftGemstoneRing",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "craftGemstonePendant",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "jewelryQuality": 0.45,
+            "materialEfficiency": 0.3,
+            "speed": 0.25
+          },
+          "original": {
+            "jewelryQuality": 0.45,
+            "materialEfficiency": 0.3,
+            "speed": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "jewelryQuality": 0.725,
+              "materialEfficiency": 0.15,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "jewelryQuality": 0.225,
+              "materialEfficiency": 0.65,
+              "speed": 0.125
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "jewelryQuality": 0.225,
+              "materialEfficiency": 0.15,
+              "speed": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
