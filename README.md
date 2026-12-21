@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Current pre-alpha release · **v0.0.6.2.6 — Into the Wilds** (December 21, 2026). The broader Diversity catalog remains in development.
+> Current pre-alpha release · **v0.0.6.2.7 — Quality of Life** (December 21, 2026). The broader Diversity catalog remains in development.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -8,7 +8,15 @@
 
 Developer references: [Content authoring guide](docs/content-authoring.md) · [Generated content reference](docs/content-reference.md) · [Foundations acceptance report](docs/foundations-completion.md) · [Persistence architecture](docs/foundations-persistence.md) · [Indexing and performance](docs/foundations-indexes.md)
 
-## Current release — Into the Wilds
+## Current release — Quality of Life
+
+Browse Gwendon through In Town, Outskirts of Town, Northern Mines, Farmlands and Woodlands. Breadcrumbs and Active Action links browse without travelling. Use Visit to move. The waiting link opens interrupted work during recovery or sleep.
+
+Wide screens show four columns with sticky side panels. Expand Quick Inventory on smaller screens to see the last ten distinct acquisitions. Counts come from Inventory and can reach zero. Gold remains locked. Drag a skill by its handle or use Move Up and Move Down. The declined bank starts collapsed.
+
+Schema 2 saves retain their existing skill order and begin with no inferred acquisitions. Display order never changes progression. The [skill catalog](docs/design/skill-catalog.md), [design principles](docs/design/design-principles.md), [worldbuilding](docs/design/worldbuilding.md) and [backlog](docs/design/backlog.md) describe design intent and future work. The [content reference](docs/content-reference.md) describes implemented definitions.
+
+### Into the Wilds
 
 Follow animal trails, hunt small game or set a trap beyond Woodland Trails. Take your catch to the Tannery and Tavern to turn hides and meat into goods. This release concludes Diversity’s major content expansion. See the [Diversity review](docs/diversity-review.md).
 
@@ -336,6 +344,7 @@ Future System Assessment should evaluate meaningful growth, mastery, discoveries
 | v0.0.6.2.4 | Mind and Mana — study, mana practice and examination | Released |
 | v0.0.6.2.5 | The Village Artisan — interconnected gathering and crafting | Released |
 | v0.0.6.2.6 | Into the Wilds — tracking, hunting, trapping and carcass processing | Released |
+| v0.0.6.2.7 | Quality of Life — navigation, inventory and skill ordering | Released |
 | v0.0.6.3 | Resonance — complementary skill relationships                        | Planned      |
 | v0.0.6.4 | Integration — skill mergers                                          | Planned      |
 | v0.0.6.5 | Transcendence — evolution and higher rarity                          | Planned      |

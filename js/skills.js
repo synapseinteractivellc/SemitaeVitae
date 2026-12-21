@@ -34,6 +34,23 @@ function initializeSkills(character) {
   character.pendingDiscoveries ??= [];
 }
 
+// Display preferences never reorder the slots used for simulation or history.
+function orderedSkillIds(c) {
+  const owned = c.skills.filter(Boolean).map(s => s.id);
+  const order = Array.isArray(c.skillOrder) ? c.skillOrder : [];
+  return [...new Set([...order.filter(id => owned.includes(id)), ...owned])];
+}
+
+function moveSkill(c, id, index) {
+  const order = orderedSkillIds(c);
+  const from = order.indexOf(id);
+  if (from < 0 || from === index || !Number.isInteger(index) || index < 0 || index >= order.length) return false;
+  order.splice(from, 1);
+  order.splice(index, 0, id);
+  c.skillOrder = order;
+  return true;
+}
+
 // Determine whether a character already possesses a skill.
 function hasSkill(character, skillId) {
   return character.skills.some(
@@ -75,6 +92,7 @@ function acquireSkill(character, skillId) {
     familiarity: {}, refinements: [],
   };
 
+  character.skillOrder = orderedSkillIds(character);
   rememberSkill(character, character.skills[availableSlot]);
   delete character.discoveryProgress[skillId];
   delete character.declinedSkills[skillId];

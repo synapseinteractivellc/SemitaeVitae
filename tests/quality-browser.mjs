@@ -1,0 +1,70 @@
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {openSample} from './browser-sample.mjs';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
+try {
+  const p=await browser.newPage({viewport:{width:1920,height:820}});
+  p.setDefaultTimeout(4000);
+  const errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  await openSample(p,readFileSync('js/generated/content.bundle.js','utf8'));
+  await p.fill('#name','Tester');
+  await p.press('#name','Enter');
+  await p.click('[data-speed="0"]');
+  await p.evaluate(()=>{
+    for(const id of ['running','footwork','exercise','mining','smithing']) acquireSkill(character,id);
+    startAction(character,'mineIronOre');
+    advanceSimulation(character,300);
+    startAction(character,'thrustingDrills');
+    advanceSimulation(character,15);
+    character.selections.weaponPractice='swordPractice';
+    updateResources();updateActiveAction();
+  });
+  const state=()=>p.evaluate(()=>[character.locationId,character.elapsedWorldTime,character.resources,captureSession()]);
+  const initial=await state();
+  await p.click('#action-name');
+  assert.equal(await p.inputValue('[data-practice="focus"]'),'thrustingDrills');
+  await p.click('[data-browse="trainingYard"]');
+  await p.click('[data-region="outskirts"]');
+  await p.click('#action-location');
+  assert.equal(await p.innerText('#content h1'),'Martial Yard');
+  await p.click('[data-recent="ironOre"]');
+  assert.equal(await p.evaluate(()=>document.activeElement.dataset.entry),'ironOre');
+  assert.deepEqual(await state(),initial);
+  await p.click('[data-tab="Skills"]');
+  await p.locator('.skill-list').evaluate(el=>el.scrollIntoView());
+  const first=await p.locator('[data-row="running"] .grip').boundingBox();
+  const third=await p.locator('[data-row="exercise"] .grip').boundingBox();
+  await p.mouse.move(first.x+10,first.y+10);
+  await p.mouse.down();
+  await p.mouse.move(third.x+10,third.y+10,{steps:15});
+  await p.mouse.up();
+  assert.equal(await p.evaluate(()=>character.skillOrder[2]),'running');
+  await p.evaluate(()=>scrollTo(0,350));
+  for(const selector of ['.character-panel','#quick-inventory','.activity-panel']) {
+    assert.ok(await p.locator(selector).evaluate(el=>getComputedStyle(el).position==='sticky' && el.getBoundingClientRect().top>=0));
+  }
+  await p.setViewportSize({width:375,height:710});
+  await p.click('[data-row="running"] [data-move="-1"]');
+  await p.click('#save');
+  await p.reload();
+  assert.deepEqual(await p.evaluate(()=>character.skillOrder),['footwork','running','exercise','mining','smithing']);
+  await p.click('#quick-inventory summary');
+  assert.ok(await p.isVisible('[data-recent="ironOre"]'));
+  await p.evaluate(()=>{
+    character.resources.Stamina=5;
+    startAction(character,'huntWildRabbit','meadowHuntWildRabbit');
+    advanceSimulation(character,600,()=>.99);
+    updateActiveAction();
+  });
+  await p.click('#resume-link');
+  assert.equal(await p.innerText('#content h1'),'Woodland Meadows');
+  await p.evaluate(()=>{beginSleep(character,600);updateActiveAction()});
+  assert.equal(await p.innerText('#action-name'),'Sleeping');
+  await p.click('#resume-link');
+  assert.equal(await p.innerText('#content h1'),'Woodland Meadows');
+  assert.deepEqual(errors,[]);
+  console.log('Quality of Life browser checks passed');
+} finally {await browser.close()}

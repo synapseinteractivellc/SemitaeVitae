@@ -22,6 +22,7 @@ try {
   await page.fill('#name', 'Tester');
   await page.press('#name', 'Enter');
   await page.click('[data-speed="0"]');
+  await page.click('[data-region="town"]');
   await page.click('[data-location="exampleAnnex"]');
   await page.click('[data-offering="annexLaps"]');
   assert.equal(await page.evaluate(() => {

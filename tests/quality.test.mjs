@@ -1,0 +1,50 @@
+import {test} from 'node:test';
+import harness from './growth-harness.cjs';
+
+test('recent stacks reflect committed outputs only and survive consumption and reload',()=>harness.run(()=>{
+  const c=fixture();
+  c.inventory.deerCarcass=1;
+  startAction(c,'skinDeer');
+  advanceSimulation(c,1199);
+  assert.deepEqual(c.recentItems,[]);
+  advanceSimulation(c,1);
+  assert.deepEqual(c.recentItems,['rawHide','skinnedDeerCarcass']);
+  while(hasPendingDiscovery(c)) declineSkillDiscovery(c);
+  startAction(c,'butcherDeer');
+  advanceSimulation(c,1200);
+  assert.equal(c.inventory.skinnedDeerCarcass,0);
+  assert.deepEqual(decodeSave(encodeSave(c,1)).character.recentItems,['rawMeat','rawHide','skinnedDeerCarcass']);
+  const d=fixture();
+  stopAction();
+  startAction(d,'fishRiver');
+  advanceSimulation(d,600,()=>.99);
+  assert.deepEqual(d.recentItems,[]);
+  const ids=SemitaeContent.list('item').slice(0,11).map(i=>i.id);
+  for(const item of [...ids,ids[3]]) finishProduction(d,{products:[{item,quantity:1}],successChance:null});
+  assert.equal(d.inventory[ids[3]],2);
+  assert.deepEqual(d.recentItems,[ids[3],...ids.slice(1).reverse().filter(x=>x!==ids[3])]);
+}));
+
+test('legacy and invalid preferences preserve development and simulation slots',()=>harness.run(()=>{
+  const c=fixture(['running','footwork']);
+  c.inventory={ironOre:2};
+  startAction(c,'running');
+  advanceSimulation(c,30);
+  const old=JSON.parse(encodeSave(c,1));
+  delete old.presentation.skillOrder;
+  delete old.presentation.recentItems;
+  const prior=decodeSave(JSON.stringify(old)).character;
+  assert.deepEqual(prior.skillOrder,['running','footwork']);
+  assert.deepEqual(prior.recentItems,[]);
+  old.presentation.skillOrder=['missing','footwork','footwork'];
+  old.presentation.recentItems=['missing','ironOre','ironOre'];
+  const fixed=decodeSave(JSON.stringify(old)).character;
+  assert.deepEqual(fixed.skillOrder,['footwork','running']);
+  assert.deepEqual(fixed.recentItems,['ironOre']);
+  const before=JSON.parse(encodeSave(c,1));
+  assert.ok(moveSkill(c,'running',1));
+  const after=JSON.parse(encodeSave(c,1));
+  for(const key of ['state','accomplishments','session']) assert.deepEqual(before[key],after[key]);
+  acquireSkill(c,'mining');
+  assert.deepEqual(c.skillOrder,['footwork','running','mining']);
+}));

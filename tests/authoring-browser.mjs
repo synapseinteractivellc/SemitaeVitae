@@ -10,6 +10,7 @@ async function verify(page) {
   await page.fill('#name', 'Tester');
   await page.press('#name', 'Enter');
   await page.click('[data-speed="0"]');
+  await page.click('[data-region="town"]');
   await page.click('[data-location="exampleCourt"]');
   assert.equal(await page.innerText('#content h1'), 'Practice Court');
   assert.deepEqual(await page.locator('[data-action-cost]').allTextContents(), ['1.00 SP', '4.00 SP']);

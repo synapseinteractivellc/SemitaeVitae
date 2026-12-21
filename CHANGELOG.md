@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.0.6.2.7 — Quality of Life (2026-12-21)
+
+- Added five browsing regions, breadcrumbs and direct links to active and suspended work.
+- Added responsive cards, sticky desktop panels and Quick Inventory with the ten most recent item types. Multi-output batches list the primary item first. Gold remains locked.
+- Added drag handles, accessible skill ordering controls and a collapsible Declined Skill Bank. Existing saves keep their skill order and start with empty acquisition history. Gameplay balance is unchanged.
+
 ## v0.0.6.2.6 — Into the Wilds (2026-12-21)
 
 - Added Tracking, Hunting and Trapping. Diversity now has 53 Common skills, 141 activity configurations and 62 item types.
