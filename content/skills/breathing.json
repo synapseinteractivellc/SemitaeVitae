@@ -134,6 +134,26 @@
             "effectId": "recovery",
             "activityId": "physicalExercise",
             "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "fellTree",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "fellTree",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "sawLogs",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "sawLogs",
+            "rate": 1
           }
         ],
         "allocation": {

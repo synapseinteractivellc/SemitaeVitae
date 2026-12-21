@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "foraging",
+      "status": "active",
+      "name": "Foraging",
+      "data": {
+        "order": 190,
+        "description": "Locate and collect wild foods.",
+        "classification": {
+          "primary": "gathering",
+          "secondary": [
+            "survival"
+          ]
+        },
+        "tags": [
+          "botanical",
+          "food",
+          "collection",
+          "detection",
+          "examination"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Perception",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Intelligence"
+          ],
+          "tertiary": [
+            "Endurance"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "foodDetection",
+          "yield",
+          "speed",
+          "foodSafetyAssessment"
+        ],
+        "contexts": [
+          {
+            "effectId": "foodDetection",
+            "activityId": "gatherWildBerries",
+            "rate": 5
+          },
+          {
+            "effectId": "foodDetection",
+            "activityId": "gatherMushrooms",
+            "rate": 5
+          },
+          {
+            "effectId": "foodDetection",
+            "activityId": "gatherEdibleRoots",
+            "rate": 5
+          },
+          {
+            "effectId": "speed",
+            "activityId": "gatherWildBerries",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "gatherMushrooms",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "gatherEdibleRoots",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "foodDetection": 0.35,
+            "yield": 0.3,
+            "speed": 0.2,
+            "foodSafetyAssessment": 0.15
+          },
+          "original": {
+            "foodDetection": 0.35,
+            "yield": 0.3,
+            "speed": 0.2,
+            "foodSafetyAssessment": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "detection",
+            "name": "Detection",
+            "exceptional": false,
+            "weights": {
+              "foodDetection": 0.675,
+              "yield": 0.15,
+              "speed": 0.1,
+              "foodSafetyAssessment": 0.075
+            }
+          },
+          {
+            "id": "yield",
+            "name": "Yield",
+            "exceptional": false,
+            "weights": {
+              "foodDetection": 0.175,
+              "yield": 0.65,
+              "speed": 0.1,
+              "foodSafetyAssessment": 0.075
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "foodDetection": 0.175,
+              "yield": 0.15,
+              "speed": 0.6,
+              "foodSafetyAssessment": 0.075
+            }
+          },
+          {
+            "id": "assessment",
+            "name": "Assessment",
+            "exceptional": false,
+            "weights": {
+              "foodDetection": 0.175,
+              "yield": 0.15,
+              "speed": 0.1,
+              "foodSafetyAssessment": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

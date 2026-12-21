@@ -64,7 +64,9 @@ export function syntheticSources(size) {
   const abilities = Array.from({ length: ns }, (_, i) => definition(skillId(i), {
     ...base.data, order: i + 200, classification: { primary: 'physical', secondary: ['survival'] },
     tags: ['movement', 'speed'], insights: {},
-    contexts: base.data.contexts.map(link => ({ ...link, activityId: activityId(i) })),
+    // The fixture has one target activity. Copy one binding per effect.
+    contexts: [...new Map(base.data.contexts.map(link => [link.effectId, link])).values()]
+      .map(link => ({ ...link, activityId: activityId(i) })),
   }));
   const contribution = i => ({ skill: { type: 'skill', id: skillId(i) },
     discovery: i % 3 === 0 ? 0 : 3, experience: i % 3 === 1 ? 0 : 7 });

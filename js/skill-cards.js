@@ -2,13 +2,13 @@
 
 const BENEFIT_LABELS = {
   attributeTraining: 'attribute training effectiveness', efficiency: 'stamina efficiency', training: 'training effectiveness',
-  speed: 'action speed', recovery: 'stamina recovery',
+  success: 'gathering success', speed: 'action speed', recovery: 'stamina recovery',
 };
 function benefitText(effects, section) {
   return effects.benefits.filter(effect => effect.section === section).map(effect => {
     const activities = effect.actions.map(id => escapeContent(ACTIONS[id].name)).join(', ');
     const amount = Number(effect.percent.toFixed(4));
-    return `+${amount}% ${BENEFIT_LABELS[effect.stat]} · ${activities}`;
+    return `+${amount}${effect.stat === 'success' ? ' percentage points of' : '%'} ${BENEFIT_LABELS[effect.stat]} · ${activities}`;
   }).join('<br>');
 }
 

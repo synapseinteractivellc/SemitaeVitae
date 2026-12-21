@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.0.6.2.2 — The Living Woodland (2026-12-20)
+
+- Added Woodcutting, Woodworking, Herbalism, Foraging, Fishing and Navigation with ordinary refinements. Gwendon now has 21 discoverable Common skills and 27 activities.
+- Opened the Logging Grounds, Carpenter’s Workshop, Riverbank, Woodland Trails and Herbalist. Expanded the Woodlands with deadwood, berry, mushroom and root gathering.
+- Added ten stackable resources and goods, from logs and planks to medicinal herbs and freshwater fish. Iron daggers and swords now require a carved handle as well as ingots. Nails are unchanged.
+- Added success chances for herbs, berries, mushrooms, roots and fishing. Failed attempts still train skills and attributes. The interface reports chance, last result and cumulative successes.
+- Preserved existing characters, possessions and completed weapons. Older unfinished weapon orders without a handle stop without consuming materials.
+- Trail exploration trains Navigation. Timed travel, new location discovery, depletion, cooking, item use, quality and equipment remain deferred.
+
 ## v0.0.6.2.1 — The Working Village (2026-12-20)
 
 - Opened the Iron Mine and Blacksmith with free tools, ore extraction, smelting, forging and carrying. Added weightlifting and physical exercise at the Training Yard.
@@ -13,7 +22,7 @@
 
 *Your choices begin to define who you become.*
 
-The Working Village is the first playable increment. Further updates will address the remaining scope.
+The Working Village and The Living Woodland are the first two playable increments. Further updates will address the remaining scope.
 
 - Reconcile the approved catalog of 60 Common skills across 11 classifications; target approximately 30–40 discoverable skills initially.
 - Expand Gwendon toward approximately 15–20 accessible locations, with activities driven by meaningful gameplay rather than quotas.

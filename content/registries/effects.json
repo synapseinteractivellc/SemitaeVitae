@@ -38,6 +38,20 @@
     {"id": "focusEfficiency", "name": "Focus Efficiency", "status": "active", "data": {"implementation": "inactive"}},
     {"id": "staggerResistance", "name": "Stagger Resistance", "status": "active", "data": {"implementation": "inactive"}},
     {"id": "recoverySpeed", "name": "Recovery Speed", "status": "active", "data": {"implementation": "inactive"}},
-    {"id": "forcedMovementResistance", "name": "Forced Movement Resistance", "status": "active", "data": {"implementation": "inactive"}}
+    {"id": "forcedMovementResistance", "name": "Forced Movement Resistance", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "timberYield", "status": "active", "name": "Timber Yield", "data": {"implementation": "inactive"}},
+    {"id": "timberQuality", "status": "active", "name": "Timber Quality", "data": {"implementation": "inactive"}},
+    {"id": "woodworkingQuality", "status": "active", "name": "Woodworking Quality", "data": {"implementation": "inactive"}},
+    {"id": "herbDetection", "status": "active", "name": "Herb Detection", "data": {"implementation": "growth", "handler": "success"}},
+    {"id": "harvestQuality", "status": "active", "name": "Harvest Quality", "data": {"implementation": "inactive"}},
+    {"id": "harvestYield", "status": "active", "name": "Harvest Yield", "data": {"implementation": "inactive"}},
+    {"id": "foodDetection", "status": "active", "name": "Food Detection", "data": {"implementation": "growth", "handler": "success"}},
+    {"id": "foodSafetyAssessment", "status": "active", "name": "Food Safety Assessment", "data": {"implementation": "inactive"}},
+    {"id": "fishingSuccess", "status": "active", "name": "Fishing Success", "data": {"implementation": "growth", "handler": "success"}},
+    {"id": "baitEfficiency", "status": "active", "name": "Bait Efficiency", "data": {"implementation": "inactive"}},
+    {"id": "catchQuality", "status": "active", "name": "Catch Quality", "data": {"implementation": "inactive"}},
+    {"id": "routeEfficiency", "status": "active", "name": "Route Efficiency", "data": {"implementation": "inactive"}},
+    {"id": "routeDiscovery", "status": "active", "name": "Route Discovery", "data": {"implementation": "inactive"}},
+    {"id": "lostResistance", "status": "active", "name": "Lost Resistance", "data": {"implementation": "inactive"}}
   ]
 }

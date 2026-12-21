@@ -139,9 +139,11 @@ npm run content:demo
 
 The reference is generated from the validated active catalog and the same qualification contracts used by the compiler. The normal check rejects stale reference or bundle bytes. Source files remain authoritative. The existing staging step recompiles and checks bundle identity before copying only allowed public assets. No command above deploys.
 
-The historical Growth benchmark uses the frozen Foundations catalog. The Working Village checks fifteen skills, fifteen activities, eleven locations including Gwendon and seven items. Review release-specific assertions alongside approved changes.
+The historical Growth benchmark uses the frozen Foundations catalog. The Living Woodland checks 21 skills, 27 activities, 15 locations including Gwendon and 17 items. Review release-specific assertions alongside approved changes.
 
-Each item has a stable ID, name and empty data object. An activity can specify an output such as `{"item":"ironIngot","quantity":1}` and optional input such as `{"item":"ironOre","quantity":2}`. Both reference active item IDs and use positive integer quantities. Include items in the release manifest. Review the generated Production table and test interruption and ingredient exhaustion.
+Each item has a stable ID, name and empty data object. An activity can specify an output such as `{"item":"ironIngot","quantity":1}` and an optional list of distinct ingredients such as `"inputs":[{"item":"ironOre","quantity":2}]`. Both reference active item IDs and use positive integer quantities. Include items in the release manifest. Review the generated Production table and test interruption and ingredient exhaustion.
+
+For gathering with no ingredients, an optional `successChance` strictly between 0 and 1 sets the base probability. Omit it for guaranteed production. Skill contexts using the success handler must target probabilistic activities. Their rate is percentage points per allocated effectiveness point. No activity receives a success bonus from its tags.
 
 ### Review record to copy
 

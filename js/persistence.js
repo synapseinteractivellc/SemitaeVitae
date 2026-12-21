@@ -25,7 +25,7 @@ function captureCycle(session) {
   const { id, offeringId, elapsed, completedCycles, profile } = session;
   const { duration, staminaCost, recoveryRate, training } = profile;
   return { id, offeringId, elapsed, completedCycles, duration, staminaCost, recoveryRate, training,
-    attributeTraining: profile.attributeTraining ?? 0 };
+    attributeTraining: profile.attributeTraining ?? 0, successChance: profile.successChance };
 }
 
 function captureSession() {
@@ -91,32 +91,50 @@ function knownActivity(id) {
 
 function restoreCycle(data) {
   if (data === null) return null;
+  // Working Village cycles predate random gathering. They were all guaranteed.
+  if (saveObject(data) && !Object.hasOwn(data, 'successChance')) data.successChance = null;
   exactFields(data, ['id', 'offeringId', 'elapsed', 'completedCycles', 'duration',
-    'staminaCost', 'recoveryRate', 'training', 'attributeTraining'], 'cycle');
+    'staminaCost', 'recoveryRate', 'training', 'attributeTraining', 'successChance'], 'cycle');
   const { id, offeringId, elapsed, completedCycles, duration, staminaCost, recoveryRate, training } = data;
   const offering = WORLD.offering(offeringId);
   requireSave(offering && offering.id === id, 'cycle.offeringId');
+  requireSave(offering.successChance === undefined ? data.successChance === null :
+    saveNumber(data.successChance, 1) && data.successChance >= offering.successChance, 'cycle.successChance');
   requireSave(saveNumber(duration, offering.duration) && duration > RESOURCE_EPSILON &&
     saveNumber(elapsed) && elapsed < duration && saveCount(completedCycles) &&
     saveNumber(staminaCost, offering.staminaCost) && saveNumber(recoveryRate) && recoveryRate > 0 &&
     saveNumber(training) && saveNumber(data.attributeTraining), 'cycle');
   return { id, offeringId, elapsed, completedCycles,
-    profile: { ...offering, duration, staminaCost, recoveryRate, training, attributeTraining: data.attributeTraining } };
+    profile: { ...offering, successChance: data.successChance, duration, staminaCost, recoveryRate, training, attributeTraining: data.attributeTraining } };
 }
 
 function decodeSession(session, c) {
   exactFields(session, ['active', 'suspended', 'sleep', 'status'], 'session');
   requireSave(typeof session.status === 'string', 'session.status');
-  const active = restoreCycle(session.active);
-  const suspended = restoreCycle(session.suspended);
-  for (const cycle of [active, suspended]) {
-    if (cycle) requireSave(!productionBlock(c, cycle.profile), 'cycle.inventory');
-  }
+  const job = session.suspended ?? session.active;
+  const oldForge = job && !Object.hasOwn(job, 'successChance') &&
+    ['forgeIronDagger', 'forgeIronSword'].includes(job.id);
+  let active = restoreCycle(session.active);
+  let suspended = restoreCycle(session.suspended);
   if (suspended) {
     requireSave(['resting', 'meditation'].includes(active?.id) &&
       !['resting', 'meditation'].includes(suspended.id), 'session.suspended');
   }
-  const { sleep, status } = session;
+  const { sleep } = session;
+  let status = session.status;
+  // A pre-update weapon order cannot spend a handle the player never owned.
+  if (oldForge && !c.inventory.toolHandle) {
+    const order = suspended ?? active;
+    requireSave(!productionBlock(c, { inputs: order.profile.inputs.filter(i => i.item !== 'toolHandle') }),
+      'cycle.inventory');
+    status = order.profile.name + ' stopped. A Tool Handle is now required. No ingots were spent.';
+    addSystemLog(c, status);
+    if (suspended) suspended = null;
+    else active = null;
+  }
+  for (const cycle of [active, suspended]) {
+    if (cycle) requireSave(!productionBlock(c, cycle.profile), 'cycle.inventory');
+  }
   if (sleep === null) return { active, suspended, before: null, status };
   exactFields(sleep, ['duration', 'elapsed'], 'session.sleep');
   requireSave(saveObject(sleep) && saveNumber(sleep.duration, sleepCap(c)) &&
@@ -322,8 +340,15 @@ function decodeSave(raw) {
   validateCharacter(state);
   validateDevelopment(state, accomplishments);
   const { actionStatistics, skillHistory, skillEvents, firstSteps } = accomplishments;
-  saveMap(actionStatistics, 'actionStatistics', (id, stats) => knownActivity(id) && saveObject(stats) &&
-    saveCount(stats.completedCycles) && saveNumber(stats.totalWorldSeconds));
+  saveMap(actionStatistics, 'actionStatistics', (id, stats) => {
+    if (!knownActivity(id) || !saveObject(stats) || !saveCount(stats.completedCycles) ||
+        !saveNumber(stats.totalWorldSeconds)) return false;
+    if (!stats.completedCycles || ACTIONS[id].successChance === undefined) {
+      return stats.successes === undefined && stats.lastSuccess === undefined;
+    }
+    return saveCount(stats.successes, stats.completedCycles) && typeof stats.lastSuccess === 'boolean' &&
+      (stats.lastSuccess ? stats.successes > 0 : stats.successes < stats.completedCycles);
+  });
   requireSave(firstSteps === null ? !Object.values(actionStatistics).some(s => s.completedCycles) :
     (saveObject(firstSteps) && knownActivity(firstSteps.actionId) &&
     actionStatistics[firstSteps.actionId]?.completedCycles > 0 && saveCount(firstSteps.age) &&

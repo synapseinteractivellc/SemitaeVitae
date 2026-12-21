@@ -168,7 +168,21 @@ function updateResources() {
   });
 }
 
+function gatheringFeedback(profile) {
+  const stats = character.actionStatistics[profile.id];
+  const rate = Number((profile.successChance * 100).toFixed(3));
+  const last = stats?.completedCycles ? 'Last attempt — ' + (stats.lastSuccess ? 'Success' : 'Unsuccessful')
+    : 'No attempts yet';
+  return rate + '% chance · ' + (stats?.successes ?? 0) + ' of ' +
+    (stats?.completedCycles ?? 0) + ' successful · ' + last;
+}
+
 function updateActiveAction() {
+  const outcome = getElement('gathering-result');
+  const activity = (suspendedAction ?? activeAction)?.profile;
+  const feedback = activity?.successChance != null ? gatheringFeedback(activity) : '';
+  if (feedback !== outcome.textContent) outcome.textContent = feedback;
+  outcome.hidden = !feedback;
   getElement('action-status').textContent = timeSpeed === 0 ? 'Simulation paused.' : actionStatus;
   if (!activeAction) {
     getElement('action-name').textContent = 'Idle';
@@ -205,7 +219,8 @@ function updateActionButtons() {
     if (recipe) {
       const stack = ({ item, quantity }) => quantity + ' × ' + SemitaeContent.get('item', item).name +
         ' (owned ' + (character.inventory[item] ?? 0).toLocaleString() + ')';
-      const line = (action.input ? 'Requires ' + stack(action.input) + ' → ' : '') + 'Produces ' + stack(action.output);
+      const required = action.inputs ? 'Requires ' + action.inputs.map(stack).join(' + ') + ' → ' : '';
+      const line = required + (action.successChance === undefined ? 'Produces ' : 'On success · ') + stack(action.output);
       if (recipe.textContent !== line) recipe.textContent = line;
     }
     button.title = blocked || (!offeringAvailable(character, action) ? 'Not yet available' : !canPerform && !isActive ? 'Insufficient stamina' : '');
@@ -224,11 +239,16 @@ function updateActionDurations() {
     const { action: id, offering } = button.dataset;
     const tile = button.closest('.action-tile');
     const profile = activeAction?.offeringId === offering ? activeAction.profile : actionProfile(character, id, offering);
+    if (profile.successChance !== null) {
+      const message = gatheringFeedback(profile);
+      const result = tile.querySelector('[data-outcome]');
+      if (result.textContent !== message) result.textContent = message;
+    }
     tile.querySelector('[data-action-cost]').textContent = profile.staminaCost.toFixed(2) + ' SP';
     const duration = profile.duration / WORLD_TIME_SCALE / getDisplayTimeSpeed();
     tile.querySelector('[data-action-duration]').textContent = Number(duration.toFixed(2)) + 's';
     tile.querySelector('[data-action-benefits]').textContent = Object.entries(contextualBenefits(character, id))
-      .filter(([, value]) => value > 0)
+      .filter(([key, value]) => key !== 'success' && value > 0)
       .map(([key, value]) => `${BENEFIT_LABELS[key] ?? key}: +${(value * 100).toFixed(2)}%`).join(' · ');
   }
 }
@@ -376,6 +396,7 @@ function offeringTile(action) {
     </div>
     <p>${escapeContent(action.description)}</p>
     ${action.output ? '<p class="recipe" data-recipe></p>' : ''}
+    ${action.successChance !== undefined ? '<p class="current" data-outcome role="status"></p>' : ''}
     <div class="action-details">
       <span class="muted" data-action-duration="${action.id}"></span>
       <span class="stamina-cost" data-action-cost="${action.id}"></span>

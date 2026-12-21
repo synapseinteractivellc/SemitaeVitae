@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "herbalism",
+      "status": "active",
+      "name": "Herbalism",
+      "data": {
+        "order": 180,
+        "description": "Recognize, gather and prepare medicinal herbs.",
+        "classification": {
+          "primary": "gathering",
+          "secondary": [
+            "survival"
+          ]
+        },
+        "tags": [
+          "botanical",
+          "harvesting",
+          "detection",
+          "examination",
+          "preservation",
+          "precision"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Perception",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Control",
+            "Intelligence"
+          ],
+          "tertiary": [
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "herbDetection",
+          "harvestQuality",
+          "harvestYield",
+          "speed"
+        ],
+        "contexts": [
+          {
+            "effectId": "herbDetection",
+            "activityId": "gatherMedicinalHerbs",
+            "rate": 5
+          },
+          {
+            "effectId": "speed",
+            "activityId": "gatherMedicinalHerbs",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "prepareMedicinalHerbs",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "herbDetection": 0.3,
+            "harvestQuality": 0.3,
+            "harvestYield": 0.25,
+            "speed": 0.15
+          },
+          "original": {
+            "herbDetection": 0.3,
+            "harvestQuality": 0.3,
+            "harvestYield": 0.25,
+            "speed": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "detection",
+            "name": "Detection",
+            "exceptional": false,
+            "weights": {
+              "herbDetection": 0.65,
+              "harvestQuality": 0.15,
+              "harvestYield": 0.125,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "herbDetection": 0.15,
+              "harvestQuality": 0.65,
+              "harvestYield": 0.125,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "yield",
+            "name": "Yield",
+            "exceptional": false,
+            "weights": {
+              "herbDetection": 0.15,
+              "harvestQuality": 0.15,
+              "harvestYield": 0.625,
+              "speed": 0.075
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "herbDetection": 0.15,
+              "harvestQuality": 0.15,
+              "harvestYield": 0.125,
+              "speed": 0.575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

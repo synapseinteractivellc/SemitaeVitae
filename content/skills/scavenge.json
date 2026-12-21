@@ -53,6 +53,16 @@
             "effectId": "efficiency",
             "activityId": "gatherBranches",
             "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "collectDeadwood",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "collectDeadwood",
+            "rate": 1
           }
         ],
         "allocation": {

@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "fellTree",
+      "status": "active",
+      "name": "Fell Tree",
+      "data": {
+        "description": "Cut a notch, fell the tree and trim the trunk.",
+        "durationSeconds": 900,
+        "staminaCost": 20,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "woodcutting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "lifting" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ],
+        "output": { "item": "log", "quantity": 3 }
+      }
+    },
+    {
+      "id": "collectDeadwood",
+      "status": "active",
+      "name": "Collect Deadwood",
+      "data": {
+        "description": "Pull dry branches from fallen limbs.",
+        "durationSeconds": 300,
+        "staminaCost": 5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "scavenge" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Strength", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 }
+        ],
+        "output": { "item": "branch", "quantity": 2 }
+      }
+    },
+    {
+      "id": "sawLogs",
+      "status": "active",
+      "name": "Saw Logs into Planks",
+      "data": {
+        "description": "Guide a saw along the grain.",
+        "durationSeconds": 600,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "woodworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Strength", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ],
+        "inputs": [
+          { "item": "log", "quantity": 1 }
+        ],
+        "output": { "item": "woodenPlank", "quantity": 4 }
+      }
+    },
+    {
+      "id": "carveToolHandle",
+      "status": "active",
+      "name": "Carve Tool Handle",
+      "data": {
+        "description": "Shape a branch into a grip for an iron dagger or sword.",
+        "durationSeconds": 300,
+        "staminaCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "woodworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 }
+        ],
+        "inputs": [
+          { "item": "branch", "quantity": 1 }
+        ],
+        "output": { "item": "toolHandle", "quantity": 1 }
+      }
+    },
+    {
+      "id": "carveWoodenStaff",
+      "status": "active",
+      "name": "Carve Wooden Staff",
+      "data": {
+        "description": "Trim a log and smooth the shaft.",
+        "durationSeconds": 900,
+        "staminaCost": 5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "woodworking" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 }
+        ],
+        "inputs": [
+          { "item": "log", "quantity": 1 }
+        ],
+        "output": { "item": "woodenStaff", "quantity": 1 }
+      }
+    },
+    {
+      "id": "gatherMedicinalHerbs",
+      "status": "active",
+      "name": "Gather Medicinal Herbs",
+      "data": {
+        "description": "Look for medicinal plants along the path.",
+        "durationSeconds": 300,
+        "staminaCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "herbalism" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 }
+        ],
+        "output": { "item": "medicinalHerb", "quantity": 1 },
+        "successChance": 0.65
+      }
+    },
+    {
+      "id": "prepareMedicinalHerbs",
+      "status": "active",
+      "name": "Prepare Medicinal Herbs",
+      "data": {
+        "description": "Clean, sort and bundle the leaves.",
+        "durationSeconds": 300,
+        "staminaCost": 1,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "herbalism" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Focus", "perMinute": 0.4 }
+        ],
+        "inputs": [
+          { "item": "medicinalHerb", "quantity": 2 }
+        ],
+        "output": { "item": "preparedHerb", "quantity": 1 }
+      }
+    },
+    {
+      "id": "gatherWildBerries",
+      "status": "active",
+      "name": "Gather Wild Berries",
+      "data": {
+        "description": "Check the shrubs for ripe fruit.",
+        "durationSeconds": 180,
+        "staminaCost": 2,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "foraging" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Intelligence", "perMinute": 0.4 }
+        ],
+        "output": { "item": "wildBerry", "quantity": 3 },
+        "successChance": 0.85
+      }
+    },
+    {
+      "id": "gatherMushrooms",
+      "status": "active",
+      "name": "Gather Mushrooms",
+      "data": {
+        "description": "Search the shade beneath fallen trees.",
+        "durationSeconds": 300,
+        "staminaCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "foraging" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Intelligence", "perMinute": 0.4 }
+        ],
+        "output": { "item": "mushroom", "quantity": 1 },
+        "successChance": 0.7
+      }
+    },
+    {
+      "id": "gatherEdibleRoots",
+      "status": "active",
+      "name": "Gather Edible Roots",
+      "data": {
+        "description": "Identify edible roots and dig them free.",
+        "durationSeconds": 300,
+        "staminaCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "foraging" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 }
+        ],
+        "output": { "item": "edibleRoot", "quantity": 2 },
+        "successChance": 0.8
+      }
+    },
+    {
+      "id": "fishRiver",
+      "status": "active",
+      "name": "Fish the River",
+      "data": {
+        "description": "Watch the line and time your catch.",
+        "durationSeconds": 600,
+        "staminaCost": 2,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "fishing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Perception", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Reaction", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ],
+        "output": { "item": "freshwaterFish", "quantity": 1 },
+        "successChance": 0.5
+      }
+    },
+    {
+      "id": "exploreWoodlandTrails",
+      "status": "active",
+      "name": "Explore Woodland Trails",
+      "data": {
+        "description": "Practise reading landmarks on familiar paths. Training only.",
+        "durationSeconds": 900,
+        "staminaCost": 5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "navigation" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Wisdom", "perMinute": 1 },
+          { "attribute": "Perception", "perMinute": 0.7 },
+          { "attribute": "Intelligence", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ]
+      }
+    }
+  ]
+}

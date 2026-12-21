@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "fishing",
+      "status": "active",
+      "name": "Fishing",
+      "data": {
+        "order": 200,
+        "description": "Read the water and land freshwater fish.",
+        "classification": {
+          "primary": "gathering",
+          "secondary": [
+            "survival"
+          ]
+        },
+        "tags": [
+          "aquatic",
+          "animal",
+          "food",
+          "capture",
+          "precision",
+          "toolHandling"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Perception",
+            "Control"
+          ],
+          "secondary": [
+            "Reaction",
+            "Wisdom"
+          ],
+          "tertiary": [
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "fishingSuccess",
+          "speed",
+          "baitEfficiency",
+          "catchQuality"
+        ],
+        "contexts": [
+          {
+            "effectId": "fishingSuccess",
+            "activityId": "fishRiver",
+            "rate": 5
+          },
+          {
+            "effectId": "speed",
+            "activityId": "fishRiver",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "fishingSuccess": 0.4,
+            "speed": 0.3,
+            "baitEfficiency": 0.2,
+            "catchQuality": 0.1
+          },
+          "original": {
+            "fishingSuccess": 0.4,
+            "speed": 0.3,
+            "baitEfficiency": 0.2,
+            "catchQuality": 0.1
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "success",
+            "name": "Success",
+            "exceptional": false,
+            "weights": {
+              "fishingSuccess": 0.7,
+              "speed": 0.15,
+              "baitEfficiency": 0.1,
+              "catchQuality": 0.05
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "fishingSuccess": 0.2,
+              "speed": 0.65,
+              "baitEfficiency": 0.1,
+              "catchQuality": 0.05
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "fishingSuccess": 0.2,
+              "speed": 0.15,
+              "baitEfficiency": 0.6,
+              "catchQuality": 0.05
+            }
+          },
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "fishingSuccess": 0.2,
+              "speed": 0.15,
+              "baitEfficiency": 0.1,
+              "catchQuality": 0.55
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const original = (revision, path) => execFileSync('git', ['show', revision + ':' + path], { cwd: root, encoding: 'utf8' });
 const growth = path => original('9583000', path);
-const label = 'v0.0.6.2.1 — The Working Village';
+const label = 'v0.0.6.2.2 — The Living Woodland';
 
 function arithmetic(load) {
   const scripts = [...load('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
@@ -126,8 +126,8 @@ async function play(dir, assets) {
       await page.press('#name', 'Enter');
       await page.click('[data-speed="0"]');
       assert.equal(await page.innerText('#content h1'), 'Gwendon');
-      assert.equal(await page.locator('[data-location]').count(), 10);
-      assert.equal(await page.locator('[data-location]:disabled').count(), 3);
+      assert.equal(await page.locator('[data-location]').count(), 14);
+      assert.equal(await page.locator('[data-location]:disabled').count(), 2);
       await layout('village');
       await page.click('[data-location="trainingYard"]');
       await page.click('[data-offering="swordPractice"]');
@@ -176,6 +176,31 @@ async function play(dir, assets) {
       await page.reload();
       assert.deepEqual(await page.evaluate(() => [activeAction,character.inventory]),
         [null,{ironOre:0,ironIngot:0,ironNails:10}]);
+      await page.click('[data-tab="Village"]');
+      await page.click('[data-location="riverbank"]');
+      assert.match(await page.innerText('[data-outcome]'), /50% chance/);
+      await page.click('[data-offering="fishRiver"]');
+      await page.evaluate(() => advanceSimulation(character, 600, () => .9));
+      await page.waitForFunction(() => document.querySelector('[data-outcome]').textContent.includes('Unsuccessful'));
+      await layout('fishing');
+      await page.evaluate(() => advanceSimulation(character, 600, () => .1));
+      await page.waitForSelector('#system-notification[open]');
+      assert.equal(await page.innerText('#discovered-skill-name'), 'Fishing');
+      await page.click('#accept-skill');
+      await page.click('#save');
+      await page.reload();
+      assert.match(await page.innerText('[data-outcome]'), /1 of 2 successful.*Success/);
+      assert.equal(await page.evaluate(() => character.inventory.freshwaterFish), 1);
+      await page.click('#back');
+      await page.click('[data-location="blacksmith"]');
+      assert.match(await page.innerText('#content'), /3 × Iron Ingot.*1 × Tool Handle.*Iron Sword/);
+      await layout('multi-input recipe');
+      await page.click('#back');
+      await page.click('[data-location="carpentersWorkshop"]');
+      await layout('carpentry');
+      await page.click('#back');
+      await page.click('[data-location="woodlands"]');
+      await layout('woodlands');
       assert.deepEqual(errors, []);
       console.log('Staged play and save checks passed at width', width);
       await page.close();
@@ -185,8 +210,8 @@ async function play(dir, assets) {
 
 compareGrowth();
 const records = compile(readSources(join(root, 'content')));
-assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [15,15,11,7]);
-assert.equal(records.length, 227);
+assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [21,27,15,17]);
+assert.equal(records.length, 275);
 assert.equal(read(bundle), approved);
 assert.equal(read('tests/growth-baseline.json').replaceAll('\r',''), original('b8b4b5b','tests/growth-baseline.json').replaceAll('\r',''));
 const parent = join(root, 'tests');

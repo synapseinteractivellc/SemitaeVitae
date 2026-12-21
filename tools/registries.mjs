@@ -23,6 +23,7 @@ export function qualificationFields(id) {
 }
 
 const growthBindings = new Map([
+  ['fishingSuccess', 'success'], ['herbDetection', 'success'], ['foodDetection', 'success'],
   ['attributeTraining', 'attributeTraining'], ['training', 'training'], ['efficiency', 'efficiency'], ['speed', 'speed'],
   ['recovery', 'recovery'], ['practiceFocus', 'training'],
   ['practiceEfficiency', 'efficiency'], ['runningEfficiency', 'efficiency'],
@@ -174,7 +175,10 @@ export function checkRegistries(records, fail, resolveRecord) {
     data.contexts?.forEach(({ effectId, activityId }, i) => {
       const path = 'contexts/' + i;
       const effect = lookup('effect', effectId, path + '/effectId');
-      lookup('activity', activityId, path + '/activityId');
+      const activity = lookup('activity', activityId, path + '/activityId');
+      if (effect.data.handler === 'success' && activity.data.successChance === undefined) {
+        reject(path + '/activityId', 'Success modifiers require a probabilistic gathering activity');
+      }
       if (!data.effects?.includes(effectId)) reject(path + '/effectId', 'Effect must be listed on this skill');
       if (effect.data.implementation === 'inactive') reject(path + '/effectId', 'Inactive effect cannot bind to an activity');
     });

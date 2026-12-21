@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "woodcutting",
+      "status": "active",
+      "name": "Woodcutting",
+      "data": {
+        "order": 160,
+        "description": "Fell trees and cut timber with controlled axe strokes.",
+        "classification": {
+          "primary": "gathering",
+          "secondary": [
+            "physical"
+          ]
+        },
+        "tags": [
+          "timber",
+          "extraction",
+          "harvesting",
+          "axe",
+          "toolHandling",
+          "exertion"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Strength",
+            "Endurance"
+          ],
+          "secondary": [
+            "Control",
+            "Agility"
+          ],
+          "tertiary": [
+            "Perception"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "speed",
+          "efficiency",
+          "timberYield",
+          "timberQuality"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "fellTree",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "fellTree",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "speed": 0.35,
+            "efficiency": 0.3,
+            "timberYield": 0.25,
+            "timberQuality": 0.1
+          },
+          "original": {
+            "speed": 0.35,
+            "efficiency": 0.3,
+            "timberYield": 0.25,
+            "timberQuality": 0.1
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "speed": 0.675,
+              "efficiency": 0.15,
+              "timberYield": 0.125,
+              "timberQuality": 0.05
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "speed": 0.175,
+              "efficiency": 0.65,
+              "timberYield": 0.125,
+              "timberQuality": 0.05
+            }
+          },
+          {
+            "id": "yield",
+            "name": "Yield",
+            "exceptional": false,
+            "weights": {
+              "speed": 0.175,
+              "efficiency": 0.15,
+              "timberYield": 0.625,
+              "timberQuality": 0.05
+            }
+          },
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "speed": 0.175,
+              "efficiency": 0.15,
+              "timberYield": 0.125,
+              "timberQuality": 0.55
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

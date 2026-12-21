@@ -111,10 +111,16 @@ function checkRelationships(records) {
     }
     const data = record.data;
     if (record.type === 'activity') {
-      for (const field of ['input', 'output']) {
-        if (data[field]) resolveRecord(records, record.status, reject, 'item', data[field].item, field + '/item');
-      }
-      if (data.input && data.input.item === data.output.item) reject('output/item', 'Input and output must differ');
+      if (data.output) resolveRecord(records, record.status, reject, 'item', data.output.item, 'output/item');
+      const ingredients = new Set();
+      data.inputs?.forEach(({ item }, i) => {
+        const path = 'inputs/' + i + '/item';
+        resolveRecord(records, record.status, reject, 'item', item, path);
+        if (ingredients.has(item)) reject(path, 'Duplicate ingredient ' + item);
+        if (item === data.output.item) reject(path, 'Input and output must differ');
+        ingredients.add(item);
+      });
+      if (data.inputs && data.successChance !== undefined) reject('successChance', 'Random outcomes require input-free gathering');
       checkContributions(data.contributions, 'contributions');
       const attributes = new Set();
       data.attributeEffort.forEach(({ attribute }, i) => {

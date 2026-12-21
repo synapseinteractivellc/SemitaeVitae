@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "woodworking",
+      "status": "active",
+      "name": "Woodworking",
+      "data": {
+        "order": 170,
+        "description": "Saw timber and shape wood into useful goods.",
+        "classification": {
+          "primary": "crafting"
+        },
+        "tags": [
+          "timber",
+          "shaping",
+          "construction",
+          "toolHandling",
+          "precision"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control",
+            "Wisdom"
+          ],
+          "secondary": [
+            "Strength",
+            "Perception"
+          ],
+          "tertiary": [
+            "Endurance",
+            "Intelligence"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "woodworkingQuality",
+          "materialEfficiency",
+          "speed",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "sawLogs",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "carveToolHandle",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "carveWoodenStaff",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "sawLogs",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "carveToolHandle",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "carveWoodenStaff",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "woodworkingQuality": 0.4,
+            "materialEfficiency": 0.3,
+            "speed": 0.2,
+            "efficiency": 0.1
+          },
+          "original": {
+            "woodworkingQuality": 0.4,
+            "materialEfficiency": 0.3,
+            "speed": 0.2,
+            "efficiency": 0.1
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "quality",
+            "name": "Quality",
+            "exceptional": false,
+            "weights": {
+              "woodworkingQuality": 0.7,
+              "materialEfficiency": 0.15,
+              "speed": 0.1,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "efficiency",
+            "name": "Efficiency",
+            "exceptional": false,
+            "weights": {
+              "woodworkingQuality": 0.2,
+              "materialEfficiency": 0.65,
+              "speed": 0.1,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "speed",
+            "name": "Speed",
+            "exceptional": false,
+            "weights": {
+              "woodworkingQuality": 0.2,
+              "materialEfficiency": 0.15,
+              "speed": 0.6,
+              "efficiency": 0.05
+            }
+          },
+          {
+            "id": "endurance",
+            "name": "Endurance",
+            "exceptional": false,
+            "weights": {
+              "woodworkingQuality": 0.2,
+              "materialEfficiency": 0.15,
+              "speed": 0.1,
+              "efficiency": 0.55
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

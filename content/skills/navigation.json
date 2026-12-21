@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "navigation",
+      "status": "active",
+      "name": "Navigation",
+      "data": {
+        "order": 210,
+        "description": "Use landmarks to follow a route. Train now, with travel effects reserved for later.",
+        "classification": {
+          "primary": "survival",
+          "secondary": [
+            "mental"
+          ]
+        },
+        "tags": [
+          "navigation",
+          "traversal",
+          "orientation",
+          "reasoning"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Wisdom",
+            "Perception"
+          ],
+          "secondary": [
+            "Intelligence"
+          ],
+          "tertiary": [
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "routeEfficiency",
+          "routeDiscovery",
+          "lostResistance"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "routeEfficiency": 0.4,
+            "routeDiscovery": 0.35,
+            "lostResistance": 0.25
+          },
+          "original": {
+            "routeEfficiency": 0.4,
+            "routeDiscovery": 0.35,
+            "lostResistance": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": [
+          {
+            "id": "routeEfficiency",
+            "name": "Route Efficiency",
+            "exceptional": false,
+            "weights": {
+              "routeEfficiency": 0.7,
+              "routeDiscovery": 0.175,
+              "lostResistance": 0.125
+            }
+          },
+          {
+            "id": "exploration",
+            "name": "Exploration",
+            "exceptional": false,
+            "weights": {
+              "routeEfficiency": 0.2,
+              "routeDiscovery": 0.675,
+              "lostResistance": 0.125
+            }
+          },
+          {
+            "id": "orientation",
+            "name": "Orientation",
+            "exceptional": false,
+            "weights": {
+              "routeEfficiency": 0.2,
+              "routeDiscovery": 0.175,
+              "lostResistance": 0.625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

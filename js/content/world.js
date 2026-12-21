@@ -30,7 +30,8 @@ function indexWorld(catalog) {
       skillActivities.add(skill.id, catalog.get('activity', id));
     }
     activities[id] = Object.freeze({
-      id, name, input: data.input, output: data.output, description: data.description, duration: data.durationSeconds,
+      id, name, inputs: data.inputs, output: data.output, successChance: data.successChance,
+      description: data.description, duration: data.durationSeconds,
       staminaCost: data.staminaCost, exertion: data.exertion, fatigueTag: data.fatigueTag,
       familiarityFloor: data.familiarityFloor, requirement: data.requirement,
       effort: Object.freeze(Object.fromEntries(data.attributeEffort.map(a => [a.attribute, a.perMinute]))),

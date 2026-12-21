@@ -9,6 +9,8 @@ function actionProfile(c, id, offeringId = id) {
   const benefits = contextualBenefits(c, id);
   return {
     ...action,
+    successChance: action.successChance === undefined ? null :
+      Math.max(0, Math.min(1, action.successChance + (benefits.success ?? 0))),
     duration: action.duration / (1 + benefits.speed),
     staminaCost: action.staminaCost / (1 + benefits.efficiency) * (1 - restedBonus(c)),
     recoveryRate: STAMINA_RECOVERY[action.exertion] * (1 + benefits.recovery),
@@ -22,9 +24,11 @@ function activityEffectiveness(c, action) {
   return fatigueEffect(c);
 }
 
-function productionBlock(c, { input, output }) {
-  if (input && (c.inventory[input.item] ?? 0) < input.quantity) {
-    return 'Insufficient ' + SemitaeContent.get('item', input.item).name + '.';
+function productionBlock(c, { inputs, output }) {
+  for (const input of inputs ?? []) {
+    if ((c.inventory[input.item] ?? 0) < input.quantity) {
+      return 'Insufficient ' + SemitaeContent.get('item', input.item).name + '.';
+    }
   }
   if (output && !Number.isSafeInteger((c.inventory[output.item] ?? 0) + output.quantity)) {
     return 'Item quantity exceeds safe storage precision.';
@@ -33,10 +37,16 @@ function productionBlock(c, { input, output }) {
 }
 
 // No reservation at start. Both changes become visible together on completion.
-function finishProduction(c, { input, output }) {
+function finishProduction(c, { id, inputs, output, successChance }, random) {
   if (!output) return;
+  if (successChance !== null) {
+    const stats = getActionStatistics(c, id);
+    stats.lastSuccess = successChance === 1 || random() < successChance;
+    stats.successes = (stats.successes ?? 0) + Number(stats.lastSuccess);
+    if (!stats.lastSuccess) return;
+  }
   const next = { ...c.inventory };
-  if (input) next[input.item] -= input.quantity;
+  for (const input of inputs ?? []) next[input.item] -= input.quantity;
   next[output.item] = (next[output.item] ?? 0) + output.quantity;
   c.inventory = next;
 }
@@ -93,7 +103,7 @@ function recordActionCompletion(c, id) {
   }
 }
 
-function advanceSimulation(c, seconds) {
+function advanceSimulation(c, seconds, random = Math.random) {
   if (!c || seconds <= 0 || hasPendingDiscovery(c) || growthBlocked(c)) return 0;
   const start = c.elapsedWorldTime;
   let remaining = seconds;
@@ -122,7 +132,7 @@ function advanceSimulation(c, seconds) {
       stopAction(blocked, c);
       break;
     }
-    finishProduction(c, profile);
+    finishProduction(c, profile, random);
     session.completedCycles++;
     session.elapsed = 0;
     recordActionCompletion(c, session.id);

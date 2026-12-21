@@ -53,7 +53,7 @@
       "status": "active",
       "name": "Woodlands",
       "data": {
-        "description": "Gathering and exploration.",
+        "description": "Search the forest floor for fallen wood, berries, mushrooms and roots.",
         "parent": { "type": "location", "id": "gwendon" },
         "available": true,
         "order": 30,
@@ -61,6 +61,22 @@
           {
             "id": "gatherBranches",
             "activity": { "type": "activity", "id": "gatherBranches" }
+          },
+          {
+            "id": "collectDeadwood",
+            "activity": { "type": "activity", "id": "collectDeadwood" }
+          },
+          {
+            "id": "gatherWildBerries",
+            "activity": { "type": "activity", "id": "gatherWildBerries" }
+          },
+          {
+            "id": "gatherMushrooms",
+            "activity": { "type": "activity", "id": "gatherMushrooms" }
+          },
+          {
+            "id": "gatherEdibleRoots",
+            "activity": { "type": "activity", "id": "gatherEdibleRoots" }
           }
         ]
       }
@@ -144,11 +160,16 @@
       "status": "active",
       "name": "Herbalist",
       "data": {
-        "description": "Herbs and remedies.",
+        "description": "Sort and prepare medicinal herbs at the village workbench.",
         "parent": { "type": "location", "id": "gwendon" },
-        "available": false,
+        "available": true,
         "order": 80,
-        "offerings": []
+        "offerings": [
+          {
+            "id": "prepareMedicinalHerbs",
+            "activity": { "type": "activity", "id": "prepareMedicinalHerbs" }
+          }
+        ]
       }
     },
     {

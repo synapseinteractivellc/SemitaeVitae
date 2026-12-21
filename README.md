@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Current pre-alpha release · **v0.0.6.2.1 — The Working Village** (December 20, 2026). The broader Diversity catalog remains in development.
+> Current pre-alpha release · **v0.0.6.2.2 — The Living Woodland** (December 20, 2026). The broader Diversity catalog remains in development.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -8,14 +8,14 @@
 
 Developer references: [Content authoring guide](docs/content-authoring.md) · [Generated content reference](docs/content-reference.md) · [Foundations acceptance report](docs/foundations-completion.md) · [Persistence architecture](docs/foundations-persistence.md) · [Indexing and performance](docs/foundations-indexes.md)
 
-## Current release — The Working Village
+## Current release — The Living Woodland
 
-Diversity begins in Gwendon. Mine ore at the Iron Mine, visit the Blacksmith to smelt ingots and forge nails or blades, then check Inventory. Facilities and tools are free. All finished items are yours.
+Follow Gwendon’s familiar paths to the Riverbank or Woodland Trails. Fell trees at the Logging Grounds, carve handles at the Carpenter’s Workshop and take them to the Blacksmith. The Herbalist now prepares medicinal herbs. Facilities and tools are free. All finished items are yours.
 
 The Foundations architecture preserves Growth's playable content while moving definitions into validated JSON, shared registries, derived indexes and an explicit publication manifest. It separates permanent accomplishments from current skill ownership and presentation history, and restores interrupted activities, recovery and sleep.
 
-- Ten general skill slots, fifteen discoverable Common skills and fifteen repeatable activities.
-- Seven accessible sites and three locked sites in Gwendon. Inventory tracks seven items.
+- Ten general skill slots, 21 discoverable Common skills and 27 repeatable activities.
+- Twelve accessible sites and two locked sites in Gwendon. Inventory tracks 17 items.
 - Character creation, local persistence, contextual skill discovery, acceptance, declining and configurable rediscovery.
 - Skill levels 1–100, XP, familiarity, diminishing returns, breakthroughs at 50 and 75, hybrid refinements and permanent mastery records.
 - Twelve attributes, natural development, free-point allocation and contextual skill benefits.
@@ -25,23 +25,43 @@ The Foundations architecture preserves Growth's playable content while moving de
 
 Foundations baseline commit · [`84d4ed9`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/84d4ed98c30a208aafc9355307ae1ca29948558d). [Deployment \#29](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50596264033) succeeded. Final acceptance reported 146/146 automated tests, five browser suites and 14,600 matching skill-effect comparisons against Growth. Physical mobile performance and existing-browser cache behavior remain verification items.
 
-**Keep your Foundations character.** Reload in the same browser and origin. The first load adds an empty inventory and converts Conditioning to Exercise and Gathering to Scavenge. Slots, levels, experience, gate credit, mastery, discovery and decline records carry over. Replaced specialization choices become Balanced. A branch cycle keeps its fraction complete at the new duration and cost. Unarmed Combat keeps its ID as Basic Unarmed Fighting. Earlier Growth saves stay separate. The schema 2 slot remains `semitae-vitae.foundations.v2`. Use one tab at a time. Stale-write protection does not synchronize tabs.
+**Working Village saves carry forward.** Existing items and skills are preserved. An unfinished pre-update dagger or sword without a handle stops with a System Log notice. No materials are spent. Carve a handle and restart the order.
+
+**Upgrading directly from Foundations.** Reload in the same browser and origin. The first load adds an empty inventory and converts Conditioning to Exercise and Gathering to Scavenge. Slots, levels, experience, gate credit, mastery, discovery and decline records carry over. Replaced specialization choices become Balanced. A branch cycle keeps its fraction complete at the new duration and cost. Unarmed Combat keeps its ID as Basic Unarmed Fighting. Earlier Growth saves stay separate. The schema 2 slot remains `semitae-vitae.foundations.v2`. Use one tab at a time. Stale-write protection does not synchronize tabs.
 
 ### Current playable skills and locations
 
-Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing and Balance.
+Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing, Balance, Woodcutting, Woodworking, Herbalism, Foraging, Fishing and Navigation.
 
-The Village Square and General Store are also accessible. Library, Herbalist and Outskirts remain locked. Navigation is immediate. You cannot forget skills or equip weapons.
+The Village Square and General Store are also accessible. The Library and Outskirts remain locked. Moving between sites is immediate. Exploring the trails trains Navigation without relocating the character or revealing new sites. You cannot forget skills or equip weapons.
 
 The Training Yard offers sword and unarmed practice, running, weightlifting and physical exercise. Gather branches in the Woodlands, mine ore, break stone or carry materials at the Iron Mine, or meditate and rest at home.
 
-The Blacksmith uses two ore per ingot. One ingot makes ten nails or one dagger. Three ingots make one sword. Each cycle consumes its ingredients and awards the full output together at completion. A shortage stops repetition. Stopping early discards partial work and keeps ingredients. Recovery, sleep and saved sessions preserve interrupted work. Only one activity runs at a time.
+The Blacksmith uses two ore per ingot. One ingot makes ten nails. A dagger takes one ingot and a sword takes three. Each blade also requires one Tool Handle, carved from a single Branch. Each cycle consumes its ingredients and awards the full output together at completion. A shortage stops repetition. Stopping early discards partial work and keeps ingredients. Recovery, sleep and saved sessions preserve interrupted work. Only one activity runs at a time.
+
+### Woodland gathering
+
+Gathering never depletes a site. A completed attempt always spends the usual time and stamina and awards ordinary progression, even when it yields nothing. Skill offers and stamina recovery can pause repetition. The activity and active action panels show the current chance, last result and lifetime successful attempts. Food and herbs are possessions only. Cooking, consumption, healing, alchemy, bait, quality and variable yields are deferred.
+
+| Activity | Base | Balanced level 100 | Successful output |
+|---|---:|---:|---|
+| Gather Medicinal Herbs | 65% | 80% | 1 Medicinal Herb |
+| Gather Wild Berries | 85% | 100% | 3 Wild Berries |
+| Gather Mushrooms | 70% | 87.5% | 1 Mushroom |
+| Gather Edible Roots | 80% | 97.5% | 2 Edible Roots |
+| Fish the River | 50% | 70% | 1 Freshwater Fish |
+
+The game sets the chance at cycle start and saves it with unfinished work. It draws once at completion when chance is below 100%. Final chance in percent equals the base plus five percentage points for each allocated point of Herbalism herb detection, Foraging food detection or Fishing success on its own activities, clamped to 0–100%. Common budget is 0.1 × level. At level 50 Balanced Fishing allocates 5 × 0.40 = 2 points to success, raising the chance to 60%. Observation and attributes develop independently and add no probability bonus. All other production is guaranteed.
 
 ### Diversity playtest values
 
-The ten new or revised activities give their primary skill 10 discovery points and 10 base XP per world minute. Secondary skills receive 4 discovery and 3 base XP per minute. These secondary values also apply to Balance and Breathing on existing activities. Existing modifiers still apply. Thresholds are 150 for Mining, Smithing, Lifting and Scavenge, 200 for Balance, 300 for Breathing and 450 for Exercise. See the [activity tables](docs/content-reference.md#activities) for per-activity relationships and effort.
+The twelve woodland activities use the same 10/10 primary and 4/3 secondary discovery/XP rates per nominal world minute. The six new skills each require 150 discovery points. Attribute effort follows the ordered activity table at 1, 0.7, 0.4 and 0.3 per minute where present. All twelve use strenuous exertion, the 20% familiarity floor and ordinary fatigue rules. Breathing applies efficiency and active recovery to felling and sawing. Lifting applies efficiency to felling. Scavenge applies speed and efficiency to deadwood. Herbalism speed applies to both gathering and preparation.
 
-The seven new skills start with 40% inherent and 60% refinable effectiveness, both distributed proportionally. Balanced is their only current choice. Existing retained skills keep their individual allocations. Exercise boosts natural attribute effort on Lift Weights and Physical Exercise without increasing skill XP. Breathing supports stamina efficiency during related exertion and active recovery on its linked activities. Balance can progress but has no active effects yet. Inactive effects spend their allocation without providing a substitute bonus. CON means Control in the current registry. Attribute influence metadata does not modify growth.
+All six skills protect 40% and refine 60% proportionally. Each ordinary focus splits its own distribution equally between the original mix and the named effect. Existing gate weights then apply at levels 50 and 75. Balanced keeps the original mix. In Woodworking, Efficiency emphasizes future material savings and Endurance emphasizes stamina efficiency. Inactive effects remain visible on skill cards. Navigation has no active travel effects yet.
+
+The ten activities added or revised in The Working Village give their primary skill 10 discovery points and 10 base XP per world minute. Secondary skills receive 4 discovery and 3 base XP per minute. These secondary values also apply to Balance and Breathing on existing activities. Existing modifiers still apply. Thresholds are 150 for Mining, Smithing, Lifting and Scavenge, 200 for Balance, 300 for Breathing and 450 for Exercise. See the [activity tables](docs/content-reference.md#activities) for per-activity relationships and effort.
+
+The seven Working Village skills start with 40% inherent and 60% refinable effectiveness, both distributed proportionally. Balanced is their only current choice. Existing retained skills keep their individual allocations. Exercise boosts natural attribute effort on Lift Weights and Physical Exercise without increasing skill XP. Breathing supports stamina efficiency during related exertion and active recovery on its linked activities. Balance can progress but has no active effects yet. Inactive effects spend their allocation without providing a substitute bonus. CON means Control in the current registry. Attribute influence metadata does not modify growth.
 
 ## Vision and design principles
 
@@ -194,6 +214,7 @@ Future System Assessment should evaluate meaningful growth, mastery, discoveries
 | v0.0.6.1 | Foundations — content architecture, history and authoring            | Released     |
 | v0.0.6.2 | Diversity — skills, activities, resources and Gwendon | In progress |
 | v0.0.6.2.1 | The Working Village — mining, smithing and inventory | Released |
+| v0.0.6.2.2 | The Living Woodland — gathering, woodworking and fishing | Released |
 | v0.0.6.3 | Resonance — complementary skill relationships                        | Planned      |
 | v0.0.6.4 | Integration — skill mergers                                          | Planned      |
 | v0.0.6.5 | Transcendence — evolution and higher rarity                          | Planned      |

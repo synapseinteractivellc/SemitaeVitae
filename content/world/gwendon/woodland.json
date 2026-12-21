@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "location",
+  "definitions": [
+    {
+      "id": "loggingGrounds",
+      "status": "active",
+      "name": "Logging Grounds",
+      "data": {
+        "description": "Fell timber with a borrowed axe at the edge of the woods.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 31,
+        "offerings": [
+          {
+            "id": "fellTree",
+            "activity": { "type": "activity", "id": "fellTree" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "carpentersWorkshop",
+      "status": "active",
+      "name": "Carpenter's Workshop",
+      "data": {
+        "description": "Use the village saw and carving tools to turn timber into useful goods.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 32,
+        "offerings": [
+          {
+            "id": "sawLogs",
+            "activity": { "type": "activity", "id": "sawLogs" }
+          },
+          {
+            "id": "carveToolHandle",
+            "activity": { "type": "activity", "id": "carveToolHandle" }
+          },
+          {
+            "id": "carveWoodenStaff",
+            "activity": { "type": "activity", "id": "carveWoodenStaff" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverbank",
+      "status": "active",
+      "name": "Riverbank",
+      "data": {
+        "description": "Cast a line from the grassy bank. Rods and tackle are provided.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 33,
+        "offerings": [
+          {
+            "id": "fishRiver",
+            "activity": { "type": "activity", "id": "fishRiver" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "woodlandTrails",
+      "status": "active",
+      "name": "Woodland Trails",
+      "data": {
+        "description": "Walk the familiar trails of Gwendon and look for medicinal herbs.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 34,
+        "offerings": [
+          {
+            "id": "gatherMedicinalHerbs",
+            "activity": { "type": "activity", "id": "gatherMedicinalHerbs" }
+          },
+          {
+            "id": "exploreWoodlandTrails",
+            "activity": { "type": "activity", "id": "exploreWoodlandTrails" }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -17,13 +17,15 @@ async function checkVillageAndSave(browser) {
   const locations = {
     'Village Square': [],
     'Training Yard': ['swordPractice', 'unarmedPractice', 'running', 'liftWeights', 'physicalExercise'],
-    Woodlands: ['gatherBranches'],
+    Woodlands: ['gatherBranches','collectDeadwood','gatherWildBerries','gatherMushrooms','gatherEdibleRoots'],
+    'Logging Grounds': ['fellTree'], "Carpenter's Workshop": ['sawLogs','carveToolHandle','carveWoodenStaff'],
+    Riverbank: ['fishRiver'], 'Woodland Trails': ['gatherMedicinalHerbs','exploreWoodlandTrails'],
     'General Store': [],
     'Your Home': ['meditation', 'resting'],
     Library: null, Blacksmith: ['smeltIronOre', 'forgeIronNails', 'forgeIronDagger', 'forgeIronSword'],
-    'Iron Mine': ['mineIronOre', 'breakStone', 'carryMaterials'], Herbalist: null, Outskirts: null,
+    'Iron Mine': ['mineIronOre', 'breakStone', 'carryMaterials'], Herbalist: ['prepareMedicinalHerbs'], Outskirts: null,
   };
-  assert.equal(await page.locator('[data-location]').count(), 10);
+  assert.equal(await page.locator('[data-location]').count(), 14);
   for (const [name, offerings] of Object.entries(locations)) {
     const tile = page.locator('.tiles .tile').filter({ has: page.getByRole('heading', { name, exact: true }) });
     const visit = tile.locator('[data-location]');

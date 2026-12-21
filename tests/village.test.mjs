@@ -5,8 +5,8 @@ import harness from './growth-harness.cjs';
 
 const scenario = (title, fn) => test(title, () => harness.run(fn));
 
-scenario('each of the 15 skills is discoverable from an open offering and fits the ordinary gates', () => {
-  const ids = 'basicSwordsmanship unarmedCombat footwork running observation meditation concentration manaSense mining smithing lifting exercise scavenge breathing balance'.split(' ');
+scenario('each of the 21 skills is discoverable from an open offering and fits the ordinary gates', () => {
+  const ids = 'basicSwordsmanship unarmedCombat footwork running observation meditation concentration manaSense mining smithing lifting exercise scavenge breathing balance woodcutting woodworking herbalism foraging fishing navigation'.split(' ');
   assert.deepEqual(Object.keys(SKILLS).sort(), ids.sort());
   for (const id of ids) {
     const c = fixture();
@@ -63,12 +63,15 @@ scenario('all four recipes repeat, stop on shortages and settle once across inte
     c.inventory[from] = n - 1;
     assert.equal(startAction(c,id),false);
     c.inventory[from] = 3 * n - 1;
+    const handles = quantity => ['ironDagger','ironSword'].includes(to) ? {toolHandle:quantity} : {};
+    if (handles(2).toolHandle) assert.equal(startAction(c,id),false);
+    Object.assign(c.inventory,handles(2));
     assert.ok(startAction(c,id));
     assert.equal(activeAction.profile.duration,duration);
     assert.equal(activeAction.profile.staminaCost,cost);
     advanceSimulation(c,duration / 2);
     stopAction('Stop',c);
-    assert.deepEqual(c.inventory,{[from]:3*n-1});
+    assert.deepEqual(c.inventory,{[from]:3*n-1,...handles(2)});
     startAction(c,id);
     advanceSimulation(c,duration-1);
     const loaded = decodeSave(encodeSave(c,123));
@@ -76,14 +79,14 @@ scenario('all four recipes repeat, stop on shortages and settle once across inte
     const player = loaded.character;
     assert.deepEqual(player.inventory,c.inventory);
     advanceSimulation(player,1);
-    assert.deepEqual(player.inventory,{[from]:2*n-1,[to]:count});
+    assert.deepEqual(player.inventory,{[from]:2*n-1,[to]:count,...handles(1)});
     while (hasPendingDiscovery(player)) declineSkillDiscovery(player);
     const next = decodeSave(encodeSave(player,124));
     applySession(next.session);
     advanceSimulation(next.character,duration+100);
     assert.equal(activeAction,null);
     assert.equal(suspendedAction,null);
-    assert.deepEqual(next.character.inventory,{[from]:n-1,[to]:2*count});
+    assert.deepEqual(next.character.inventory,{[from]:n-1,[to]:2*count,...handles(0)});
     assert.equal(next.character.actionStatistics[id].completedCycles,2);
   }
 });
@@ -169,7 +172,7 @@ test('Foundations saves keep slots, history, gate credit and partial branch prog
 });
 
 test('invalid item references, amounts and missing outputs fail compilation', () => {
-  for (const change of [d=>d.input.item='missing',d=>d.input.quantity=0,d=>d.output.quantity=.5,d=>delete d.output]) {
+  for (const change of [d=>d.inputs[0].item='missing',d=>d.inputs[0].quantity=0,d=>d.output.quantity=.5,d=>delete d.output]) {
     const files = readSources('content');
     const path = 'activities/village.json';
     const mod = JSON.parse(files.get(path));
