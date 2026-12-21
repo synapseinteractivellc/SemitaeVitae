@@ -32,8 +32,8 @@ scenario('unrefined activity rates, repeated choices and pending milestones', ()
   const c = { skills: Object.keys(SKILLS).map(id => ({ id, level: 50 })) };
   const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-10);
   for (const [id, training, efficiency, speed, recovery] of [
-    ['swordPractice', .9, 2, 0, 0], ['unarmedPractice', .9, 2, 0, 0], ['running', .4, 2.2, 0, 0],
-    ['gatherBranches', .5, .3, .7, 0], ['meditation', 1.3, 0, 0, .4],
+    ['swordPractice', .9, 1.45, 0, .35], ['unarmedPractice', .9, 1.45, 0, .35], ['running', .4, 1.65, 0, .35],
+    ['gatherBranches', .5, .15, .2, 0], ['meditation', 1.3, 0, 0, .75],
   ]) {
     const result = contextualBenefits(c, id);
     [training, efficiency, speed, recovery].forEach((rate, i) =>
@@ -78,7 +78,7 @@ scenario('earned breakthroughs, independent XP, familiarity, mastery and archive
   initializeSkills(c);
   initializeGrowth(c);
   acquireSkill(c, 'running');
-  acquireSkill(c, 'conditioning');
+  acquireSkill(c, 'breathing');
   const [skill, other] = c.skills;
   for (const [level, effort] of [[49, 600], [74, 1800]]) {
     devSetSkillLevel(c, skill, level);
@@ -143,18 +143,18 @@ scenario('exceptional choices require both discovery and qualification', () => {
   const c = { history: [], attributes: {}, elapsedWorldTime: 0 };
   initializeSkills(c);
   initializeGrowth(c);
-  acquireSkill(c, 'gathering');
+  acquireSkill(c, 'scavenge');
   const skill = c.skills[0];
   devSetSkillLevel(c, skill, 50);
   devSetDedication(skill, 600);
-  REFINEMENTS.gathering.push({ name: 'Test', exceptional: true, rule: { type: 'skill', skillId: 'running' }, weights: { extra: 1 } });
+  REFINEMENTS.scavenge.push({ name: 'Test', exceptional: true, rule: { type: 'skill', skillId: 'running' }, weights: { extra: 1 } });
   assert.ok(!resolveRefinement(c, skill.id, 'Test'));
   acquireSkill(c, 'running');
   assert.ok(!refinementOptions(c, skill).includes('Test'));
-  c.discoveredRefinements.gathering = ['Test'];
+  c.discoveredRefinements.scavenge = ['Test'];
   assert.ok(resolveRefinement(c, skill.id, 'Test'));
-  assert.equal(skillEffects(skill).specialization.extra, 2);
-  assert.equal(contextualBenefits(c, 'gatherBranches').speed, .0175);
+  assert.equal(skillEffects(skill).specialization.extra, 1.5);
+  close(contextualBenefits(c, 'gatherBranches').speed, .007);
 });
 
 scenario('accelerated time, bank depletion, recovery, fatigue and sleep', () => {

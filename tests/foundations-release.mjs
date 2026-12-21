@@ -7,14 +7,14 @@ import { createRequire } from 'node:module';
 import { basename, dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
-import { compile, readSources } from '../tools/compiler.mjs';
+import { bundle as generate, compile, readSources } from '../tools/compiler.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const original = (revision, path) => execFileSync('git', ['show', revision + ':' + path], { cwd: root, encoding: 'utf8' });
 const growth = path => original('9583000', path);
-const label = 'v0.0.6.1 — Foundations';
+const label = 'v0.0.6.2.1 — The Working Village';
 
 function arithmetic(load) {
   const scripts = [...load('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
@@ -46,7 +46,9 @@ function arithmetic(load) {
 
 function compareGrowth() {
   const expected = arithmetic(growth);
-  const current = arithmetic(read);
+  const frozen = read('tests/fixtures/foundations.bundle.js');
+  assert.equal(frozen.replaceAll('\r',''), original('84d4ed9', bundle).replaceAll('\r',''));
+  const current = arithmetic(path => path === bundle ? frozen : read(path));
   assert.equal(current.effects.length, 14600);
   assert.equal(current.gates.length, 20);
   assert.equal(Object.keys(current.curves).length, 8);
@@ -59,7 +61,7 @@ function compareGrowth() {
 
 const pages = ['index.html', 'game.html', 'docs/principles-of-ascension.html'];
 const bundle = 'js/generated/content.bundle.js';
-const approved = original('dc52a64', bundle);
+const approved = generate(compile(readSources(join(root, 'content'))));
 function checkStage(dir) {
   const expected = new Set(pages);
   for (const page of pages) {
@@ -77,7 +79,7 @@ function checkStage(dir) {
     assert.ok(pages.includes(path) || /^(js|css)\//.test(path));
     const text = readFileSync(join(dir, path), 'utf8');
     assert.equal(text, read(path));
-    if (!pages.includes(path)) assert.equal(text.replaceAll('\r',''), original('dc52a64', path).replaceAll('\r',''));
+    if (path === bundle) assert.doesNotMatch(text, /exampleAnnex|syntheticSkill|exampleStride|exampleCadence/);
   }
   assert.equal(readFileSync(join(dir, bundle), 'utf8'), approved);
   console.log('Staged assets verified:', assets.join(', '));
@@ -124,8 +126,8 @@ async function play(dir, assets) {
       await page.press('#name', 'Enter');
       await page.click('[data-speed="0"]');
       assert.equal(await page.innerText('#content h1'), 'Gwendon');
-      assert.equal(await page.locator('[data-location]').count(), 9);
-      assert.equal(await page.locator('[data-location]:disabled').count(), 4);
+      assert.equal(await page.locator('[data-location]').count(), 10);
+      assert.equal(await page.locator('[data-location]:disabled').count(), 3);
       await layout('village');
       await page.click('[data-location="trainingYard"]');
       await page.click('[data-offering="swordPractice"]');
@@ -144,6 +146,36 @@ async function play(dir, assets) {
       await page.click('[data-tab="Skills"]');
       await page.click('[data-skill="basicSwordsmanship"] summary');
       await layout('skill details');
+      await page.click('[data-tab="Village"]');
+      await page.click('[data-location="blacksmith"]');
+      const smelt = '[data-offering="smeltIronOre"]';
+      assert.ok(await page.isDisabled(smelt));
+      assert.match(await page.innerText('#content'), /2 × Iron Ore.*1 × Iron Ingot/);
+      await layout('forge');
+      await page.click('#back');
+      await page.click('[data-location="ironMine"]');
+      await page.click('[data-offering="mineIronOre"]');
+      await layout('mine');
+      await page.evaluate(() => advanceSimulation(character,600));
+      await page.click('#back');
+      await page.click('[data-location="blacksmith"]');
+      await page.click(smelt);
+      await page.evaluate(() => advanceSimulation(character,300));
+      await page.click('#save');
+      await page.reload();
+      assert.deepEqual(await page.evaluate(() => [activeAction.elapsed,character.inventory]), [300,{ironOre:2}]);
+      await page.evaluate(() => advanceSimulation(character,300));
+      await page.click('[data-offering="forgeIronNails"]');
+      await page.click('[data-tab="Inventory"]');
+      await page.evaluate(() => advanceSimulation(character,300));
+      assert.equal(await page.innerText('[data-item="ironNails"]'), '10');
+      assert.equal(await page.innerText('#discovered-skill-name'), 'Smithing');
+      await page.click('#accept-skill');
+      await layout('inventory');
+      await page.click('#save');
+      await page.reload();
+      assert.deepEqual(await page.evaluate(() => [activeAction,character.inventory]),
+        [null,{ironOre:0,ironIngot:0,ironNails:10}]);
       assert.deepEqual(errors, []);
       console.log('Staged play and save checks passed at width', width);
       await page.close();
@@ -153,8 +185,8 @@ async function play(dir, assets) {
 
 compareGrowth();
 const records = compile(readSources(join(root, 'content')));
-assert.deepEqual(['skill','activity','location'].map(type => records.filter(r => r.type === type).length), [10,6,10]);
-assert.equal(records.length, 190);
+assert.deepEqual(['skill','activity','location','item'].map(type => records.filter(r => r.type === type).length), [15,15,11,7]);
+assert.equal(records.length, 227);
 assert.equal(read(bundle), approved);
 assert.equal(read('tests/growth-baseline.json').replaceAll('\r',''), original('b8b4b5b','tests/growth-baseline.json').replaceAll('\r',''));
 const parent = join(root, 'tests');

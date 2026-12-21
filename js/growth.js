@@ -37,13 +37,13 @@ function skillBudget(skill) {
   const { baseBudget, perLevel } = RARITY_PROFILES.get(SKILLS[skill.id].rarity);
   return baseBudget + skill.level * perLevel;
 }
-function processGrowth(c, id, seconds, training = 0, action = ACTIONS[id]) {
+function processGrowth(c, id, seconds, training = 0, action = ACTIONS[id], attributeBonus = 0) {
   if (!c.attributeSources || !c.skillHistory) initializeGrowth(c);
   const minutes = seconds / 60;
   for (const name of Object.keys(action?.effort || {})) {
     const source = c.attributeSources[name];
     if (source.natural >= NATURAL_THRESHOLDS.length) continue;
-    source.effort += growthEffort(id, name, minutes, 1 + training);
+    source.effort += growthEffort(id, name, minutes, 1 + training + attributeBonus);
     while (source.natural < NATURAL_THRESHOLDS.length && source.effort >= NATURAL_THRESHOLDS[source.natural]) {
       source.effort -= NATURAL_THRESHOLDS[source.natural];
       source.natural++;

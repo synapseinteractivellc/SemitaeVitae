@@ -6,7 +6,7 @@
     {
       "id": "unarmedCombat",
       "status": "active",
-      "name": "Unarmed Combat",
+      "name": "Basic Unarmed Fighting",
       "data": {
         "order": 20,
         "description": "An understanding of how to use your own body as a weapon.",

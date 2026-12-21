@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "balance",
+      "name": "Balance",
+      "status": "active",
+      "data": {
+        "order": 150,
+        "description": "Maintain posture and recover your footing. You can train this skill now, but its effects are inactive until combat arrives.",
+        "classification": {
+          "primary": "physical"
+        },
+        "tags": [
+          "balance",
+          "stability",
+          "coordination",
+          "posture"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Agility",
+            "Control"
+          ],
+          "secondary": [
+            "Reaction"
+          ],
+          "tertiary": [
+            "Perception"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 200,
+        "effects": [
+          "staggerResistance",
+          "recoverySpeed",
+          "forcedMovementResistance"
+        ],
+        "contexts": [],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "staggerResistance": 0.45,
+            "recoverySpeed": 0.3,
+            "forcedMovementResistance": 0.25
+          },
+          "original": {
+            "staggerResistance": 0.45,
+            "recoverySpeed": 0.3,
+            "forcedMovementResistance": 0.25
+          }
+        },
+        "insights": {},
+        "refinements": []
+      }
+    }
+  ]
+}

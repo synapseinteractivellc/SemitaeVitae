@@ -3,7 +3,7 @@
   "definitions": {
     "id": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*(?:[.][a-zA-Z0-9]+)*$" },
     "recordId": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*(?:[.][a-zA-Z0-9]+)*$" },
-    "kind": { "enum": ["skill", "activity", "location", "classification", "tag", "attribute", "rarity", "tier", "effect", "qualification"] },
+    "kind": { "enum": ["skill", "activity", "item", "location", "classification", "tag", "attribute", "rarity", "tier", "effect", "qualification"] },
     "reference": {
       "type": "object",
       "additionalProperties": false,
@@ -212,8 +212,17 @@
         }
       }
     },
+    "item": { "type": "object", "additionalProperties": false },
+    "stack": {
+      "type": "object", "additionalProperties": false, "required": ["item", "quantity"],
+      "properties": {
+        "item": { "$ref": "#/definitions/id" },
+        "quantity": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    },
     "activity": {
       "type": "object",
+      "dependencies": { "input": ["output"] },
       "additionalProperties": false,
       "required": ["description", "durationSeconds", "staminaCost", "exertion", "fatigueTag", "familiarityFloor", "contributions", "attributeEffort"],
       "properties": {
@@ -222,6 +231,8 @@
         "description": { "$ref": "#/definitions/description" },
         "durationSeconds": { "$ref": "#/definitions/duration" },
         "staminaCost": { "$ref": "#/definitions/cost" },
+        "input": { "$ref": "#/definitions/stack" },
+        "output": { "$ref": "#/definitions/stack" },
         "exertion": { "enum": ["strenuous", "light", "resting"] },
         "fatigueTag": { "enum": ["strenuous", "light", "meditation", "resting"] },
         "familiarityFloor": { "type": "number", "minimum": 0, "maximum": 1 },

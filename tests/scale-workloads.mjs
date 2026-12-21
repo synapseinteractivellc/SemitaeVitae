@@ -46,7 +46,7 @@ export function syntheticSources(size) {
     originals.push(...definitions.map(d => ({ ...d, type })));
   }
   const initial = inventory(originals);
-  const base = originals.find(r => r.type === 'skill' && r.id === 'gathering');
+  const base = originals.find(r => r.type === 'skill' && r.id === 'scavenge');
   const ns = skills - initial.skill, na = activities - initial.activity, nl = locations - initial.location;
   const skillId = i => 'syntheticSkill' + (i % ns);
   const activityId = i => 'syntheticActivity' + (i % na);

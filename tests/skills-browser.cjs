@@ -16,13 +16,14 @@ async function checkVillageAndSave(browser) {
   await page.click('[data-speed="0"]');
   const locations = {
     'Village Square': [],
-    'Training Yard': ['swordPractice', 'unarmedPractice', 'running'],
+    'Training Yard': ['swordPractice', 'unarmedPractice', 'running', 'liftWeights', 'physicalExercise'],
     Woodlands: ['gatherBranches'],
     'General Store': [],
     'Your Home': ['meditation', 'resting'],
-    Library: null, Blacksmith: null, Herbalist: null, Outskirts: null,
+    Library: null, Blacksmith: ['smeltIronOre', 'forgeIronNails', 'forgeIronDagger', 'forgeIronSword'],
+    'Iron Mine': ['mineIronOre', 'breakStone', 'carryMaterials'], Herbalist: null, Outskirts: null,
   };
-  assert.equal(await page.locator('[data-location]').count(), 9);
+  assert.equal(await page.locator('[data-location]').count(), 10);
   for (const [name, offerings] of Object.entries(locations)) {
     const tile = page.locator('.tiles .tile').filter({ has: page.getByRole('heading', { name, exact: true }) });
     const visit = tile.locator('[data-location]');
@@ -54,7 +55,7 @@ async function checkVillageAndSave(browser) {
     const skill = character.skills[0];
     devSetSkillLevel(character, skill, 50);
     devSetDedication(skill, 599.75);
-    acquireSkill(character, 'conditioning');
+    acquireSkill(character, 'breathing');
     processGrowth(character, 'swordPractice', 60);
     allocateGrowthPoint(character, 'Strength');
     saveCharacter(true);
@@ -74,7 +75,7 @@ async function checkVillageAndSave(browser) {
   }));
   assert.deepEqual(state, {
     paused: true, rediscovery: false, cycles: 10, gate: 599.75, familiarity: 1,
-    xp: 6, strength: 11, effort: 11, points: 1, session: ['swordPractice', 'swordPractice', 10, 0],
+    xp: 3, strength: 11, effort: 11, points: 1, session: ['swordPractice', 'swordPractice', 10, 0],
   });
   assert.deepEqual(errors, []);
   await page.close();
@@ -99,7 +100,7 @@ async function checkVillageAndSave(browser) {
     await page.click('#dev-set-level');
     await page.fill('#dev-effort', '599.75');
     await page.click('#dev-set-effort');
-    await page.selectOption('#dev-skill', 'gathering');
+    await page.selectOption('#dev-skill', 'scavenge');
     await page.click('#dev-acquire');
     const count = () => page.locator('details[data-skill][open]').count();
     assert.equal(await count(), 0);
@@ -107,14 +108,14 @@ async function checkVillageAndSave(browser) {
     assert.ok((await page.innerText('#skill-diagnostics')).includes('Budget'));
     await page.click('#dev-toggle');
     assert.ok(!await page.isVisible('#skill-diagnostics'));
-    for (const id of ['basicSwordsmanship', 'gathering']) await page.click('[data-skill="' + id + '"] summary');
+    for (const id of ['basicSwordsmanship', 'scavenge']) await page.click('[data-skill="' + id + '"] summary');
     const content = () => page.innerText('#content');
     assert.match(await content(), /Dedication · 599 \/ 600/);
     assert.equal(await page.evaluate(() => character.skills[0].breakthrough.effort), 599.75);
     assert.doesNotMatch(await content(), /Budget|natural \+2|permanent 20|Footwork level|Familiarity/);
     assert.equal(await page.locator('[data-refine]').count(), 0);
     await page.evaluate(() => {
-      REFINEMENTS.basicSwordsmanship.push({ name: 'Secret', exceptional: true, rule: { type: 'skill', skillId: 'gathering' }, weights: { extra: 1 } });
+      REFINEMENTS.basicSwordsmanship.push({ name: 'Secret', exceptional: true, rule: { type: 'skill', skillId: 'scavenge' }, weights: { extra: 1 } });
       processGrowth(character, 'swordPractice', 60);
       devSetSkillLevel(character, character.skills[1], 50);
       devSetDedication(character.skills[1], 600);
@@ -126,10 +127,10 @@ async function checkVillageAndSave(browser) {
     await page.setViewportSize({ width: 375, height: 800 });
     assert.ok(await page.evaluate(() => [...document.querySelectorAll('.skill-acquired')].every(card =>
       card.scrollWidth <= card.clientWidth && card.getBoundingClientRect().right <= innerWidth)));
-    await page.click('[data-choice="Quick Collection"]');
-    assert.match(await content(), /3.7% action speed/);
+    await page.click('[data-refine="scavenge"][data-choice="Balanced"]');
+    assert.match(await content(), /0.6% action speed/);
     assert.equal(await count(), 2);
-    await page.click('[data-skill="gathering"] summary');
+    await page.click('[data-skill="scavenge"] summary');
     assert.equal(await count(), 1);
     await page.click('[data-choice="Balanced"]');
     await page.evaluate(() => {
@@ -146,8 +147,8 @@ async function checkVillageAndSave(browser) {
     assert.equal((await content()).match(/Basic Swordsmanship Mastered/g)?.length, 1);
     await page.click('[data-tab="Skills"]');
     assert.equal(await count(), 0);
-    await page.click('[data-skill="gathering"] summary');
-    assert.match(await content(), /Quick Collection/);
+    await page.click('[data-skill="scavenge"] summary');
+    assert.match(await content(), /Balanced/);
     assert.deepEqual(errors, []);
     console.log('Browser checks passed');
   } finally {

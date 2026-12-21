@@ -6,6 +6,7 @@ let character = null;
 let lastHistoryLength = 0;
 let lastRenderedLog = '';
 let lastGrowthView = '';
+let displayedInventory;
 
 // A failed read must never look like an empty slot to autosave.
 let lastStoredSave;
@@ -39,7 +40,7 @@ function loadCharacter() {
     if (lastStoredSave !== null) return decodeSave(lastStoredSave);
     if (localStorage.getItem(PREVIOUS_SAVE_KEY) !== null) {
       notice.hidden = false;
-      notice.textContent = 'Foundations uses a new save format. Your earlier Growth save remains untouched. Create a new test character here.';
+      notice.textContent = 'This version uses a separate save slot. Your earlier Growth save remains untouched. Create a new test character here.';
     }
   } catch (error) {
     blockedSave = true;
@@ -67,7 +68,7 @@ function clearLocalSave() {
 }
 
 getElement('discard-save').onclick = () => {
-  if (!blockedSave || !confirm('Permanently delete the unreadable Foundations save?')) return;
+  if (!blockedSave || !confirm('Permanently delete the unreadable character save?')) return;
   if (clearLocalSave()) window.location.reload();
   else getElement('save-notice').textContent = 'Save could not be deleted. Reload to check its current state.';
 };
@@ -126,7 +127,10 @@ function renderTab(tab) {
       html = renderSkills();
       break;
     case 'Inventory':
-      html = '<h1>Inventory</h1><p>Your inventory is empty.</p>';
+      html = '<h1>Inventory</h1><p class="muted">Materials and finished goods · Weapons cannot be equipped yet.</p>' +
+        '<div class="tiles">' + (SemitaeContent.list('item').filter(item => character.inventory[item.id])
+          .map(item => `<article class="tile"><h3>${escapeContent(item.name)}</h3><strong data-item="${item.id}">${character.inventory[item.id].toLocaleString()}</strong></article>`)
+          .join('') || '<p>Your inventory is empty.</p>') + '</div>';
       break;
     case 'Journal':
       // Reverse a copy so saved history remains chronological.
@@ -194,9 +198,17 @@ function updateActionButtons() {
     const action = WORLD.offering(button.dataset.offering);
     const isActive = activeAction?.offeringId === action.offeringId;
     const canPerform = activeAction?.id !== 'sleeping' && canPerformAction(character, action);
-    button.textContent = isActive ? 'Active' : 'Begin';
+    const blocked = productionBlock(character, action);
+    button.textContent = isActive ? 'Active' : blocked ? 'Missing materials' : 'Begin';
     button.disabled = isActive || !canPerform;
-    button.title = !offeringAvailable(character, action) ? 'Not yet available' : !canPerform && !isActive ? 'Insufficient stamina' : '';
+    const recipe = button.closest('.action-tile').querySelector('[data-recipe]');
+    if (recipe) {
+      const stack = ({ item, quantity }) => quantity + ' × ' + SemitaeContent.get('item', item).name +
+        ' (owned ' + (character.inventory[item] ?? 0).toLocaleString() + ')';
+      const line = (action.input ? 'Requires ' + stack(action.input) + ' → ' : '') + 'Produces ' + stack(action.output);
+      if (recipe.textContent !== line) recipe.textContent = line;
+    }
+    button.title = blocked || (!offeringAvailable(character, action) ? 'Not yet available' : !canPerform && !isActive ? 'Insufficient stamina' : '');
   });
 }
 
@@ -217,7 +229,7 @@ function updateActionDurations() {
     tile.querySelector('[data-action-duration]').textContent = Number(duration.toFixed(2)) + 's';
     tile.querySelector('[data-action-benefits]').textContent = Object.entries(contextualBenefits(character, id))
       .filter(([, value]) => value > 0)
-      .map(([key, value]) => `${key}: +${(value * 100).toFixed(2)}%`).join(' · ');
+      .map(([key, value]) => `${BENEFIT_LABELS[key] ?? key}: +${(value * 100).toFixed(2)}%`).join(' · ');
   }
 }
 
@@ -363,6 +375,7 @@ function offeringTile(action) {
         <span class="muted">Completed</span></div>
     </div>
     <p>${escapeContent(action.description)}</p>
+    ${action.output ? '<p class="recipe" data-recipe></p>' : ''}
     <div class="action-details">
       <span class="muted" data-action-duration="${action.id}"></span>
       <span class="stamina-cost" data-action-cost="${action.id}"></span>
@@ -538,7 +551,7 @@ function updateProgressionDiagnostics(c){
   render('skill-diagnostics',skills);
   const attributes=['Current activity: '+(action?.name??'None'),'Projected effort per completed cycle'];
   for(const [name,a] of Object.entries(c.attributeSources)){
-    const rate=action?.effort[name]??0, gain=growthEffort(id,name,minutes,(1+training)*effect);
+    const rate=action?.effort[name]??0, gain=growthEffort(id,name,minutes,(1+training+(session?.profile.attributeTraining??0))*effect);
     attributes.push('',`${name} · ${c.attributes[name]} · Natural +${a.natural}/3`);
     if(a.natural>=3){attributes.push('Natural cap reached');continue;}
     const required=NATURAL_THRESHOLDS[a.natural];
@@ -652,6 +665,10 @@ window.addEventListener('pagehide', () => {
 
 function renderGrowthUI(){
  const tab = document.querySelector('[data-tab][aria-current="true"]')?.dataset.tab;
+ if (tab === 'Inventory' && displayedInventory !== character.inventory) {
+   displayedInventory = character.inventory;
+   renderTab(tab);
+ }
  const signature = JSON.stringify([character.attributes, character.freePoints,
    character.skills.map(skill => skill && [skill.id, skill.level, skill.refinements])]);
  if (signature !== lastGrowthView) {

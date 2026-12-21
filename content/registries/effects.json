@@ -27,6 +27,17 @@
     {"id": "persistence", "status": "active", "name": "Persistence", "data": {"implementation": "inactive"}},
     {"id": "sensitivity", "status": "active", "name": "Sensitivity", "data": {"implementation": "inactive"}},
     {"id": "range", "status": "active", "name": "Range", "data": {"implementation": "inactive"}},
-    {"id": "resolution", "status": "active", "name": "Resolution", "data": {"implementation": "inactive"}}
+    {"id": "resolution", "status": "active", "name": "Resolution", "data": {"implementation": "inactive"}},
+    {"id": "yield", "name": "Yield", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "depositDetection", "name": "Deposit Detection", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "metalworkingQuality", "name": "Metalworking Quality", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "materialEfficiency", "name": "Material Efficiency", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "liftingCapacity", "name": "Lifting Capacity", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "stability", "name": "Stability", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "attributeTraining", "name": "Attribute Training", "status": "active", "data": {"implementation": "growth", "handler": "attributeTraining"}},
+    {"id": "focusEfficiency", "name": "Focus Efficiency", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "staggerResistance", "name": "Stagger Resistance", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "recoverySpeed", "name": "Recovery Speed", "status": "active", "data": {"implementation": "inactive"}},
+    {"id": "forcedMovementResistance", "name": "Forced Movement Resistance", "status": "active", "data": {"implementation": "inactive"}}
   ]
 }

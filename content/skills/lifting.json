@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "lifting",
+      "name": "Lifting",
+      "status": "active",
+      "data": {
+        "order": 130,
+        "description": "Lift and move loads efficiently.",
+        "classification": {
+          "primary": "physical"
+        },
+        "tags": [
+          "lifting",
+          "exertion",
+          "power",
+          "stability"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Strength"
+          ],
+          "secondary": [
+            "Control",
+            "Endurance"
+          ],
+          "tertiary": [
+            "Agility"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "liftingCapacity",
+          "efficiency",
+          "stability"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "liftWeights",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "carryMaterials",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "mineIronOre",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "liftingCapacity": 0.45,
+            "efficiency": 0.35,
+            "stability": 0.2
+          },
+          "original": {
+            "liftingCapacity": 0.45,
+            "efficiency": 0.35,
+            "stability": 0.2
+          }
+        },
+        "insights": {},
+        "refinements": []
+      }
+    }
+  ]
+}

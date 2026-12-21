@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "scavenge",
+      "name": "Scavenge",
+      "status": "active",
+      "data": {
+        "order": 60,
+        "description": "Find and collect useful materials.",
+        "classification": {
+          "primary": "gathering",
+          "secondary": [
+            "survival"
+          ]
+        },
+        "tags": [
+          "collection",
+          "detection",
+          "examination",
+          "salvage"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Perception"
+          ],
+          "secondary": [
+            "Wisdom",
+            "Intelligence"
+          ],
+          "tertiary": [
+            "Endurance",
+            "Focus"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "yield",
+          "detection",
+          "speed",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "gatherBranches",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "gatherBranches",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "yield": 0.35,
+            "detection": 0.3,
+            "speed": 0.2,
+            "efficiency": 0.15
+          },
+          "original": {
+            "yield": 0.35,
+            "detection": 0.3,
+            "speed": 0.2,
+            "efficiency": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": []
+      }
+    }
+  ]
+}

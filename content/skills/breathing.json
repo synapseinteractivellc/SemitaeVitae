@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "breathing",
+      "name": "Breathing",
+      "status": "active",
+      "data": {
+        "order": 140,
+        "description": "Regulate breathing during activity to conserve and recover stamina.",
+        "classification": {
+          "primary": "physical"
+        },
+        "tags": [
+          "breathing",
+          "exertion",
+          "recovery",
+          "calm",
+          "control"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Control"
+          ],
+          "secondary": [
+            "Endurance",
+            "Focus"
+          ],
+          "tertiary": [
+            "Willpower"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 300,
+        "effects": [
+          "efficiency",
+          "recovery",
+          "focusEfficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "efficiency",
+            "activityId": "swordPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "unarmedPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "running",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "mineIronOre",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "breakStone",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "carryMaterials",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "forgeIronSword",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "liftWeights",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "physicalExercise",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "swordPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "unarmedPractice",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "running",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "meditation",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "mineIronOre",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "breakStone",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "carryMaterials",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "forgeIronSword",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "liftWeights",
+            "rate": 1
+          },
+          {
+            "effectId": "recovery",
+            "activityId": "physicalExercise",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "efficiency": 0.45,
+            "recovery": 0.35,
+            "focusEfficiency": 0.2
+          },
+          "original": {
+            "efficiency": 0.45,
+            "recovery": 0.35,
+            "focusEfficiency": 0.2
+          }
+        },
+        "insights": {},
+        "refinements": []
+      }
+    }
+  ]
+}

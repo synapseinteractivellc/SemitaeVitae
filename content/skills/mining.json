@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "mining",
+      "name": "Mining",
+      "status": "active",
+      "data": {
+        "order": 110,
+        "description": "Extract stone and ore with deliberate strokes.",
+        "classification": {
+          "primary": "gathering",
+          "secondary": [
+            "physical"
+          ]
+        },
+        "tags": [
+          "mineral",
+          "extraction",
+          "toolHandling",
+          "exertion"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Strength",
+            "Endurance"
+          ],
+          "secondary": [
+            "Control",
+            "Perception"
+          ],
+          "tertiary": [
+            "Wisdom"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "speed",
+          "efficiency",
+          "yield",
+          "depositDetection"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "mineIronOre",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "breakStone",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "mineIronOre",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "breakStone",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "speed": 0.3,
+            "efficiency": 0.25,
+            "yield": 0.25,
+            "depositDetection": 0.2
+          },
+          "original": {
+            "speed": 0.3,
+            "efficiency": 0.25,
+            "yield": 0.25,
+            "depositDetection": 0.2
+          }
+        },
+        "insights": {},
+        "refinements": []
+      }
+    }
+  ]
+}

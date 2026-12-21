@@ -42,7 +42,11 @@ function measureGame() {
     initializeGrowth(c);
     initializeTime(c);
     initializeBiology(c);
-    for (const id of growth) acquireSkill(c, id);
+    // Keep ten filled slots including every running contributor to avoid discovery pauses.
+    for (const id of ['basicSwordsmanship', 'unarmedCombat', 'footwork', 'running', 'exercise',
+      'scavenge', 'observation', 'meditation', 'concentration', 'breathing']) {
+      if (!acquireSkill(c, id)) throw Error('Benchmark skill unavailable: ' + id);
+    }
     c.timeBank = 86400;
     return c;
   }

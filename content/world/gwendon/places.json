@@ -36,6 +36,14 @@
           {
             "id": "running",
             "activity": { "type": "activity", "id": "running" }
+          },
+          {
+            "id": "liftWeights",
+            "activity": { "type": "activity", "id": "liftWeights" }
+          },
+          {
+            "id": "physicalExercise",
+            "activity": { "type": "activity", "id": "physicalExercise" }
           }
         ]
       }
@@ -107,11 +115,28 @@
       "status": "active",
       "name": "Blacksmith",
       "data": {
-        "description": "Metalworking and repairs.",
+        "description": "Use the village furnace and anvil freely. Tools are provided and you keep your work.",
         "parent": { "type": "location", "id": "gwendon" },
-        "available": false,
+        "available": true,
         "order": 70,
-        "offerings": []
+        "offerings": [
+          {
+            "id": "smeltIronOre",
+            "activity": { "type": "activity", "id": "smeltIronOre" }
+          },
+          {
+            "id": "forgeIronNails",
+            "activity": { "type": "activity", "id": "forgeIronNails" }
+          },
+          {
+            "id": "forgeIronDagger",
+            "activity": { "type": "activity", "id": "forgeIronDagger" }
+          },
+          {
+            "id": "forgeIronSword",
+            "activity": { "type": "activity", "id": "forgeIronSword" }
+          }
+        ]
       }
     },
     {
@@ -136,6 +161,31 @@
         "available": false,
         "order": 90,
         "offerings": []
+      }
+    },
+    {
+      "id": "ironMine",
+      "name": "Iron Mine",
+      "status": "active",
+      "data": {
+        "description": "Work the iron seam or break loose stone. Tools are provided.",
+        "parent": { "type": "location", "id": "gwendon" },
+        "available": true,
+        "order": 55,
+        "offerings": [
+          {
+            "id": "mineIronOre",
+            "activity": { "type": "activity", "id": "mineIronOre" }
+          },
+          {
+            "id": "breakStone",
+            "activity": { "type": "activity", "id": "breakStone" }
+          },
+          {
+            "id": "carryMaterials",
+            "activity": { "type": "activity", "id": "carryMaterials" }
+          }
+        ]
       }
     }
   ]

@@ -29,9 +29,9 @@ scenario('all Growth state, narrative and development survive a round trip', () 
   processGrowth(c, 'running', 15);
   devSetSkillLevel(c, c.skills[1], 50);
   devSetDedication(c.skills[1], 599.75);
-  queueSkillDiscovery(c, 'gathering');
+  queueSkillDiscovery(c, 'scavenge');
   declineSkillDiscovery(c);
-  setRediscoveryEnabled(c, 'gathering', false);
+  setRediscoveryEnabled(c, 'scavenge', false);
   processSkillDiscovery(c, 'meditation', 30);
   queueSkillDiscovery(c, 'observation');
   const raw = encodeSave(c, c.lastSavedAt);
@@ -86,7 +86,7 @@ scenario('permanent records outlive possession, narrative and repeated reloads',
 });
 
 scenario('action counters and unique facts stay compact across 100000 completions', () => {
-  const c = fixture(['gathering']);
+  const c = fixture(['scavenge']);
   recordActionCompletion(c, 'running');
   const size = encodeSave(c, 10).length;
   for (let i = 1; i < 100000; i++) recordActionCompletion(c, 'running');
@@ -98,9 +98,9 @@ scenario('action counters and unique facts stay compact across 100000 completion
     devSetSkillLevel(c, c.skills[0], 50);
     devSetDedication(c.skills[0], 600);
     c.elapsedWorldTime++;
-    assert.ok(resolveRefinement(c, 'gathering', 'Balanced'));
+    assert.ok(resolveRefinement(c, 'scavenge', 'Balanced'));
   }
-  assert.equal(c.skillHistory.gathering.refinements.length, 1);
+  assert.equal(c.skillHistory.scavenge.refinements.length, 1);
   assert.equal(c.systemLog.length, SYSTEM_LOG_LIMIT);
   const loaded = decodeSave(encodeSave(c, 11)).character;
   recordActionCompletion(loaded, 'running');

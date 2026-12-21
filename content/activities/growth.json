@@ -26,11 +26,6 @@
             "experience": 10
           },
           {
-            "skill": { "type": "skill", "id": "conditioning" },
-            "discovery": 6,
-            "experience": 6
-          },
-          {
             "skill": { "type": "skill", "id": "observation" },
             "discovery": 2,
             "experience": 2
@@ -38,6 +33,16 @@
           {
             "skill": { "type": "skill", "id": "concentration" },
             "discovery": 3,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
             "experience": 3
           }
         ],
@@ -73,14 +78,19 @@
             "experience": 8
           },
           {
-            "skill": { "type": "skill", "id": "conditioning" },
-            "discovery": 6,
-            "experience": 6
-          },
-          {
             "skill": { "type": "skill", "id": "concentration" },
             "discovery": 2,
             "experience": 2
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
           }
         ],
         "attributeEffort": [
@@ -110,14 +120,14 @@
             "experience": 10
           },
           {
-            "skill": { "type": "skill", "id": "conditioning" },
-            "discovery": 10,
-            "experience": 10
-          },
-          {
             "skill": { "type": "skill", "id": "footwork" },
             "discovery": 4,
             "experience": 4
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
           }
         ],
         "attributeEffort": [
@@ -134,21 +144,21 @@
       "name": "Gather Fallen Branches",
       "data": {
         "description": "Search the forest floor for usable wood.",
-        "durationSeconds": 30,
-        "staminaCost": 0.5,
+        "durationSeconds": 120,
+        "staminaCost": 2,
         "exertion": "light",
         "fatigueTag": "light",
         "familiarityFloor": 0.001,
         "contributions": [
           {
-            "skill": { "type": "skill", "id": "gathering" },
+            "skill": { "type": "skill", "id": "scavenge" },
             "discovery": 10,
             "experience": 10
           },
           {
             "skill": { "type": "skill", "id": "observation" },
-            "discovery": 10,
-            "experience": 10
+            "discovery": 4,
+            "experience": 3
           }
         ],
         "attributeEffort": [
@@ -156,7 +166,8 @@
           { "attribute": "Strength", "perMinute": 0.3 },
           { "attribute": "Wisdom", "perMinute": 0.4 },
           { "attribute": "Intelligence", "perMinute": 0.3 }
-        ]
+        ],
+        "output": { "item": "branch", "quantity": 1 }
       }
     },
     {
@@ -185,6 +196,11 @@
             "skill": { "type": "skill", "id": "manaSense" },
             "discovery": 10,
             "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
           }
         ],
         "attributeEffort": [

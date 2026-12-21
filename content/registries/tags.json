@@ -90,6 +90,10 @@
     {"id": "visual", "status": "active", "name": "Visual", "data": {}},
     {"id": "visualization", "status": "active", "name": "Visualization", "data": {}},
     {"id": "weapon", "status": "active", "name": "Weapon", "data": {}},
-    {"id": "weaponHandling", "status": "active", "name": "Weapon Handling", "data": {}}
+    {"id": "weaponHandling", "status": "active", "name": "Weapon Handling", "data": {}},
+    {"id": "metal", "name": "Metal", "status": "active", "data": {}},
+    {"id": "forging", "name": "Forging", "status": "active", "data": {}},
+    {"id": "refining", "name": "Refining", "status": "active", "data": {}},
+    {"id": "heat", "name": "Heat", "status": "active", "data": {}}
   ]
 }

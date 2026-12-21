@@ -1,10 +1,19 @@
 # Changelog
 
-## v0.0.6.2 — Diversity (unreleased; design phase)
+## v0.0.6.2.1 — The Working Village (2026-12-20)
+
+- Opened the Iron Mine and Blacksmith with free tools, ore extraction, smelting, forging and carrying. Added weightlifting and physical exercise at the Training Yard.
+- Added seven stackable possessions. Gather Fallen Branches now takes two world minutes and two stamina per branch. Production repeats until interrupted or out of ingredients. Materials change hands only on completed cycles.
+- Added Mining, Smithing, Lifting, Exercise, Scavenge, Breathing and Balance. Exercise replaces Conditioning and Scavenge replaces Gathering. Renamed Unarmed Combat to Basic Unarmed Fighting.
+- Kept ten slots and expanded to fifteen discoverable Common skills and fifteen activities. New skills use proportional 40% inherent and 60% refinable budgets with Balanced at both gates.
+- Preserved Foundations saves and partial sessions. Replaced skill specializations convert to Balanced with gate credit retained. Growth remains in its own slot.
+- Location selection remains immediate. Travel, equipment, variable yields, material savings and exceptional refinements are deferred.
+
+## Diversity — remaining scope
 
 *Your choices begin to define who you become.*
 
-The following describes planned scope, not implemented changes. Foundations remains the current public release.
+The Working Village is the first playable increment. Further updates will address the remaining scope.
 
 - Reconcile the approved catalog of 60 Common skills across 11 classifications; target approximately 30–40 discoverable skills initially.
 - Expand Gwendon toward approximately 15–20 accessible locations, with activities driven by meaningful gameplay rather than quotas.
@@ -12,7 +21,7 @@ The following describes planned scope, not implemented changes. Foundations rema
 - Introduce simple persistent item quantities and production chains, such as ore → ingots → weapons. Item quality, durability and advanced inventory remain deferred.
 - Introduce travel that advances world time through free acceleration without spending the Time Bank. Random encounters remain deferred.
 - Expand refinements and breakthrough opportunities; review discovery, XP, familiarity and natural attribute development through playtesting.
-- Deliver frequent, tested playable updates rather than an extended local-only content cycle. Exact increment scope and numbering remain open.
+- Deliver frequent, tested playable updates rather than an extended local-only content cycle. Future increment scopes remain open.
 
 Skill forgetting, mergers, evolutions, racial/class advancement and combat are outside the initial Diversity scope. See [README.md](README.md) for the current design direction and roadmap.
 

@@ -12,7 +12,7 @@
     "content:preview": "node tests/authoring-browser.mjs preview",
     "content:demo": "node tests/authoring-browser.mjs verify",
     "benchmark:scale": "node --expose-gc tests/scale-benchmark.mjs",
-    "test": "node --test tests/growth.test.cjs tests/growth-baseline.test.cjs tests/content.test.mjs tests/registries.test.mjs tests/world.test.mjs tests/skills-content.test.mjs tests/persistence.test.mjs tests/indexes.test.mjs tests/authoring.test.mjs",
+    "test": "node --test tests/growth.test.cjs tests/growth-baseline.test.cjs tests/content.test.mjs tests/registries.test.mjs tests/world.test.mjs tests/skills-content.test.mjs tests/persistence.test.mjs tests/indexes.test.mjs tests/authoring.test.mjs tests/village.test.mjs",
     "check": "npm run content:check && node tools/reference.mjs check && npm test && node tests/growth-benchmark.cjs"
   },
   "devDependencies": {

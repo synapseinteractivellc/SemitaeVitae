@@ -5,7 +5,7 @@ const SAVE_KEY = 'semitae-vitae.foundations.v2';
 const SAVE_SCHEMA = 2;
 const PREVIOUS_SAVE_KEY = 'semitae-vitae.growth.v1';
 const CHARACTER_FIELDS = [
-  'name', 'age', 'race', 'raceTier', 'raceLevel', 'class', 'locationId',
+  'inventory', 'name', 'age', 'race', 'raceTier', 'raceLevel', 'class', 'locationId',
   'attributes', 'attributeSources', 'resources', 'freePoints', 'skills',
   'discoveryProgress', 'declinedSkills', 'pendingDiscoveries', 'pendingRefinements',
   'discoveredRefinements', 'elapsedWorldTime', 'timeBank', 'manualPause', 'devView',
@@ -24,7 +24,8 @@ function captureCycle(session) {
   if (!session) return null;
   const { id, offeringId, elapsed, completedCycles, profile } = session;
   const { duration, staminaCost, recoveryRate, training } = profile;
-  return { id, offeringId, elapsed, completedCycles, duration, staminaCost, recoveryRate, training };
+  return { id, offeringId, elapsed, completedCycles, duration, staminaCost, recoveryRate, training,
+    attributeTraining: profile.attributeTraining ?? 0 };
 }
 
 function captureSession() {
@@ -38,6 +39,7 @@ function captureSession() {
 }
 
 function encodeSave(c, savedAt) {
+  requireSave(saveObject(c.inventory), 'inventory');
   const { lastSavedAt, skillHistory, actionStatistics, firstSteps = null, skillEvents,
     history, systemLog, ...state } = c;
   const snapshot = {
@@ -90,16 +92,16 @@ function knownActivity(id) {
 function restoreCycle(data) {
   if (data === null) return null;
   exactFields(data, ['id', 'offeringId', 'elapsed', 'completedCycles', 'duration',
-    'staminaCost', 'recoveryRate', 'training'], 'cycle');
+    'staminaCost', 'recoveryRate', 'training', 'attributeTraining'], 'cycle');
   const { id, offeringId, elapsed, completedCycles, duration, staminaCost, recoveryRate, training } = data;
   const offering = WORLD.offering(offeringId);
   requireSave(offering && offering.id === id, 'cycle.offeringId');
   requireSave(saveNumber(duration, offering.duration) && duration > RESOURCE_EPSILON &&
     saveNumber(elapsed) && elapsed < duration && saveCount(completedCycles) &&
     saveNumber(staminaCost, offering.staminaCost) && saveNumber(recoveryRate) && recoveryRate > 0 &&
-    saveNumber(training), 'cycle');
+    saveNumber(training) && saveNumber(data.attributeTraining), 'cycle');
   return { id, offeringId, elapsed, completedCycles,
-    profile: { ...offering, duration, staminaCost, recoveryRate, training } };
+    profile: { ...offering, duration, staminaCost, recoveryRate, training, attributeTraining: data.attributeTraining } };
 }
 
 function decodeSession(session, c) {
@@ -107,6 +109,9 @@ function decodeSession(session, c) {
   requireSave(typeof session.status === 'string', 'session.status');
   const active = restoreCycle(session.active);
   const suspended = restoreCycle(session.suspended);
+  for (const cycle of [active, suspended]) {
+    if (cycle) requireSave(!productionBlock(c, cycle.profile), 'cycle.inventory');
+  }
   if (suspended) {
     requireSave(['resting', 'meditation'].includes(active?.id) &&
       !['resting', 'meditation'].includes(suspended.id), 'session.suspended');
@@ -208,6 +213,7 @@ function validateDevelopment(c, archive) {
 
 function validateCharacter(c) {
   exactFields(c, CHARACTER_FIELDS, 'state');
+  saveMap(c.inventory, 'inventory', (id, quantity) => !!SemitaeContent.get('item', id) && saveCount(quantity));
   requireSave(saveObject(c) && validName(c.name) && c.race === 'Human' && c.class === null &&
     c.raceTier === 'Red' && c.raceLevel === 1 && c.age === 16, 'identity');
   requireSave(saveNumber(c.elapsedWorldTime) && saveNumber(c.timeBank, TIME_BANK_CAPACITY), 'clock');
@@ -244,6 +250,61 @@ function validateCharacter(c) {
   }
 }
 
+// Upgrade only the pre-ledger shape of schema 2, before strict validation.
+// Removed specializations retain their gate credits as Balanced.
+function upgradeFoundations({ state, accomplishments, presentation, session }) {
+  state.inventory = {};
+  const rename = id => id === 'conditioning' ? 'exercise' : id === 'gathering' ? 'scavenge' : id;
+  function updateSkill(skill) {
+    if (!skill) return;
+    if (skill.id) skill.id = rename(skill.id);
+    if (skill.skillId) skill.skillId = rename(skill.skillId);
+    for (const ancestor of skill.ancestry ?? []) ancestor.id = rename(ancestor.id);
+  }
+  function gates(id, records) {
+    const removed = id === 'conditioning' ? ['martialEndurance', 'distanceEndurance']
+      : id === 'gathering' ? ['quickCollection', 'economyOfMotion'] : [];
+    for (const r of records ?? []) {
+      if (removed.includes(r.refinementId)) r.refinementId = 'balanced';
+    }
+  }
+  for (const s of state.skills) {
+    if (!s) continue;
+    gates(s.id, s.refinements);
+    gates(s.id, s.breakthroughHistory);
+    updateSkill(s);
+  }
+  for (const [id, entry] of Object.entries(accomplishments.skillHistory)) {
+    gates(id, entry.refinements);
+    gates(id, entry.mastery?.refinements);
+    updateSkill(entry.mastery);
+  }
+  for (const map of [state.discoveryProgress, state.declinedSkills, state.discoveredRefinements,
+    accomplishments.skillHistory]) {
+    for (const old of ['conditioning', 'gathering']) {
+      if (!Object.hasOwn(map, old)) continue;
+      requireSave(!Object.hasOwn(map, rename(old)), 'duplicate migrated skill');
+      map[rename(old)] = map[old];
+      delete map[old];
+    }
+  }
+  state.pendingDiscoveries = state.pendingDiscoveries.map(rename);
+  state.pendingRefinements = state.pendingRefinements.map(rename);
+  for (const event of presentation.journal) {
+    if (event.type === 'skillAcquired') event.skillId = rename(event.skillId);
+  }
+  for (const cycle of [session.active, session.suspended]) {
+    if (!cycle) continue;
+    cycle.attributeTraining = 0;
+    // Preserve fractional progress on the former 30-second branch cycle.
+    if (cycle.id === 'gatherBranches') {
+      cycle.duration *= 4;
+      cycle.elapsed *= 4;
+      cycle.staminaCost *= 4;
+    }
+  }
+}
+
 function decodeSave(raw) {
   const doc = JSON.parse(raw, (key, value) => {
     requireSave(!['__proto__', 'constructor', 'prototype'].includes(key) &&
@@ -257,6 +318,7 @@ function decodeSave(raw) {
   exactFields(accomplishments, ['actionStatistics', 'skillHistory', 'skillEvents', 'firstSteps'], 'accomplishments');
   exactFields(presentation, ['journal', 'systemLog'], 'presentation');
   requireSave(saveCount(savedAt) && saveObject(accomplishments) && saveObject(presentation), 'sections');
+  if (saveObject(state) && !Object.hasOwn(state, 'inventory')) upgradeFoundations(doc);
   validateCharacter(state);
   validateDevelopment(state, accomplishments);
   const { actionStatistics, skillHistory, skillEvents, firstSteps } = accomplishments;

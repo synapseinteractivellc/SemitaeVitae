@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "item",
+  "definitions": [
+    {"id": "ironOre", "name": "Iron Ore", "status": "active", "data": {}},
+    {"id": "stone", "name": "Stone", "status": "active", "data": {}},
+    {"id": "branch", "name": "Branch", "status": "active", "data": {}},
+    {"id": "ironIngot", "name": "Iron Ingot", "status": "active", "data": {}},
+    {"id": "ironNails", "name": "Iron Nails", "status": "active", "data": {}},
+    {"id": "ironDagger", "name": "Iron Dagger", "status": "active", "data": {}},
+    {"id": "ironSword", "name": "Iron Sword", "status": "active", "data": {}}
+  ]
+}

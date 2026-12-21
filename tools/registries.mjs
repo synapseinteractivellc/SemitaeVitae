@@ -23,7 +23,7 @@ export function qualificationFields(id) {
 }
 
 const growthBindings = new Map([
-  ['training', 'training'], ['efficiency', 'efficiency'], ['speed', 'speed'],
+  ['attributeTraining', 'attributeTraining'], ['training', 'training'], ['efficiency', 'efficiency'], ['speed', 'speed'],
   ['recovery', 'recovery'], ['practiceFocus', 'training'],
   ['practiceEfficiency', 'efficiency'], ['runningEfficiency', 'efficiency'],
 ]);

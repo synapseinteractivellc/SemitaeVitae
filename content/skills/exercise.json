@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "exercise",
+      "name": "Exercise",
+      "status": "active",
+      "data": {
+        "order": 50,
+        "description": "Train physical attributes through structured exercise.",
+        "classification": {
+          "primary": "physical"
+        },
+        "tags": [
+          "exercise",
+          "exertion",
+          "physicalDevelopment"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Wisdom",
+            "Control"
+          ],
+          "secondary": [
+            "Intelligence",
+            "Focus"
+          ],
+          "tertiary": [
+            "Willpower"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 450,
+        "effects": [
+          "attributeTraining",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "attributeTraining",
+            "activityId": "liftWeights",
+            "rate": 1
+          },
+          {
+            "effectId": "attributeTraining",
+            "activityId": "physicalExercise",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "liftWeights",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "physicalExercise",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "attributeTraining": 0.6,
+            "efficiency": 0.4
+          },
+          "original": {
+            "attributeTraining": 0.6,
+            "efficiency": 0.4
+          }
+        },
+        "insights": {},
+        "refinements": []
+      }
+    }
+  ]
+}

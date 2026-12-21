@@ -1,6 +1,6 @@
 'use strict';
 const test = require('node:test');
-const { baseline, run } = require('./growth-harness.cjs');
+const { baseline, runFoundations: run } = require('./growth-harness.cjs');
 
 test('Growth catalog, discovery thresholds, XP curve and rarity budgets', () => run(() => {
   assert.deepEqual(Object.keys(SKILLS).sort(), Object.keys(ref.skills).sort());

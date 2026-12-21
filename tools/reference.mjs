@@ -46,6 +46,10 @@ export function reference(files) {
   section('Skill effects and contexts', ['Skill', 'Declared effects', 'Effect → activity × rate'],
     list('skill').map(s => [link(s), ids(s.data.effects), s.data.contexts.map(c =>
       code(c.effectId) + ' → ' + code(c.activityId) + ' × ' + c.rate).join(', ') || '—']));
+  section('Items', ['ID', 'Name'], list('item').map(i => [link(i), escape(i.name)]));
+  const stack = value => value ? value.quantity + ' × ' + code(value.item) : '—';
+  section('Production', ['Activity', 'Required per cycle', 'Produced per cycle'],
+    list('activity').filter(a => a.data.output).map(a => [link(a), stack(a.data.input), stack(a.data.output)]));
   section('Activities', ['ID', 'Name', 'World seconds', 'Stamina', 'Skill discovery/XP per minute', 'Attribute effort per minute'],
     list('activity').map(a => [link(a), escape(a.name), a.data.durationSeconds, a.data.staminaCost,
       rates(a.data.contributions), a.data.attributeEffort.map(e => code(e.attribute) + ' ' + e.perMinute).join(', ') || '—']));

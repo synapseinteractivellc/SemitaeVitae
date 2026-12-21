@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "mineIronOre",
+      "name": "Mine Iron Ore",
+      "status": "active",
+      "data": {
+        "description": "Follow the seam with a borrowed pick.",
+        "durationSeconds": 300,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "mining" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "lifting" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 },
+          { "attribute": "Perception", "perMinute": 0.3 }
+        ],
+        "output": { "item": "ironOre", "quantity": 1 }
+      }
+    },
+    {
+      "id": "breakStone",
+      "name": "Break Stone",
+      "status": "active",
+      "data": {
+        "description": "Split loose rock into usable stone.",
+        "durationSeconds": 180,
+        "staminaCost": 6,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "mining" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 }
+        ],
+        "output": { "item": "stone", "quantity": 1 }
+      }
+    },
+    {
+      "id": "carryMaterials",
+      "name": "Carry Materials",
+      "status": "active",
+      "data": {
+        "description": "Haul loads between the mine carts and the stockpile.",
+        "durationSeconds": 120,
+        "staminaCost": 5,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "lifting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Agility", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "smeltIronOre",
+      "name": "Smelt Iron Ore",
+      "status": "active",
+      "data": {
+        "description": "Tend the furnace and separate iron from slag.",
+        "durationSeconds": 600,
+        "staminaCost": 3,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "smithing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "observation" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Control", "perMinute": 1 },
+          { "attribute": "Wisdom", "perMinute": 0.7 },
+          { "attribute": "Perception", "perMinute": 0.4 }
+        ],
+        "input": { "item": "ironOre", "quantity": 2 },
+        "output": { "item": "ironIngot", "quantity": 1 }
+      }
+    },
+    {
+      "id": "forgeIronNails",
+      "name": "Forge Iron Nails",
+      "status": "active",
+      "data": {
+        "description": "Draw out the iron and shape each nail.",
+        "durationSeconds": 300,
+        "staminaCost": 4,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "smithing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ],
+        "input": { "item": "ironIngot", "quantity": 1 },
+        "output": { "item": "ironNails", "quantity": 10 }
+      }
+    },
+    {
+      "id": "forgeIronDagger",
+      "name": "Forge Iron Dagger",
+      "status": "active",
+      "data": {
+        "description": "Shape the blade, then grind and finish the edge.",
+        "durationSeconds": 900,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "smithing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ],
+        "input": { "item": "ironIngot", "quantity": 1 },
+        "output": { "item": "ironDagger", "quantity": 1 }
+      }
+    },
+    {
+      "id": "forgeIronSword",
+      "name": "Forge Iron Sword",
+      "status": "active",
+      "data": {
+        "description": "Shape the blade, then grind and finish the edge.",
+        "durationSeconds": 1800,
+        "staminaCost": 15,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "smithing" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "concentration" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Control", "perMinute": 0.7 },
+          { "attribute": "Endurance", "perMinute": 0.4 },
+          { "attribute": "Focus", "perMinute": 0.3 }
+        ],
+        "input": { "item": "ironIngot", "quantity": 3 },
+        "output": { "item": "ironSword", "quantity": 1 }
+      }
+    },
+    {
+      "id": "liftWeights",
+      "name": "Lift Weights",
+      "status": "active",
+      "data": {
+        "description": "Practise steady, controlled lifts.",
+        "durationSeconds": 120,
+        "staminaCost": 8,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "lifting" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "exercise" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Strength", "perMinute": 1 },
+          { "attribute": "Endurance", "perMinute": 0.7 },
+          { "attribute": "Control", "perMinute": 0.4 }
+        ]
+      }
+    },
+    {
+      "id": "physicalExercise",
+      "name": "Physical Exercise",
+      "status": "active",
+      "data": {
+        "description": "Work through a full body exercise routine.",
+        "durationSeconds": 300,
+        "staminaCost": 10,
+        "exertion": "strenuous",
+        "fatigueTag": "strenuous",
+        "familiarityFloor": 0.2,
+        "contributions": [
+          {
+            "skill": { "type": "skill", "id": "exercise" },
+            "discovery": 10,
+            "experience": 10
+          },
+          {
+            "skill": { "type": "skill", "id": "breathing" },
+            "discovery": 4,
+            "experience": 3
+          },
+          {
+            "skill": { "type": "skill", "id": "balance" },
+            "discovery": 4,
+            "experience": 3
+          }
+        ],
+        "attributeEffort": [
+          { "attribute": "Endurance", "perMinute": 1 },
+          { "attribute": "Vitality", "perMinute": 0.7 },
+          { "attribute": "Strength", "perMinute": 0.4 },
+          { "attribute": "Agility", "perMinute": 0.3 }
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 'use strict';
 
 const BENEFIT_LABELS = {
-  efficiency: 'stamina efficiency', training: 'training effectiveness',
+  attributeTraining: 'attribute training effectiveness', efficiency: 'stamina efficiency', training: 'training effectiveness',
   speed: 'action speed', recovery: 'stamina recovery',
 };
 function benefitText(effects, section) {

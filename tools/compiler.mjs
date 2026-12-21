@@ -111,6 +111,10 @@ function checkRelationships(records) {
     }
     const data = record.data;
     if (record.type === 'activity') {
+      for (const field of ['input', 'output']) {
+        if (data[field]) resolveRecord(records, record.status, reject, 'item', data[field].item, field + '/item');
+      }
+      if (data.input && data.input.item === data.output.item) reject('output/item', 'Input and output must differ');
       checkContributions(data.contributions, 'contributions');
       const attributes = new Set();
       data.attributeEffort.forEach(({ attribute }, i) => {

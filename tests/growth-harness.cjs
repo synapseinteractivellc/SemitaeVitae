@@ -43,4 +43,7 @@ function run(scenario, input, testBundle) {
     ref: structuredClone(baseline), input,
   });
 }
-module.exports = { baseline, run };
+// Freeze the original numerical oracle while exercising today's engine.
+const foundations = read('tests/fixtures/foundations.bundle.js');
+const runFoundations = (scenario, input) => run(scenario, input, foundations);
+module.exports = { baseline, run, runFoundations };

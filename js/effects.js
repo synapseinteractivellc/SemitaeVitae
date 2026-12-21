@@ -48,7 +48,7 @@ function contextualBenefits(character, actionId) {
   for (const skill of character.skills) {
     if (!skill) continue;
     for (const effect of skillEffects(skill).benefits) {
-      if (effect.actions.includes(actionId)) totals[effect.stat] += effect.percent / 100;
+      if (effect.actions.includes(actionId)) totals[effect.stat] = (totals[effect.stat] ?? 0) + effect.percent / 100;
     }
   }
   return totals;

@@ -71,7 +71,7 @@ For actual game work, create a new UTF-8 JSON module with `schemaVersion` 1, `pu
 ### Field decisions
 
 - **Skills.** Choose exactly one primary classification and distinct optional secondary classifications. Tags describe content. Only explicit effect contexts activate mechanical handlers. Declare each allocated effect, bind implemented effects to activity IDs and use one conversion rate per effect within that skill.
-- **Allocations.** Supply the protected share explicitly. Each inherent, original and refinement distribution must sum to one. Balanced reuses the original distribution. The example's share is illustrative. Foundations does not introduce a new default, subdivision budget or classification bonus.
+- **Allocations.** Supply the protected share explicitly. Each inherent, original and refinement distribution must sum to one. Balanced reuses the original distribution. The example's share is illustrative. For new Diversity skills use 0.4 inherent with matching proportional distributions unless the design specifies otherwise.
 - **Refinements.** IDs are unique within a skill. Avoid collisions with Balanced, other IDs and option labels. An ordinary choice may be unconditional. If supplying requirements, specify both 50 and 75. Exceptional choices require both rules and a separate discovery fact. Use contextual prose for hints and keep exact unrevealed criteria out of player text.
 - **Qualifications.** Put one or more rules inside each `all` or `any` group. Use `skillLevel` for current ownership and `highestSkillLevel` for archived development. Use `natural` for natural growth and `attribute` for the permanent total. Use the stable refinement ID in `choice`. See [required and optional arguments](content-reference.md#qualifications). Every branch validates even if an earlier alternative already passes. The historical merger and evolution contracts do not create gameplay events.
 - **Activities.** Use world seconds and SP per cycle. Effort and contribution amounts are per world minute. Discovery and experience must both be supplied, including explicit zeroes. Exertion, fatigue tag and familiarity floor use the existing Growth fields.
@@ -139,7 +139,9 @@ npm run content:demo
 
 The reference is generated from the validated active catalog and the same qualification contracts used by the compiler. The normal check rejects stale reference or bundle bytes. Source files remain authoritative. The existing staging step recompiles and checks bundle identity before copying only allowed public assets. No command above deploys.
 
-Growth's regression suite deliberately pins the approved ten skills, six activities and ten location records including Gwendon. New content can be authored, reviewed and played in isolation now. A separately approved catalog expansion will require a corresponding review of those release-specific assertions. Do not relax them to make an unapproved candidate pass.
+The historical Growth benchmark uses the frozen Foundations catalog. The Working Village checks fifteen skills, fifteen activities, eleven locations including Gwendon and seven items. Review release-specific assertions alongside approved changes.
+
+Each item has a stable ID, name and empty data object. An activity can specify an output such as `{"item":"ironIngot","quantity":1}` and optional input such as `{"item":"ironOre","quantity":2}`. Both reference active item IDs and use positive integer quantities. Include items in the release manifest. Review the generated Production table and test interruption and ingredient exhaustion.
 
 ### Review record to copy
 

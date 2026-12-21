@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { performance } = require('node:perf_hooks');
-const { run } = require('./growth-harness.cjs');
+const { runFoundations: run } = require('./growth-harness.cjs');
 
 // Ten owned skills prevent discovery pauses. Simulate one minute of 100x
 // play at Growth's 100 ms cadence including exhaustion and automatic rest.

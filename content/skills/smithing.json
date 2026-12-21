@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "purpose": "game",
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "smithing",
+      "name": "Smithing",
+      "status": "active",
+      "data": {
+        "order": 120,
+        "description": "Work metal through smelting, forging, casting, repairing and finishing.",
+        "classification": {
+          "primary": "crafting",
+          "secondary": [
+            "physical"
+          ]
+        },
+        "tags": [
+          "metal",
+          "forging",
+          "refining",
+          "heat",
+          "toolHandling",
+          "precision",
+          "exertion"
+        ],
+        "attributeInfluence": {
+          "primary": [
+            "Strength",
+            "Control"
+          ],
+          "secondary": [
+            "Endurance",
+            "Wisdom"
+          ],
+          "tertiary": [
+            "Perception",
+            "Intelligence"
+          ]
+        },
+        "rarity": "common",
+        "discoveryThreshold": 150,
+        "effects": [
+          "metalworkingQuality",
+          "materialEfficiency",
+          "speed",
+          "efficiency"
+        ],
+        "contexts": [
+          {
+            "effectId": "speed",
+            "activityId": "smeltIronOre",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "forgeIronNails",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "forgeIronDagger",
+            "rate": 1
+          },
+          {
+            "effectId": "speed",
+            "activityId": "forgeIronSword",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "smeltIronOre",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "forgeIronNails",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "forgeIronDagger",
+            "rate": 1
+          },
+          {
+            "effectId": "efficiency",
+            "activityId": "forgeIronSword",
+            "rate": 1
+          }
+        ],
+        "allocation": {
+          "inherentShare": 0.4,
+          "inherent": {
+            "metalworkingQuality": 0.4,
+            "materialEfficiency": 0.25,
+            "speed": 0.2,
+            "efficiency": 0.15
+          },
+          "original": {
+            "metalworkingQuality": 0.4,
+            "materialEfficiency": 0.25,
+            "speed": 0.2,
+            "efficiency": 0.15
+          }
+        },
+        "insights": {},
+        "refinements": []
+      }
+    }
+  ]
+}

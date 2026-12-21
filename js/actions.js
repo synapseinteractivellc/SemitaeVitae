@@ -12,7 +12,7 @@ function actionProfile(c, id, offeringId = id) {
     duration: action.duration / (1 + benefits.speed),
     staminaCost: action.staminaCost / (1 + benefits.efficiency) * (1 - restedBonus(c)),
     recoveryRate: STAMINA_RECOVERY[action.exertion] * (1 + benefits.recovery),
-    training: benefits.training,
+    training: benefits.training, attributeTraining: benefits.attributeTraining ?? 0,
   };
 }
 
@@ -22,8 +22,27 @@ function activityEffectiveness(c, action) {
   return fatigueEffect(c);
 }
 
+function productionBlock(c, { input, output }) {
+  if (input && (c.inventory[input.item] ?? 0) < input.quantity) {
+    return 'Insufficient ' + SemitaeContent.get('item', input.item).name + '.';
+  }
+  if (output && !Number.isSafeInteger((c.inventory[output.item] ?? 0) + output.quantity)) {
+    return 'Item quantity exceeds safe storage precision.';
+  }
+  return '';
+}
+
+// No reservation at start. Both changes become visible together on completion.
+function finishProduction(c, { input, output }) {
+  if (!output) return;
+  const next = { ...c.inventory };
+  if (input) next[input.item] -= input.quantity;
+  next[output.item] = (next[output.item] ?? 0) + output.quantity;
+  c.inventory = next;
+}
+
 function canPerformAction(c, action) {
-  return offeringAvailable(c, action) && c.resources.Stamina + RESOURCE_EPSILON >=
+  return offeringAvailable(c, action) && !productionBlock(c, action) && c.resources.Stamina + RESOURCE_EPSILON >=
     actionProfile(c, action.id, action.offeringId).staminaCost;
 }
 
@@ -98,15 +117,24 @@ function advanceSimulation(c, seconds) {
     getActionStatistics(c, session.id).totalWorldSeconds += dt;
     if (session.elapsed + RESOURCE_EPSILON < profile.duration) continue;
 
+    const blocked = productionBlock(c, profile);
+    if (blocked) {
+      stopAction(blocked, c);
+      break;
+    }
+    finishProduction(c, profile);
     session.completedCycles++;
     session.elapsed = 0;
     recordActionCompletion(c, session.id);
     // Growth credits the nominal cycle before skill speed adjustments.
     const action = WORLD.offering(session.offeringId);
     const effect = activityEffectiveness(c, action);
-    processGrowth(c, session.id, action.duration, (1 + profile.training) * effect - 1, action);
+    processGrowth(c, session.id, action.duration, (1 + profile.training) * effect - 1, action, (profile.attributeTraining ?? 0) * effect);
     processSkillDiscovery(c, session.id, action.duration * effect, action);
-    if (suspendedAction && c.resources.Stamina >= Math.max(MAX_STAMINA * c.recoveryThreshold / 100,
+    const exhausted = productionBlock(c, action);
+    if (exhausted) {
+      stopAction(exhausted, c);
+    } else if (suspendedAction && c.resources.Stamina >= Math.max(MAX_STAMINA * c.recoveryThreshold / 100,
         actionProfile(c, suspendedAction.id, suspendedAction.offeringId).staminaCost) - RESOURCE_EPSILON) {
       resumeAction(c);
     } else {

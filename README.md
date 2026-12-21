@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Current release: **v0.0.6.1 — Foundations** (December 20, 2026). Next: **v0.0.6.2 — Diversity**, in design. This is a pre-alpha project; planned features are not necessarily implemented.
+> Current pre-alpha release · **v0.0.6.2.1 — The Working Village** (December 20, 2026). The broader Diversity catalog remains in development.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -8,12 +8,14 @@
 
 Developer references: [Content authoring guide](docs/content-authoring.md) · [Generated content reference](docs/content-reference.md) · [Foundations acceptance report](docs/foundations-completion.md) · [Persistence architecture](docs/foundations-persistence.md) · [Indexing and performance](docs/foundations-indexes.md)
 
-## Current release — Foundations
+## Current release — The Working Village
 
-Foundations preserves Growth's playable content while moving definitions into validated JSON, shared registries, derived indexes and an explicit publication manifest. It separates permanent accomplishments from current skill ownership and presentation history, and restores interrupted activities, recovery and sleep.
+Diversity begins in Gwendon. Mine ore at the Iron Mine, visit the Blacksmith to smelt ingots and forge nails or blades, then check Inventory. Facilities and tools are free. All finished items are yours.
 
-- Ten general skill slots, ten discoverable Common skills and six repeatable activities.
-- Nine sites in Gwendon: five accessible and four locked.
+The Foundations architecture preserves Growth's playable content while moving definitions into validated JSON, shared registries, derived indexes and an explicit publication manifest. It separates permanent accomplishments from current skill ownership and presentation history, and restores interrupted activities, recovery and sleep.
+
+- Ten general skill slots, fifteen discoverable Common skills and fifteen repeatable activities.
+- Seven accessible sites and three locked sites in Gwendon. Inventory tracks seven items.
 - Character creation, local persistence, contextual skill discovery, acceptance, declining and configurable rediscovery.
 - Skill levels 1–100, XP, familiarity, diminishing returns, breakthroughs at 50 and 75, hybrid refinements and permanent mastery records.
 - Twelve attributes, natural development, free-point allocation and contextual skill benefits.
@@ -21,15 +23,25 @@ Foundations preserves Growth's playable content while moving definitions into va
 - World Clock, Time Bank, variable acceleration, System Log, Journal and developer diagnostics.
 - Content templates, validation, isolated previews, deterministic compilation and publication safeguards.
 
-Release commit: [`84d4ed9`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/84d4ed98c30a208aafc9355307ae1ca29948558d). [Deployment \#29](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50596264033) succeeded. Final acceptance reported 146/146 automated tests, five browser suites and 14,600 matching skill-effect comparisons against Growth. Physical mobile performance and existing-browser cache behavior remain verification items.
+Foundations baseline commit · [`84d4ed9`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/84d4ed98c30a208aafc9355307ae1ca29948558d). [Deployment \#29](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50596264033) succeeded. Final acceptance reported 146/146 automated tests, five browser suites and 14,600 matching skill-effect comparisons against Growth. Physical mobile performance and existing-browser cache behavior remain verification items.
 
-**Save notice:** Foundations uses schema 2 and `semitae-vitae.foundations.v2`. Create a new test character; Growth's `semitae-vitae.growth.v1` remains separate and is not imported. Saves are local to the browser and origin. Use one tab at a time; stale-write protection is not synchronization.
+**Keep your Foundations character.** Reload in the same browser and origin. The first load adds an empty inventory and converts Conditioning to Exercise and Gathering to Scavenge. Slots, levels, experience, gate credit, mastery, discovery and decline records carry over. Replaced specialization choices become Balanced. A branch cycle keeps its fraction complete at the new duration and cost. Unarmed Combat keeps its ID as Basic Unarmed Fighting. Earlier Growth saves stay separate. The schema 2 slot remains `semitae-vitae.foundations.v2`. Use one tab at a time. Stale-write protection does not synchronize tabs.
 
 ### Current playable skills and locations
 
-Basic Swordsmanship, Unarmed Combat, Footwork, Running, Conditioning, Gathering, Observation, Meditation, Concentration and Mana Sense.
+Basic Swordsmanship, Basic Unarmed Fighting, Footwork, Running, Exercise, Scavenge, Observation, Meditation, Concentration, Mana Sense, Mining, Smithing, Lifting, Breathing and Balance.
 
-The Village Square, Your Home, Training Yard, Woodlands and General Store are accessible. Library, Blacksmith, Herbalist and Outskirts remain locked. Activities are sword practice, unarmed practice, running laps, gathering fallen branches, meditation and resting. Material rewards, timed travel, combat, equipment, quests, class acquisition, racial advancement, mergers, evolutions and aging are not implemented.
+The Village Square and General Store are also accessible. Library, Herbalist and Outskirts remain locked. Navigation is immediate. You cannot forget skills or equip weapons.
+
+The Training Yard offers sword and unarmed practice, running, weightlifting and physical exercise. Gather branches in the Woodlands, mine ore, break stone or carry materials at the Iron Mine, or meditate and rest at home.
+
+The Blacksmith uses two ore per ingot. One ingot makes ten nails or one dagger. Three ingots make one sword. Each cycle consumes its ingredients and awards the full output together at completion. A shortage stops repetition. Stopping early discards partial work and keeps ingredients. Recovery, sleep and saved sessions preserve interrupted work. Only one activity runs at a time.
+
+### Diversity playtest values
+
+The ten new or revised activities give their primary skill 10 discovery points and 10 base XP per world minute. Secondary skills receive 4 discovery and 3 base XP per minute. These secondary values also apply to Balance and Breathing on existing activities. Existing modifiers still apply. Thresholds are 150 for Mining, Smithing, Lifting and Scavenge, 200 for Balance, 300 for Breathing and 450 for Exercise. See the [activity tables](docs/content-reference.md#activities) for per-activity relationships and effort.
+
+The seven new skills start with 40% inherent and 60% refinable effectiveness, both distributed proportionally. Balanced is their only current choice. Existing retained skills keep their individual allocations. Exercise boosts natural attribute effort on Lift Weights and Physical Exercise without increasing skill XP. Breathing supports stamina efficiency during related exertion and active recovery on its linked activities. Balance can progress but has no active effects yet. Inactive effects spend their allocation without providing a substitute bonus. CON means Control in the current registry. Attribute influence metadata does not modify growth.
 
 ## Vision and design principles
 
@@ -48,7 +60,7 @@ Semitae Vitae is a progression-focused role-playing game incorporating idle and 
 
 Inspirations include Melvor Idle, Theory of Magic, World of Warcraft, Scapewatch: Idle MMO, Archmage Idle, Elydes, Carve the Lay and The Legend of Randidly Ghosthound.
 
-## Next release — Diversity (unreleased)
+## Wider Diversity plans
 
 Diversity expands meaningful character choices through playable content. The approved design catalog contains 60 Common skills across 11 primary classifications. Initial planning targets are approximately 30–40 discoverable skills and 15–20 accessible locations, with activity counts driven by design rather than quotas. Not every defined skill or effect needs to be active immediately.
 
@@ -67,21 +79,21 @@ Diversity expands meaningful character choices through playable content. The app
 | System                 |             2 |
 | **Total**              |        **60** |
 
-The full skill specifications and Gwendon activity catalog still require consolidation and reconciliation with the existing registries. Spiritual becomes a descriptive tag rather than a primary classification; Soul, Social and System are included in the revised classification scheme. Unarmed Combat becomes Basic Unarmed Fighting (same identity); Conditioning is replaced by Exercise and Gathering by Scavenge (new identities). Save handling for these changes must be explicit.
+The full skill specifications and Gwendon activity catalog still require consolidation and reconciliation with the existing registries. Spiritual becomes a descriptive tag rather than a primary classification; Soul, Social and System are included in the revised classification scheme.
 
 ### Planned gameplay
 
 - Expand Gwendon, contextual activities, discovery and skill-specific breakthroughs and refinements.
-- Adopt 40% inherent / 60% refinable as the default for the revised catalog, with explicit exceptions where justified. Foundations retains its original allocations until intentionally changed.
-- Introduce simple persistent item quantities and production inputs/outputs: mining yields ore, smelting produces ingots, smithing produces daggers and swords; analogous loops support other crafts. Smelting is an activity within Smithing, not a separate Common skill.
-- Defer item quality, durability, equipment bonuses and sophisticated inventory management. Exact recipes, yields, costs and currency/transaction rules remain to be designed.
-- Introduce timed travel using free acceleration analogous to sleep: world time advances without Time Bank expenditure. Exact travel speeds and durations remain open. Random encounters are deferred; lightweight extension hooks may be added if useful.
+- Continue the 40% inherent and 60% refinable default for new skills, allowing explicit exceptions.
+- Extend production to other crafts. Smelting already contributes to Smithing.
+- Defer item quality, durability, equipment bonuses and sophisticated inventory management. Further recipes, yields, costs and currency/transaction rules remain to be designed.
+- Introduce timed travel using free acceleration analogous to sleep: world time advances without Time Bank expenditure. Travel is deferred to a subsequent update. Random encounters are deferred; lightweight extension hooks may be added if useful.
 - Review discovery rates, XP, repetition decay, natural development and breakthrough availability through playtesting.
 - Skill forgetting is deferred. Future skill loss should not erase actual activity history or acquired items; precise historical qualification behavior remains open.
 
 ### Pre-alpha release approach
 
-Prefer frequent, substantive playable updates to GitHub Pages over long local-only milestone cycles. Structural changes may still require multiple checkpoints. Publish tested content increments with clear changelog entries and use actual playtesting to refine balance and design. Preserve validated content, stable references, safe persistence and regression coverage. Intentional gameplay changes require corresponding test updates, not silent weakening of checks. No specific first-update content package or subversion numbering is committed yet.
+Prefer frequent, substantive playable updates to GitHub Pages over long local-only milestone cycles. Structural changes may still require multiple checkpoints. Publish tested content increments with clear changelog entries and use actual playtesting to refine balance and design. Preserve validated content, stable references, safe persistence and regression coverage. Intentional gameplay changes require corresponding test updates, not silent weakening of checks.
 
 ## Character creation and world
 
@@ -180,7 +192,8 @@ Future System Assessment should evaluate meaningful growth, mastery, discoveries
 | v0.0.4   | Discovery — skill offers, slots and declined bank                    | Released     |
 | v0.0.5   | Growth — progression, refinement, mastery and recovery               | Released     |
 | v0.0.6.1 | Foundations — content architecture, history and authoring            | Released     |
-| v0.0.6.2 | Diversity — skills, activities, resources and Gwendon                | Design phase |
+| v0.0.6.2 | Diversity — skills, activities, resources and Gwendon | In progress |
+| v0.0.6.2.1 | The Working Village — mining, smithing and inventory | Released |
 | v0.0.6.3 | Resonance — complementary skill relationships                        | Planned      |
 | v0.0.6.4 | Integration — skill mergers                                          | Planned      |
 | v0.0.6.5 | Transcendence — evolution and higher rarity                          | Planned      |

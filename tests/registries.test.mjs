@@ -56,11 +56,11 @@ function sample() {
   return files;
 }
 
-test('registry metadata covers Growth without adding skills or handlers', () => {
+test('registry metadata covers the Working Village and active handlers', () => {
   harness.run(() => {
-    assert.equal(SemitaeContent.list('skill').length, 10);
-    assert.equal(SemitaeContent.list('activity').length, 6);
-    assert.equal(SemitaeContent.list('location').length, 10);
+    assert.equal(SemitaeContent.list('skill').length, 15);
+    assert.equal(SemitaeContent.list('activity').length, 15);
+    assert.equal(SemitaeContent.list('location').length, 11);
     const registered = SemitaeContent.list('qualification').map(q => q.id).sort();
     assert.deepEqual(registered, ['any', 'all', ...requirementHandlers.keys()].sort());
     for (const [id, skill] of Object.entries(SKILLS)) {
