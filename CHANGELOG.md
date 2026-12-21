@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.0.6.2 — Diversity (unreleased; design phase)
+
+*Your choices begin to define who you become.*
+
+The following describes planned scope, not implemented changes. Foundations remains the current public release.
+
+- Reconcile the approved catalog of 60 Common skills across 11 classifications; target approximately 30–40 discoverable skills initially.
+- Expand Gwendon toward approximately 15–20 accessible locations, with activities driven by meaningful gameplay rather than quotas.
+- Revise skill identities: Unarmed Combat to Basic Unarmed Fighting; replace Conditioning with Exercise and Gathering with Scavenge. Adopt a default 40% inherent / 60% refinable allocation with explicit exceptions.
+- Introduce simple persistent item quantities and production chains, such as ore → ingots → weapons. Item quality, durability and advanced inventory remain deferred.
+- Introduce travel that advances world time through free acceleration without spending the Time Bank. Random encounters remain deferred.
+- Expand refinements and breakthrough opportunities; review discovery, XP, familiarity and natural attribute development through playtesting.
+- Deliver frequent, tested playable updates rather than an extended local-only content cycle. Exact increment scope and numbering remain open.
+
+Skill forgetting, mergers, evolutions, racial/class advancement and combat are outside the initial Diversity scope. See [README.md](README.md) for the current design direction and roadmap.
+
 ## v0.0.6.1 — Foundations (2026-12-20)
 
 Foundations preserves Growth’s playable skills and activities while preparing the game for a larger world.
@@ -10,7 +26,9 @@ Foundations preserves Growth’s playable skills and activities while preparing 
 - Moved skill, refinement, activity and location definitions to validated JSON with shared registries, derived indexes and an explicit publication manifest.
 - Added local authoring templates, isolated previews, diagnostics, generated reference documentation and regression checks.
 
-**Save notice.** Foundations starts with a new schema 2 character. Growth’s existing save stays in its original slot and is not imported. No new playable skills, mergers, evolutions or worldbuilding content are included.
+Final acceptance: all ten milestones completed; 146/146 automated tests, five browser suites, 14,600 skill effectiveness comparisons, 800 rarity budget comparisons, 20 breakthrough comparisons and 99 XP progression comparisons passed. Deployment succeeded via [GitHub Actions \#29](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50596264033), release commit [`84d4ed9`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/84d4ed98c30a208aafc9355307ae1ca29948558d). Physical mobile-device performance and existing-browser cache behavior remain verification items. See [final acceptance report](docs/foundations-completion.md).
+
+**Save notice.** Foundations starts with a new schema 2 character. Growth’s existing save stays in its original slot and is not imported. No new playable skills, mergers, evolutions or expanded worldbuilding content are included.
 
 ## v0.0.5 — Growth (2026-12-12)
 
@@ -53,7 +71,7 @@ Growth introduces meaningful character development beyond skill discovery. Throu
 - Expanded developer diagnostics and progression testing tools.
 - Extended System notifications and Journal milestones.
 
-### Looking ahead
+### Looking ahead (historical release notes)
 
 Growth establishes the foundation for v0.0.6 — Synergy, which will introduce skill mergers and evolutions.
 
@@ -86,7 +104,7 @@ Known limitations: skill effects, XP, natural growth, class acquisition and spec
 - Added automatic saving and backward-compatible time fields.
 - Preserved the existing local save key and schema.
 
-Known limitations: no skill discovery or rewards yet; active sessions do not survive reload; multiple tabs can conflict; age remains static.
+Known limitations: no skill discovery or rewards yet; active sessions do not survive reload; multiple tabs may conflict; age remains static.
 
 ## v0.0.2 — System Integration
 

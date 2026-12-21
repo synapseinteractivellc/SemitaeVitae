@@ -1,196 +1,196 @@
 # Semitae Vitae: Paths Unwritten
 
-> Current release · v0.0.6.1 — Foundations. Design proposals describe future work.
+> Current release: **v0.0.6.1 — Foundations** (December 20, 2026). Next: **v0.0.6.2 — Diversity**, in design. This is a pre-alpha project; planned features are not necessarily implemented.
 
 **You are not defined by the System. The System reflects what you have become.**
 
-[Play / landing page](https://synapseinteractivellc.github.io/SemitaeVitae/) · [Principles of Ascension](docs/principles-of-ascension.html)
+[Play the game](https://synapseinteractivellc.github.io/SemitaeVitae/) · [Principles of Ascension](docs/principles-of-ascension.html) · [Changelog](CHANGELOG.md)
 
-For contributors, see the [content authoring guide](docs/content-authoring.md) and [generated content reference](docs/content-reference.md).
+Developer references: [Content authoring guide](docs/content-authoring.md) · [Generated content reference](docs/content-reference.md) · [Foundations acceptance report](docs/foundations-completion.md) · [Persistence architecture](docs/foundations-persistence.md) · [Indexing and performance](docs/foundations-indexes.md)
 
-## v0.0.6.1 — Foundations
+## Current release — Foundations
 
-Foundations keeps Growth’s ten skills and six activities in Gwendon. It moves definitions into validated JSON and preserves interrupted activities, recovery and permanent accomplishments. See the [acceptance report](docs/foundations-completion.md) for verification and release checks.
+Foundations preserves Growth's playable content while moving definitions into validated JSON, shared registries, derived indexes and an explicit publication manifest. It separates permanent accomplishments from current skill ownership and presentation history, and restores interrupted activities, recovery and sleep.
 
-**Start a new test character for Foundations.** Growth saves remain untouched in a separate browser storage slot. Foundations does not import them.
+- Ten general skill slots, ten discoverable Common skills and six repeatable activities.
+- Nine sites in Gwendon: five accessible and four locked.
+- Character creation, local persistence, contextual skill discovery, acceptance, declining and configurable rediscovery.
+- Skill levels 1–100, XP, familiarity, diminishing returns, breakthroughs at 50 and 75, hybrid refinements and permanent mastery records.
+- Twelve attributes, natural development, free-point allocation and contextual skill benefits.
+- Stamina, biological fatigue, automatic recovery, sleep and Well Rested benefits.
+- World Clock, Time Bank, variable acceleration, System Log, Journal and developer diagnostics.
+- Content templates, validation, isolated previews, deterministic compilation and publication safeguards.
 
-### Implemented features
+Release commit: [`84d4ed9`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/84d4ed98c30a208aafc9355307ae1ca29948558d). [Deployment \#29](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50596264033) succeeded. Final acceptance reported 146/146 automated tests, five browser suites and 14,600 matching skill-effect comparisons against Growth. Physical mobile performance and existing-browser cache behavior remain verification items.
 
-- Character creation, local persistence and village navigation.
-- Ten general skill slots and ten discoverable Common skills.
-- Six repeatable activities with contextual skill discovery and progression.
-- Skill acceptance, declining and configurable rediscovery.
-- Skill experience, levels 1–100 and rarity-based effectiveness scaling.
-- Activity familiarity and diminishing experience returns.
-- Natural attribute growth and attribute point allocation.
-- Skill breakthroughs at levels 50 and 75.
-- Multiple breakthrough qualification paths.
-- Hybrid skill refinements and protected inherent proficiency.
-- Permanent mastery records and historical qualification support.
-- Collapsible skill cards displaying benefits and progression milestones.
-- Stamina consumption and configurable automatic recovery.
-- Biological fatigue, sleeping and Well Rested benefits.
-- World Clock, Time Bank and variable time acceleration.
-- Persistent System Log, Journal milestones and character progression.
-- Developer diagnostics and progression testing tools.
+**Save notice:** Foundations uses schema 2 and `semitae-vitae.foundations.v2`. Create a new test character; Growth's `semitae-vitae.growth.v1` remains separate and is not imported. Saves are local to the browser and origin. Use one tab at a time; stale-write protection is not synchronization.
 
-### Progression philosophy
+### Current playable skills and locations
 
-**Skill level determines proficiency.**\
-**Refinement determines expression.**\
-**Mastery determines opportunity.**
+Basic Swordsmanship, Unarmed Combat, Footwork, Running, Conditioning, Gathering, Observation, Meditation, Concentration and Mana Sense.
 
-Characters develop through meaningful effort and experience. Refinements allow individuals to express their proficiency differently, while mastery opens opportunities for future advancement.
+The Village Square, Your Home, Training Yard, Woodlands and General Store are accessible. Library, Blacksmith, Herbalist and Outskirts remain locked. Activities are sword practice, unarmed practice, running laps, gathering fallen branches, meditation and resting. Material rewards, timed travel, combat, equipment, quests, class acquisition, racial advancement, mergers, evolutions and aging are not implemented.
 
-### Current limitations
+## Vision and design principles
 
-Foundations remains a pre-alpha release. Available activities primarily provide foundational training. More advanced activities and experience sources will be introduced as combat, gathering, crafting and other systems mature.
+Semitae Vitae is a progression-focused role-playing game incorporating idle and incremental mechanics to respect the player's time without sacrificing meaningful participation. Actions reveal skills, skills shape identity, and progression opens a wider world. Preparation, advancement and discovery are equally legitimate approaches, not formal selectable paths.
 
-Skill mergers, skill evolutions, class acquisition, racial advancement, combat, equipment, quests and aging are not yet implemented. Numerical balance remains provisional and will continue to evolve through playtesting.
+**Automate the repetition. Preserve the adventure.**
 
-### Next development phase — Diversity
+- Players determine direction, priorities and consequential decisions. Automation may execute repetition without automating meaningful choices.
+- Time acceleration reduces waiting, not the importance of decisions. Absence generates opportunity, not accomplishment.
+- Continued advancement requires increasingly meaningful challenges, experiences, materials and opportunities. Noncombat progress matters as much as combat progress.
+- Skills represent proficiency; techniques represent how that proficiency is applied. Skills are not arbitrary permission slips for ordinary actions.
+- Capabilities arise from the interaction of skills, attributes, knowledge, experiences and accomplishments. Tags alone grant no mechanical benefits.
+- Information may be obtained through identification, knowledge, observation, experimentation, instruction or experience. No single method invalidates the others.
 
-Diversity will address content expansion after separate approval. The expanded skill catalog and additional Gwendon worldbuilding remain outside Foundations.
+**Skill level determines proficiency. Refinement determines expression. Mastery determines opportunity.**
 
-See [CHANGELOG.md](CHANGELOG.md) for the complete release history.
+Inspirations include Melvor Idle, Theory of Magic, World of Warcraft, Scapewatch: Idle MMO, Archmage Idle, Elydes, Carve the Lay and The Legend of Randidly Ghosthound.
 
-## Vision
+## Next release — Diversity (unreleased)
 
-A LitRPG-inspired idle RPG where actions reveal skills, skills shape class identity, and progression opens a wider world. Preparation, advancement and discovery are equally legitimate approaches; none is a formal selectable path. The System facilitates growth and individuality while rewarding mastery, experimentation and calculated risks rather than stagnation.
+Diversity expands meaningful character choices through playable content. The approved design catalog contains 60 Common skills across 11 primary classifications. Initial planning targets are approximately 30–40 discoverable skills and 15–20 accessible locations, with activity counts driven by design rather than quotas. Not every defined skill or effect needs to be active immediately.
 
-Inspirations: Melvor Idle, Theory of Magic, World of Warcraft, Scapewatch: Idle MMO, Archmage Idle, Elydes, Carve the Lay and The Legend of Randidly Ghosthound.
+| Primary classification | Common skills |
+|------------------------|--------------:|
+| Martial                |             9 |
+| Physical               |            12 |
+| Mental                 |             3 |
+| Perceptual             |             3 |
+| Survival               |             3 |
+| Gathering              |             9 |
+| Magical                |             4 |
+| Crafting               |             8 |
+| Social                 |             6 |
+| Soul                   |             1 |
+| System                 |             2 |
+| **Total**              |        **60** |
+
+The full skill specifications and Gwendon activity catalog still require consolidation and reconciliation with the existing registries. Spiritual becomes a descriptive tag rather than a primary classification; Soul, Social and System are included in the revised classification scheme. Unarmed Combat becomes Basic Unarmed Fighting (same identity); Conditioning is replaced by Exercise and Gathering by Scavenge (new identities). Save handling for these changes must be explicit.
+
+### Planned gameplay
+
+- Expand Gwendon, contextual activities, discovery and skill-specific breakthroughs and refinements.
+- Adopt 40% inherent / 60% refinable as the default for the revised catalog, with explicit exceptions where justified. Foundations retains its original allocations until intentionally changed.
+- Introduce simple persistent item quantities and production inputs/outputs: mining yields ore, smelting produces ingots, smithing produces daggers and swords; analogous loops support other crafts. Smelting is an activity within Smithing, not a separate Common skill.
+- Defer item quality, durability, equipment bonuses and sophisticated inventory management. Exact recipes, yields, costs and currency/transaction rules remain to be designed.
+- Introduce timed travel using free acceleration analogous to sleep: world time advances without Time Bank expenditure. Exact travel speeds and durations remain open. Random encounters are deferred; lightweight extension hooks may be added if useful.
+- Review discovery rates, XP, repetition decay, natural development and breakthrough availability through playtesting.
+- Skill forgetting is deferred. Future skill loss should not erase actual activity history or acquired items; precise historical qualification behavior remains open.
+
+### Pre-alpha release approach
+
+Prefer frequent, substantive playable updates to GitHub Pages over long local-only milestone cycles. Structural changes may still require multiple checkpoints. Publish tested content increments with clear changelog entries and use actual playtesting to refine balance and design. Preserve validated content, stable references, safe persistence and regression coverage. Intentional gameplay changes require corresponding test updates, not silent weakening of checks. No specific first-update content package or subversion numbering is committed yet.
 
 ## Character creation and world
 
-- Coming-of-age awakening in an established System world; every character begins at age 16, Human, Red level 1, Unclassed, with ten empty general skill slots.
-- Player names their character during the System introduction. Future racial evolutions and prestige starting races are possible, not initial requirements.
-- The starting village serves as the tutorial through exploration and actions. Character naming and validation are implemented; starting inventory and final resource formulas remain open.
+Every character begins at age 16, Human, Red level 1, Unclassed, with ten empty general skill slots. The System awakening occurs on the individual's sixteenth birthday. Character naming and validation are implemented; the detailed opening and tutorial remain planned.
+
+### Gwendon — planned worldbuilding
+
+Gwendon is a village of approximately 1,700 residents, supported by agriculture, timber, iron mining, hunting, herbalism and fishing. Mountains lie north and east; a mountain river runs near the eastern side, with woodland beyond it. Farms lie primarily south and west, with a trade road to the south. The player's inherited home lies toward the north near the mines; the mayor's house lies to the west, away from the river and forest.
+
+The player grew up in Gwendon. Their father died in a mining accident; their mother, an administrative clerk who taught them literacy and arithmetic, later died and her body was recovered. The precise circumstances remain undecided. The village provided temporary wardship without a debt obligation. The player begins adulthood with a modest inherited home, no surviving immediate family and a mixed network of acquaintances and friends.
+
+The wider kingdom has disputed neighbors to the north and south, maritime trade to the west and the Untamed Wilds to the east. Higher mana concentrations in the wilds support more powerful flora and fauna. A single Indigo monarch has ruled for roughly six centuries; six major noble houses have Blue leadership, with minor houses generally led by Green individuals. The mayor is high Orange and the village captain low Yellow. These are design facts, not implemented encounters or a finalized map. Exact kingdom names, NPC identities, travel routes and encounter distributions remain open.
+
+| Proposed location | Opportunities                       |
+|-------------------|-------------------------------------|
+| Village Square    | NPCs, quests, introduction          |
+| Training Yard     | Martial and physical practice       |
+| Woodlands         | Gathering, woodcutting, exploration |
+| Mine              | Mining and material extraction      |
+| Blacksmith        | Smelting, smithing and repairs      |
+| Library           | Study, magical theory and knowledge |
+| Herbalist         | Herbs and remedies                  |
+| General Store     | Future buying and selling           |
+| Home or inn       | Rest, meditation, cooking           |
+| Outskirts         | Future hunting and encounters       |
 
 ## Race, class and skill progression
 
 ### Planned racial and class progression
 
-Foundations starts characters at Red 1 with ten general skill slots. Racial leveling and classes are future systems. Race and class will progress independently, each with continuous levels across tiers. For example, Red 100 advances to Orange 101. Class evolution is planned at tier boundaries. Rarity is independent of tier and may stay the same after evolution.
+Race and class advance independently through continuous levels. Class evolution is planned at tier boundaries. The revised graduated progression model supersedes the older uniform 100-level tier proposal. Racial advancement is not implemented; exact balancing and class-specific application remain subject to review.
 
-| Tier | General skill slots from race | Racial or class levels |
-|---|---:|---|
-| Red | 10 | 1–100 |
-| Orange | 12 | 101–200 |
-| Yellow | 14 | 201–300 |
-| Green | 16 | 301–400 |
-| Blue | 18 | 401–500 |
-| Indigo | 20 | 501–600 |
-| Violet | 22 | 601–700 |
-| White | 24 | 701–800 |
+| Tier     | Planned general skill slots | Proposed level range |
+|----------|----------------------------:|---------------------:|
+| Red      |                          10 |                 1–24 |
+| Orange   |                          12 |                25–74 |
+| Yellow   |                          14 |               75–149 |
+| Green    |                          16 |              150–249 |
+| Blue     |                          18 |              250–399 |
+| Indigo   |                          20 |              400–599 |
+| Violet   |                          22 |              600–799 |
+| White    |                          24 |              800–999 |
+| Divinity |                         TBD |                 1000 |
 
 ### Skill progression
 
-Skills have their own levels from 1 to 100. The rarity ladder runs from Common through Uncommon, Scarce, Rare, Epic, Legendary, Mythic and Pinnacle. Only Common skills are currently discoverable.
+Skills have independent levels 1–100. Rarity: Common, Uncommon, Scarce, Rare, Epic, Legendary, Mythic, Pinnacle. Low/Mid/High/Peak rarity subdivisions from Rare upward are planned. Rarity and racial tier are distinct. Racial tier is the preferred primary rarity ceiling; Red's proposed maximum is Rare, with exact class ceilings unresolved.
 
-At levels 50 and 75, the skill pauses XP gain until the player qualifies and chooses a permanent refinement. Other skills continue to progress. Common skills require 600 and 1,800 effective minutes of dedication respectively. Basic Swordsmanship also offers paths through attributes or Footwork.
+Basic actions can be performed without skills. Discovery progress is separate from skill XP. Acceptance occupies a slot and starts at level 1. Currently, declining enables rediscovery at half the original threshold; after two declines rediscovery is suspended until manually enabled. The declined bank does not directly grant skills.
 
-Refinements preserve inherent benefits. The first choice splits specialization equally between the original effects and the chosen focus. The second allocates 20% to the original and 40% to each choice. A qualified focus can be selected twice. Gathering and Conditioning have active tradeoffs. Other specializations are marked inactive until their systems exist.
+At levels 50 and 75, XP pauses until the player qualifies and selects a permanent refinement. Current Common dedication paths require 600 and 1,800 effective minutes; Basic Swordsmanship also has attribute and Footwork paths. Refinements redistribute the refinable share: 100% original before the first gate, 50/50 after the first, 20/40/40 after the second. A qualified option can be selected twice. Exceptional discovery, qualification and selection are independent; undiscovered options remain hidden. At level 100, mastery ends ordinary XP and records the achievement without independent additional power.
 
-At level 100, mastery ends ordinary skill XP and records the achievement without adding power. The character retains highest levels, refinement history and mastery independently of the active skill slots.
+### Future synergy, integration and transcendence
 
-### Proposed rarity ceilings
+Resonance develops complementary skill relationships. Integration introduces authored mergers; Transcendence introduces evolution and higher-rarity advancement. These systems are not implemented.
 
-Rarity ceilings are planned to constrain skills and classes by progression tier; racial tier is the preferred primary ceiling so Unclassed preparation remains viable. Red should permit at most Rare skills, with Rare or Epic under consideration for classes. Exact ceilings and the role of class tier are TBD. Legendary skills are not available to Red Humans. Exceptional discoveries must respect ceilings; prerequisites may be discovered before acquisition is possible.
+- Merger contributors must be at least level 10 and meet authored requirements. Same-rarity mergers inherit the lower of mean, median and 50, rounded down; vertical mergers begin at level 1.
+- Evolution requires mastery at level 100 and additional authored qualifications. Vertical evolution begins at level 1; horizontal evolution may start at levels 1–50. Catalytic integration combines mastery with consumed contributors. Rarity-skipping advancement requires authored conditions and respects rarity ceilings.
+- Mergers consolidate slots; evolution replaces a skill in its slot. Integrated capabilities should not require reacquiring consumed skills merely to perform their intended function.
+- Historical mastery, refinements and ancestry can support qualifications without independently granting active bonuses. Preview benefits, losses and slot changes before acceptance. Exact recipes, synergy coefficients and inheritance rules remain subject to implementation design.
 
-### Skill discovery
+### Class acquisition and experience — planned
 
-- Basic actions can be performed without skills. Discovery progress is separate from skill XP; relevant actions can trigger skill offers.
-- Accepting a skill occupies a slot. Declining records it in a bank; further relevant actions can rediscover it at 50% of the original threshold. After the second decline, rediscovery is suspended until manually enabled. Players can toggle rediscovery after any decline; suspended skills retain progress but earn no new points. No direct selection from the bank.
-- Completed activity cycles can reveal multiple skills. Accepting an offer starts the skill at level 1. Current skills are Basic Swordsmanship, Unarmed Combat, Footwork, Running, Conditioning, Gathering, Observation, Meditation, Concentration and Mana Sense.
+Initial class eligibility requires ten occupied skill slots. Offer approximately 5–7 eligible classes (potentially more) based on skills, rarity, mastery, ancestry, attributes and accomplishments. The player chooses a class and retains it even if skills later change. Early acquisition offers immediate benefits; delayed acquisition may yield better starting opportunities. Both paths should remain viable.
 
-### Synergy design — deferred
-
-- Each contributing skill must be at least level 10. Compatibility and recipe qualifications also apply. Some opportunities may require mastery.
-- A merged skill inherits the lower of the arithmetic mean and median of its contributors’ levels, rounded down and capped at 50. For example, levels 10, 20 and 90 yield level 20.
-- The recipe and qualifications determine rarity. The merged skill must earn its own breakthroughs and refinements. Previous mastery and refinements remain part of its ancestry.
-- Mergers will consolidate skills and free slots. System offers and player proposals are planned. Evolution paths and their inheritance rules still need design.
-
-### Class acquisition and evolution — planned
-
-Initial class eligibility requires ten occupied skill slots (not merely ten historically acquired skills). If a merger frees slots before acquisition, refill them. Whether later racial expansion changes this initial threshold is open. Offer approximately 5–7 eligible classes, potentially more, based on skills, rarity, mastery, ancestry, attributes and accomplishments. Player chooses; class is retained even if skills later change. Subsequent development informs class evolution choices at tier boundaries.
-
-Higher-rarity classes provide stronger structured attribute growth. Early acquisition offers immediate growth, accelerated experience and class-exclusive training, discoveries, mergers and content. Delayed acquisition offers superior starting-class opportunities through preparation. Both should remain viable.
-
-Example: Basic Sword + Basic Footwork + Danger Sense trained to 50 or 75 and a qualifying trigger may merge into Uncommon Aware Swordsman. After filling the remaining nine slots, a player might qualify for Elite Swordsman as well as Warrior. An early Warrior can instead develop through class-exclusive opportunities and evolve at the next tier. Names and thresholds are illustrative. Retroactive class growth versus evolution compensation remains open.
-
-### Race and class experience — planned
-
-Skill level gains, successful crafts and combat can award race/class experience; failed crafts award substantially less. Players choose the percentage split between race and class once classed. Exact XP formulas, pre-class allocation, tier breakthrough conditions and consequences of large race/class disparities remain open. Skill XP is tracked separately.
+Skill level gains, successful crafts and combat can award race/class XP; failed crafts award less. Players choose the race/class split once classed. Exact formulas, pre-class allocation, tier breakthroughs, disparity consequences and class evolution compensation remain open.
 
 ## Attributes
 
-Foundations tracks twelve attributes. The table describes their intended roles, including future combat and magic systems.
+| Physical         | Intended role             | Mental             | Intended role                      |
+|------------------|---------------------------|--------------------|------------------------------------|
+| Vitality (VIT)   | Health and recovery       | Resistance (RES)   | Magical/supernatural defense       |
+| Endurance (END)  | Stamina and durability    | Willpower (WIL)    | Mental resilience and persistence  |
+| Strength (STR)   | Physical force            | Intelligence (INT) | Reasoning, learning, magical power |
+| Agility (AGI)    | Movement and action speed | Wisdom (WIS)       | Insight and mana efficiency        |
+| Perception (PER) | Awareness and detection   | Control (CON)      | Precision and manipulation         |
+| Reaction (REA)   | Reflexes and response     | Focus (FOC)        | Sustained concentration            |
 
-| Physical | Function | Mental | Function |
-|---|---|---|---|
-| Vitality (VIT) | Health and recovery | Resistance (RES) | Magical/supernatural defense |
-| Endurance (END) | Stamina and durability | Willpower (WIL) | Mental resilience and persistence |
-| Strength (STR) | Physical force | Intelligence (INT) | Reasoning, learning, magical power |
-| Agility (AGI) | Movement and action speed | Wisdom (WIS) | Insight and mana efficiency |
-| Perception (PER) | Awareness and detection | Control (CON) | Precision and manipulation |
-| Reaction (REA) | Reflexes and response | Focus (FOC) | Sustained concentration |
+Each starts at 10. Relevant activities grant up to three natural increases per attribute at Red; characters start with two free points. Permanent requirements count innate, natural, racial and class sources; natural requirements count only natural growth. Equipment and temporary modifiers are excluded from both. Current provisional maxima: 110 Health, 100 Stamina, 80 Mana. Future tiers are intended to carry forward unused natural growth allowances. Racial and class attribute gains remain planned.
 
-- Each attribute starts at 10. Relevant activities can grant up to three natural increases per attribute at Red. Characters start with two free points. Allocations count separately from natural growth.
-- Permanent requirements use innate, natural, racial and class sources. Natural requirements count only natural growth. Equipment and temporary modifiers are excluded from both.
-- Skills affect relevant activities through training, stamina efficiency, recovery or action speed. Provisional resource maxima are 110 Health, 100 Stamina and 80 Mana.
-- Future tiers will carry forward unused natural growth allowances. Racial progression, structured class gains, equipment and attribute evolution remain planned.
+## System Assessment, time and persistence
 
-## System Assessment and time
+The World Clock begins Day 1 at 08:00. Visible gameplay advances ten world seconds per real second, including idle time. Hidden or closed sessions accumulate real seconds in the Time Bank (24-hour cap), without advancing world time or simulating unattended progress. Acceleration is 1×/2×/5×/10×; only bonus time consumes the bank. Depletion or returning from a hidden tab restores 1× unless manually paused. Manual pause persists and freezes simulation; pending skill offers also freeze simulation. Age is stored but does not advance yet.
 
-The world clock begins on Day 1 at 08:00 and advances at ten world seconds per real second while the game is visible, including idle time. Hidden and closed sessions do not advance world time; instead they accumulate real seconds in a Time Bank capped at 24 hours. Acceleration rates are 1×, 2×, 5× and 10×; only bonus time is charged to the bank. Depletion and returning from a hidden tab restore 1× unless manually paused. Manual pause freezes world time, actions and resource changes without accumulating bank time while visible; it persists across reloads and tab switching. Pending skill offers also freeze simulation. Age is stored but does not yet advance.
+Fatigue reduces effectiveness. Automatic stamina recovery and sleep are configurable. Sleep advances world time without consuming the Time Bank; sufficient sleep grants Well Rested. The System Log retains 50 recent entries; the Journal preserves milestones. Manual saves, 30-second autosaves and milestone saves preserve progression. Reload restores viewed location, interrupted activities, recovery and sleep; temporary acceleration resets to normal.
 
-Fatigue reduces effectiveness. Players can set automatic stamina recovery and sleep preferences. Sleep advances world time without spending the Time Bank. Sufficient sleep grants Well Rested. The recent System Log retains 50 entries and the Journal preserves milestones.
-
-Foundations uses schema 2 in `semitae-vitae.foundations.v2` on the current browser origin. Growth uses `semitae-vitae.growth.v1`. Manual saves, 30-second autosaves and milestone saves preserve progression. Reload restores the viewed location, interrupted activity, recovery and sleep. Time away credits the Time Bank. Manual pause persists and temporary acceleration returns to normal. Use one tab at a time. A stale-write check detects changed storage but does not synchronize tabs.
-
-Preferred future mechanic: System Assessment rather than a rigid age penalty. The System evaluates meaningful development, mastery, discoveries, mergers, accomplishments and challenges relative to a character's stage. Age may inform expectations, but a productive Unclassed scholar should not be treated as stagnant solely for remaining Unclassed. A character who repeats trivial activities without development may face warnings and eventually diminishing returns. Reward calculated risks, not reckless behavior or compulsory combat. Noncombat progress counts.
-
-Assessment criteria, time windows, warnings, penalties, recovery and anti-exploit rules require design and balancing. Track relevant history early; leave assessment penalties disabled until sufficient content and testing exist. Lifespan extension and age-related consequences are future possibilities; no forced retirement or permanent age-related death planned for the initial game.
-
-## Starting village — Gwendon
-
-The Training Yard offers sword practice, unarmed practice and running. Gather fallen branches in the Woodlands, or meditate and rest at home. One activity runs at a time while you browse other panels. Material rewards are still planned.
-
-### Proposed village opportunities
-
-| Location | Opportunities |
-|---|---|
-| Village square | NPCs, quests, System introduction |
-| Training yard | Weapon practice, exercise, defense |
-| Woodlands | Woodcutting, foraging, exploration |
-| Blacksmith | Smithing, repairs, tools |
-| Library | Study, magical theory, knowledge |
-| Herbalist | Herbs and remedies |
-| General store | Buying and selling |
-| Home or inn | Rest, meditation, cooking |
-| Outskirts | Weak monsters, hunting, exploration |
+Future System Assessment should evaluate meaningful growth, mastery, discoveries, accomplishments and challenges rather than impose a rigid age penalty. A productive Unclassed scholar should not be treated as stagnant merely for remaining Unclassed. Reward calculated risks, not reckless behavior or compulsory combat. Criteria, time windows, warnings, penalties and recovery remain open; no assessment penalties until sufficient content and testing exist. No forced retirement or permanent age-related death is planned for the initial game.
 
 ## Implementation roadmap
 
-| Release | Milestone | Status |
-|---|---|---|
-| v0.0.1 | Genesis — landing page | Complete |
-| v0.0.2 | System Integration — character and village interface | Complete |
-| v0.0.3 | First Steps — actions, history, time and persistence | Complete |
-| v0.0.4 | Discovery — skill offers, slots and declined bank | Complete |
-| v0.0.5 | Growth — skill progression, attributes, refinement, mastery and recovery | Complete |
-| v0.0.6.1 | Foundations — content architecture, history and authoring | Released |
-| Unscheduled | Diversity — expanded content | Next, pending authorization |
-| Unscheduled | Synergy — mergers and evolution | Deferred |
-| v0.0.7 | Identity — class acquisition and progression | Planned |
-| v0.1.0 | Awakening — cohesive playable milestone | Planned |
+| Release  | Milestone                                                            | Status       |
+|----------|----------------------------------------------------------------------|--------------|
+| v0.0.1   | Genesis — landing page                                               | Released     |
+| v0.0.2   | System Integration — character and village interface                 | Released     |
+| v0.0.3   | First Steps — actions, history, time and persistence                 | Released     |
+| v0.0.4   | Discovery — skill offers, slots and declined bank                    | Released     |
+| v0.0.5   | Growth — progression, refinement, mastery and recovery               | Released     |
+| v0.0.6.1 | Foundations — content architecture, history and authoring            | Released     |
+| v0.0.6.2 | Diversity — skills, activities, resources and Gwendon                | Design phase |
+| v0.0.6.3 | Resonance — complementary skill relationships                        | Planned      |
+| v0.0.6.4 | Integration — skill mergers                                          | Planned      |
+| v0.0.6.5 | Transcendence — evolution and higher rarity                          | Planned      |
+| v0.0.7   | Identity — racial and class progression                              | Planned      |
+| v0.0.8   | Conflict — combat and encounters                                     | Planned      |
+| v0.0.9   | Exploration — broader inventory, knowledge, NPC and crafting systems | Planned      |
+| v0.1.0   | Awakening — integrated gameplay, balance and onboarding              | Planned      |
 
-Awakening is planned to bring the existing discovery and growth systems together with later progression features in a cohesive playable milestone.
+## Open design and scope guard
 
-## Open implementation decisions
+Open topics include advanced discovery, exceptional refinement details, concurrent actions, skill forgetting, exact rarity ceilings, evolution inheritance, racial/class XP, System Assessment, aging, economy and travel details, knowledge and Identify, techniques, social encounters, equipment, combat and death consequences. Class-specific slots are not approved. MMO-style progression does not imply multiplayer; PvP and permadeath are not planned. Use stable IDs, data-driven definitions, versioned saves and multiple viable paths. Add infrastructure in response to demonstrated needs rather than speculative complexity.
 
-Advanced discovery prerequisites, concurrent actions, skill abandonment, evolution level inheritance, exact rarity ceilings, racial and class XP formulas and disparity, growth rates, class evolution compensation, System Assessment, aging and final resource balancing. Class-specific slots are not approved; the confirmed general slot progression is 10–24.
-
-## Scope guard
-
-MMO-style progression does not establish a multiplayer requirement. Use stable IDs, data-driven definitions and versioned saves. Preserve multiple viable paths without requiring a perfect start. See the [Principles of Ascension](docs/principles-of-ascension.html) for the internal design compass.
+*Your path remains unwritten.*
