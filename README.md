@@ -1,6 +1,6 @@
 # Semitae Vitae: Paths Unwritten
 
-> Current pre-alpha release · **v0.0.6.2.6 — Into the Wilds** (December 21, 2026). The broader Diversity catalog remains in development.
+> Current pre-alpha release · **v0.0.6.2.7 — Quality of Life** (December 21, 2026). Diversity's initial content expansion is complete; balance remains provisional. Resonance is the next design milestone.
 
 **You are not defined by the System. The System reflects what you have become.**
 
@@ -8,7 +8,17 @@
 
 Developer references: [Content authoring guide](docs/content-authoring.md) · [Generated content reference](docs/content-reference.md) · [Foundations acceptance report](docs/foundations-completion.md) · [Persistence architecture](docs/foundations-persistence.md) · [Indexing and performance](docs/foundations-indexes.md)
 
-## Current release — Into the Wilds
+## Current release — Quality of Life
+
+Browse Gwendon through In Town, Outskirts of Town, Northern Mines, Farmlands and Woodlands. Breadcrumbs and Active Action links browse without travelling. Currently, Visit commits travel on timed routes. The waiting link opens interrupted work during recovery or sleep. Separating browsing from actual travel is a deferred design correction (see playtest findings below).
+
+Wide screens show four columns with sticky side panels. Expand Quick Inventory on smaller screens to see the last ten distinct acquisitions. Counts come from Inventory and can reach zero. Gold remains locked. Drag a skill by its handle or use Move Up and Move Down. The declined bank starts collapsed.
+
+Schema 2 saves retain their existing skill order and begin with no inferred acquisitions. Display order never changes progression. The [skill catalog](docs/design/skill-catalog.md), [design principles](docs/design/design-principles.md), [worldbuilding](docs/design/worldbuilding.md) and [backlog](docs/design/backlog.md) describe design intent and future work. The [content reference](docs/content-reference.md) describes implemented definitions.
+
+Quality of Life release commit: [`40591bc`](https://github.com/synapseinteractivellc/SemitaeVitae/commit/40591bcf24dd268b15164036bd205efab5c30c4e). [Deployment #38](https://github.com/synapseinteractivellc/SemitaeVitae/actions/runs/50754609666) completed successfully with 196/196 automated tests passing.
+
+### Into the Wilds
 
 Follow animal trails, hunt small game or set a trap beyond Woodland Trails. Take your catch to the Tannery and Tavern to turn hides and meat into goods. This release concludes Diversity’s major content expansion. See the [Diversity review](docs/diversity-review.md).
 
@@ -197,9 +207,9 @@ Semitae Vitae is a progression-focused role-playing game incorporating idle and 
 
 Inspirations include Melvor Idle, Theory of Magic, World of Warcraft, Scapewatch: Idle MMO, Archmage Idle, Elydes, Carve the Lay and The Legend of Randidly Ghosthound.
 
-## Wider Diversity plans
+## Diversity — completion and deferred review
 
-Diversity expands meaningful character choices through playable content. The approved design catalog contains 60 Common skills across 11 primary classifications. Initial planning targets are approximately 30–40 discoverable skills and 15–20 accessible locations, with activity counts driven by design rather than quotas. Not every defined skill or effect needs to be active immediately.
+Diversity expands meaningful character choices through playable content. The approved design catalog contains 60 Common skills across 11 primary classifications. The initial release exceeded its planning targets of approximately 30–40 discoverable skills and 15–20 accessible locations: 53 skills, 141 activity configurations, 149 offerings, 26 accessible destinations and 62 item types are implemented. The six Social skills and Concealment are deliberately deferred until their supporting systems justify them. The initial content expansion and Quality of Life update are complete; further balance and supporting systems remain future work.
 
 | Primary classification | Common skills |
 |------------------------|--------------:|
@@ -216,17 +226,24 @@ Diversity expands meaningful character choices through playable content. The app
 | System                 |             2 |
 | **Total**              |        **60** |
 
-The full skill specifications and Gwendon activity catalog still require consolidation and reconciliation with the existing registries. Spiritual is a descriptive tag. Soul, Social and System are registered classifications.
+The [foundational skill catalog](docs/design/skill-catalog.md) records design intent; the [generated content reference](docs/content-reference.md) records implemented definitions. Spiritual is a descriptive tag. Soul, Social and System are registered classifications.
 
-### Planned gameplay
+### Deferred gameplay and balance
 
-- Expand Gwendon, contextual activities, discovery and skill-specific breakthroughs and refinements.
+- Further expand Gwendon, contextual activities, discovery and skill-specific breakthroughs and refinements when supporting mechanics justify them.
 - Continue the 40% inherent and 60% refinable default for new skills, allowing explicit exceptions.
 - Extend production to other crafts. Smelting already contributes to Smithing.
 - Defer item quality, durability, equipment bonuses and sophisticated inventory management. Further recipes, yields, costs and currency/transaction rules remain to be designed.
-- Review the seven timed routes before extending travel to other locations. Encounters remain deferred.
+- Review timed travel before expanding routes. Separate location browsing from committed travel; encounters remain deferred.
 - Review discovery rates, XP, repetition decay, natural development and breakthrough availability through playtesting.
 - Skill forgetting is deferred. Future skill loss should not erase actual activity history or acquired items; precise historical qualification behavior remains open.
+
+### Pinned playtest findings — December 31, 2026
+
+- **Trapping and fatigue:** A character repeating Trap Wild Rabbit throughout Day 1 reached Day 2 at 00:01 with fatigue 16.01/36 and was still only Weary (95% effectiveness) around 01:00. Earlier playtesting found that passive Stamina and Focus recovery can offset the trap's gross costs. Review activity duration, exertion, passive recovery, fatigue accumulation and sleep incentives together during the later balance pass. No immediate numerical changes are authorized.
+- **Browsing versus travel:** The player reported that browsing Gwendon → Woodlands → Logging Grounds and clicking a button labeled `Visit - 12 world mins` advanced the World Clock before selecting an activity. This conflicts with the intended distinction between viewing a location and physically going there. Desired behavior: inspect locations and available tasks without time advancement or relocation; charge travel only when committing to work at the selected destination. Travel remains free of Time Bank charges, and intended passive recovery should reflect actual elapsed world time. Explicit travel without starting work, interruption behavior and final route handling remain open for design review. The reported route/label has not been independently reproduced. No travel implementation change is authorized now.
+
+These findings are deferred, not release blockers. The current gameplay remains unchanged while the next progression systems are designed.
 
 ### Pre-alpha release approach
 
@@ -285,7 +302,7 @@ At levels 50 and 75, XP pauses until the player qualifies and selects a permanen
 
 ### Future synergy, integration and transcendence
 
-Resonance develops complementary skill relationships. Integration introduces authored mergers; Transcendence introduces evolution and higher-rarity advancement. These systems are not implemented.
+Resonance is intended as a small, focused bridge toward complementary skill recognition and the qualification needs of later progression. Integration (authored skill mergers) and Transcendence (skill evolution and higher-rarity advancement) are the substantive upcoming gameplay milestones. Existing contextual effects already let skills complement one another. A separate Synergy XP system, independent bonuses or extensive skill-pair catalogs should only be introduced if a demonstrated design need justifies them. Exact Resonance mechanics remain open for design review; none of these three systems is implemented.
 
 - Merger contributors must be at least level 10 and meet authored requirements. Same-rarity mergers inherit the lower of mean, median and 50, rounded down; vertical mergers begin at level 1.
 - Evolution requires mastery at level 100 and additional authored qualifications. Vertical evolution begins at level 1; horizontal evolution may start at levels 1–50. Catalytic integration combines mastery with consumed contributors. Rarity-skipping advancement requires authored conditions and respects rarity ceilings.
@@ -329,14 +346,15 @@ Future System Assessment should evaluate meaningful growth, mastery, discoveries
 | v0.0.4   | Discovery — skill offers, slots and declined bank                    | Released     |
 | v0.0.5   | Growth — progression, refinement, mastery and recovery               | Released     |
 | v0.0.6.1 | Foundations — content architecture, history and authoring            | Released     |
-| v0.0.6.2 | Diversity — skills, activities, resources and Gwendon | In progress |
+| v0.0.6.2 | Diversity — skills, activities, resources and Gwendon | Initial scope complete; balance deferred |
 | v0.0.6.2.1 | The Working Village — mining, smithing and inventory | Released |
 | v0.0.6.2.2 | The Living Woodland — gathering, woodworking and fishing | Released |
 | v0.0.6.2.3 | Body and Blade — selectable training and skill-specific learning | Released |
 | v0.0.6.2.4 | Mind and Mana — study, mana practice and examination | Released |
 | v0.0.6.2.5 | The Village Artisan — interconnected gathering and crafting | Released |
 | v0.0.6.2.6 | Into the Wilds — tracking, hunting, trapping and carcass processing | Released |
-| v0.0.6.3 | Resonance — complementary skill relationships                        | Planned      |
+| v0.0.6.2.7 | Quality of Life — navigation, inventory and skill ordering | Released |
+| v0.0.6.3 | Resonance — focused complementary skill recognition and progression groundwork | Next design milestone |
 | v0.0.6.4 | Integration — skill mergers                                          | Planned      |
 | v0.0.6.5 | Transcendence — evolution and higher rarity                          | Planned      |
 | v0.0.7   | Identity — racial and class progression                              | Planned      |
