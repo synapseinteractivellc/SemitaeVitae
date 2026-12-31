@@ -82,6 +82,8 @@ function finishProduction(c, { id, inputs, products, successChance }, random) {
   for (const input of inputs ?? []) next[input.item] -= input.quantity;
   for (const {item, quantity} of products) next[item] = (next[item] ?? 0) + quantity;
   c.inventory = next;
+  // A batch shares an acquisition time. List its primary output first.
+  c.recentItems = [...new Set([...products.map(p => p.item), ...(c.recentItems ?? [])])].slice(0, 10);
 }
 
 // Resolve each channel independently of availability, success and other skills.

@@ -43,8 +43,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 form { display: grid; gap: .75rem; max-width: 22rem; margin: 2rem auto; }
 input { width: 100%; }
 
-/* Three-column layout */
-.layout { display: grid; grid-template-columns: minmax(175px, 220px) minmax(0, 1fr) minmax(190px, 250px); gap: 1rem; max-width: 1500px; margin: auto; }
+/* Base layout */
+.layout { display: grid; grid-template-columns: minmax(175px, 220px) minmax(0, 1fr) minmax(190px, 250px); gap: 1rem; max-width: 2040px; margin: auto; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: 1.2rem; min-width: 0; }
 .panel h2 { overflow-wrap: anywhere; }
 .panel p { margin: .5rem 0; }
@@ -55,7 +55,7 @@ nav button { text-align: left; }
 #save, #reset { width: 100%; }
 
 /* Location tiles */
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .75rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; }
 .tile { display: flex; flex-direction: column; padding: 1rem; border: 1px solid var(--line); border-radius: .4rem; background: #171E29; }
 .tile > button { margin-top: auto; align-self: flex-end; min-width: 32px; }
 .tile h3 { margin: 0 0 .4rem; font-size: 1rem; }
@@ -195,3 +195,62 @@ details.skill-acquired { display: block; min-width: 0; overflow-wrap: anywhere; 
   color: var(--color-title); background: var(--color-background); font: inherit;
 }
 .action-tile [data-learning] { font-size: .9rem; line-height: 1.5; }
+
+/* Content drives the grid. A short viewport scrolls each side rail only when needed. */
+.layout { align-items: start; }
+.panel, .tile, .skill-row { min-width: 0; overflow-wrap: anywhere; }
+.tiles { margin-block: 1rem; }
+.action-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.action-tile .action-details { margin-top: auto; }
+.action-details > *, .practice-controls > * { min-width: 0; max-width: 100%; }
+#quick-inventory { padding: 1rem; }
+#quick-inventory summary, #declined-bank summary { cursor: pointer; color: var(--color-title); }
+#quick-inventory summary { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.gold-row, [data-recent] { display: flex; gap: .4rem; justify-content: space-between; align-items: center; }
+.gold-row { color: #efd18c; margin-top: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .65rem; }
+.recent-label { font-size: .8rem; }
+#recent-items { display: grid; gap: .25rem; font-size: .87rem; }
+[data-recent] { text-align: left; padding: .6rem .35rem; background: transparent; border-color: transparent; line-height: 1.35; }
+[data-recent] strong { font-variant-numeric: tabular-nums; color: var(--color-title); }
+.jump { background: transparent; text-align: left; border: none; padding: .25rem 0; line-height: 1.4; }
+.jump:enabled, .crumbs button { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #60778a; }
+.jump:disabled { opacity: 1; cursor: default; }
+#action-name { font-weight: 700; color: var(--color-title); }
+#resume-link { color: #efd18c; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 1rem; color: var(--muted); }
+.crumbs button { padding: .35rem .1rem; border: none; background: transparent; color: var(--color-text); }
+.target-card, .drop-target { outline: 2px solid #efd18c; outline-offset: 2px; }
+.move-tools { display: flex; align-items: center; gap: .35rem; padding: .3rem .55rem; background: #263646; border-radius: .45rem .45rem 0 0; }
+.move-tools button { font-size: .8rem; padding: .35rem .55rem; }
+.grip { flex: 1; user-select: none; cursor: grab; font-size: 1.4rem; padding-left: .3rem; }
+.skill-row .skill-acquired { border-top-left-radius: 0; border-top-right-radius: 0; }
+#declined-bank { margin-top: 1.5rem; }
+#declined-bank summary { font-weight: bold; padding: .75rem 0; }
+@media (min-width: 851px) {
+  .layout > aside, #quick-inventory {
+    position: sticky; top: 1rem; max-height: calc(100dvh - 2rem);
+    overflow-y: auto; scrollbar-width: thin; box-sizing: border-box;
+  }
+  .activity-panel #system-log { max-height: none; overflow: visible; }
+}
+@media (min-width: 1400px) {
+  .layout { grid-template-columns: clamp(180px, 12vw, 220px) clamp(165px, 11vw, 190px) minmax(0, 1fr) clamp(240px, 15vw, 280px); }
+}
+@media (min-width: 851px) and (max-width: 1399px) {
+  .layout { grid-template-columns: clamp(180px, 17vw, 210px) minmax(0, 1fr) clamp(220px, 21vw, 265px); grid-template-rows: auto 1fr; }
+  .character-panel { grid-row: 1 / 3; }
+  .activity-panel { grid-column: 3; grid-row: 1 / 3; }
+  #quick-inventory { position: static; max-height: none; grid-column: 2; }
+  .content { grid-column: 2; }
+}
+@media (max-width: 1399px) {
+  #recent-items { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+}
+@media (max-width: 850px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .move-tools button { min-height: 44px; }
+  .character-panel nav { margin: .8rem 0; }
+  .character-panel > p { display: inline-block; margin-right: .65rem; }
+  .character-panel > h2 { margin-block: .4rem; }
+  #save, #reset { width: auto; margin: .25rem 0; }
+}

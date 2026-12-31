@@ -6,7 +6,12 @@ let character = null;
 let lastHistoryLength = 0;
 let lastRenderedLog = '';
 let lastGrowthView = '';
-let displayedInventory, displayedExaminations;
+let displayedInventory, displayedExaminations, quickLedger, browsingId, draggedSkill;
+let inventoryTarget;
+const wideScreen = matchMedia('(min-width: 1400px)');
+getElement('quick-inventory').open = wideScreen.matches;
+wideScreen.addEventListener('change', () => { getElement('quick-inventory').open = wideScreen.matches; });
+getElement('gold-lock').innerHTML = LOCK_ICON;
 
 // A failed read must never look like an empty slot to autosave.
 let lastStoredSave;
@@ -77,6 +82,7 @@ getElement('discard-save').onclick = () => {
 function renderSkills() {
   const occupied = getOccupiedSkillSlots(character);
   const capacity = character.skills.length;
+  const order = orderedSkillIds(character);
   return `
     <h1>Skills</h1>
     <p>${occupied} / ${capacity} occupied · Class formation not yet available</p>
@@ -84,13 +90,20 @@ function renderSkills() {
       <div class="fill" style="--bar:#B8D0DF;width:${occupied / capacity * 100}%"></div>
     </div>
     <div class="skill-list">
-      ${character.skills.map((skill, index) => {
+      ${character.skills.map((_, index) => {
+        const skill = character.skills.find(s => s && s.id === order[index]);
         const slotNumber = String(index + 1).padStart(2, '0');
         if (!skill) return `<article class="tile skill-empty"><span>Slot ${slotNumber}</span><span class="muted">Awaiting discovery</span></article>`;
-        return renderSkillCard(skill, slotNumber);
+        return `<div class="skill-row" data-row="${skill.id}">
+          <div class="move-tools" aria-label="Order ${escapeContent(SKILLS[skill.id].name)}">
+            <span draggable="true" class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>
+            <button data-move="-1" ${index ? '' : 'disabled'}>Move Up</button>
+            <button data-move="1" ${index + 1 < occupied ? '' : 'disabled'}>Move Down</button>
+          </div>${renderSkillCard(skill, slotNumber)}</div>`;
       }).join('')}
     </div>
-    <h2>Declined Skill Bank</h2>
+    <details id="declined-bank" ${getElement('declined-bank')?.open ? 'open' : ''}>
+    <summary>Declined Skill Bank (${Object.keys(character.declinedSkills).length})</summary>
     <p class="muted">Further relevant activity may allow you to rediscover previously declined skills.</p>
     <div class="declined-skills">
       ${Object.entries(character.declinedSkills).map(([skillId, record]) => {
@@ -102,20 +115,29 @@ function renderSkills() {
           <p class="muted" data-rediscovery-status="${skillId}">${rediscoveryStatus(enabled)}</p>
         </article>`;
       }).join('') || '<p>No declined skills.</p>'}
-    </div>`;
+    </div></details>`;
 }
 
 function rediscoveryStatus(enabled) {
   return enabled ? 'Relevant activities can lead to rediscovery.' : 'Rediscovery suspended. This skill will not interrupt activities.';
 }
 
+function updateQuickInventory() {
+  if (quickLedger === character.inventory) return;
+  quickLedger = character.inventory;
+  getElement('recent-items').innerHTML = character.recentItems.map(id =>
+    `<button data-recent="${id}"><span>${escapeContent(SemitaeContent.get('item', id).name)}</span>
+      <strong>×${character.inventory[id].toLocaleString()}</strong></button>`).join('') ||
+    '<p class="muted">New acquisitions will appear here.</p>';
+}
+
 function inventoryView() {
-  const owned = SemitaeContent.list('item').filter(item => character.inventory[item.id]);
+  const owned = SemitaeContent.list('item').filter(item => character.inventory[item.id] || item.id === inventoryTarget);
   const cards = owned.map(item => {
     const score = character.examinations[item.id] ?? 0;
     const facts = item.data.properties ?? [];
     const details = facts.map((fact,i) => i < Math.floor(score) ? escapeContent(fact) : 'Not yet revealed');
-    return `<article class="tile"><h3>${escapeContent(item.name)}</h3>
+    return `<article class="tile" tabindex="-1" data-entry="${item.id}"><h3>${escapeContent(item.name)}</h3>
       <strong data-item="${item.id}">${character.inventory[item.id].toLocaleString()}</strong>
       ${item.data.classification ? '<p>' + escapeContent(item.data.classification) + ' · ' +
         escapeContent(SemitaeContent.get('rarity', item.data.rarity).name) + '</p>' : ''}
@@ -138,20 +160,22 @@ function updateExaminationButtons() {
   if (label.textContent !== text) label.textContent = text;
   for (const button of document.querySelectorAll('[data-examine]')) {
     const active = activeAction?.itemId === button.dataset.examine;
-    button.disabled = active || !!missing.length || activeAction?.id === 'sleeping';
+    button.disabled = !character.inventory[button.dataset.examine] || active || !!missing.length || activeAction?.id === 'sleeping';
     const title = active ? 'Examining' : 'Examine';
     if (button.textContent !== title) button.textContent = title;
   }
 }
 
-function renderTab(tab) {
+function renderTab(tab, target) {
+  inventoryTarget = tab === 'Inventory' ? target : undefined;
+  browsingId = null;
   document.querySelectorAll('[data-tab]').forEach((button) => {
     button.setAttribute('aria-current', String(button.dataset.tab === tab));
   });
   let html = '';
   switch (tab) {
     case 'Village':
-      renderLocation(WORLD.location(character.locationId)?.data.travel ? character.locationId : STARTING_LOCATION);
+      renderLocation(STARTING_LOCATION);
       return;
     case 'Character':
       html = `<h1>Attributes</h1><p class="muted">Free attribute points: ${character.freePoints}</p>
@@ -194,6 +218,7 @@ function renderResources() {
 
 function updateResources() {
   if (!character) return;
+  updateQuickInventory();
   Object.entries(RESOURCE_DEFINITIONS).forEach(([name, definition]) => {
     const current = character.resources[name];
     const maximum = definition.maximum;
@@ -221,6 +246,12 @@ function updateActiveAction() {
   const status = activeAction?.profile.selection ? learningNotice(character, activeAction.profile) : actionStatus;
   const message = (timeSpeed === 0 ? 'Simulation paused. ' : '') + status;
   if (getElement('action-status').textContent !== message) getElement('action-status').textContent = message;
+  const waiting = waitingAction();
+  const link = getElement('resume-link');
+  link.hidden = !waiting;
+  if (waiting) link.textContent = 'Waiting · ' + sessionName(waiting);
+  getElement('action-name').disabled = getElement('action-location').disabled =
+    !activeAction || activeAction.id === 'sleeping';
   if (!activeAction) {
     getElement('action-name').textContent = 'Idle';
     getElement('action-location').textContent = 'No active action.';
@@ -235,9 +266,8 @@ function updateActiveAction() {
   const percentage = activeAction.elapsed / action.duration * 100;
   const elapsedSeconds = activeAction.elapsed / WORLD_TIME_SCALE / (activeAction.id==="sleeping"?SLEEP_SPEED:getDisplayTimeSpeed());
   const durationSeconds = action.duration / WORLD_TIME_SCALE / (activeAction.id==="sleeping"?SLEEP_SPEED:getDisplayTimeSpeed());
-  getElement('action-name').textContent = activeAction.itemId ?
-    'Examine ' + SemitaeContent.get('item', activeAction.itemId).name : action.name;
-  getElement('action-location').textContent = action.location;
+  getElement('action-name').textContent = sessionName(activeAction);
+  getElement('action-location').textContent = activeAction.itemId ? 'Inventory' : action.location;
   getElement('action-progress').style.width = `${percentage}%`;
   getElement('action-time').textContent = `${elapsedSeconds.toFixed(1)} / ${durationSeconds.toFixed(1)}s`;
   getElement('action-percent').textContent = `${Math.floor(percentage)}%`;
@@ -250,11 +280,12 @@ function updateActionButtons() {
   document.querySelectorAll('[data-action]').forEach((button) => {
     const action = WORLD.offering(button.dataset.offering);
     const isActive = activeAction?.offeringId === action.offeringId;
-    const canPerform = activeAction?.id !== 'sleeping' && canPerformAction(character, action);
+    const remote = action.locationId !== character.locationId;
+    const canPerform = !remote && activeAction?.id !== 'sleeping' && canPerformAction(character, action);
     const blocked = productionBlock(character, action);
     const missing = !isActive && !canPerform ? shortages(character, actionProfile(character, action.id, action.offeringId)) : [];
     const reason = missing.length ? 'Insufficient ' + missing.join(' and ') : '';
-    button.textContent = isActive ? 'Active' : blocked ? 'Missing materials' : reason || 'Begin';
+    button.textContent = isActive ? 'Active' : remote ? 'Visit first' : blocked ? 'Missing materials' : reason || 'Begin';
     button.disabled = isActive || !canPerform;
     const recipe = button.closest('.action-tile').querySelector('[data-recipe]');
     if (recipe) {
@@ -442,27 +473,124 @@ getElement('nav').addEventListener('click', (event) => {
   if (event.target.dataset.tab) renderTab(event.target.dataset.tab);
 });
 
+// Directory membership is presentation only. Unknown authored sites join In Town.
+const regions = {
+  town: ['In Town', 'Homes, village services and workshops.', ['villageSquare','yourHome','generalStore','blacksmith',
+    'carpentersWorkshop','library','temple','tavern','herbalist','magesWorkshop','tannery','tailorsWorkshop','jewelersWorkshop']],
+  outskirts: ['Outskirts of Town', 'Visit the Training Yard or follow the river.', ['trainingYard','riverbank','outskirts']],
+  mines: ['Northern Mines', 'Gather stone, metals and gemstones.', ['ironMine']],
+  fields: ['Farmlands', 'Tend the fields, harvest crops and mill wheat.', ['farmlands']],
+  woods: ['Woodlands', 'Gather timber, follow trails and hunt wildlife.', ['woodlands','loggingGrounds','woodlandTrails',
+    'woodlandMeadows','huntingGrounds','deepWoodlands']],
+};
+const regionFor = new Map();
+for (const [key, [, , ids]] of Object.entries(regions)) {
+  for (const id of ids) regionFor.set(id, key);
+}
+for (const place of WORLD.children(STARTING_LOCATION)) {
+  if (!regionFor.has(place.id)) {
+    regionFor.set(place.id, 'town');
+    regions.town[2].push(place.id);
+  }
+}
+
+function breadcrumbs(region, ancestors = []) {
+  const links = ['<button data-browse="gwendon">Gwendon</button>'];
+  if (region) links.push(`<button data-region="${region}">${regions[region][0]}</button>`);
+  for (const place of ancestors) links.push(`<button data-browse="${place.id}">${escapeContent(place.name)}</button>`);
+  return '<nav class="crumbs" aria-label="Breadcrumb">' + links.join('<span aria-hidden="true">›</span>') + '</nav>';
+}
+
+function renderRegion(key) {
+  if (key === 'fields') return renderLocation('farmlands');
+  browsingId = null;
+  const [name, description, ids] = regions[key];
+  getElement('content').innerHTML = breadcrumbs(null) + `<h1>${name}</h1><p>${description}</p>
+    <div class="tiles">${ids.map(id => WORLD.location(id)).filter(Boolean).map(locationTile).join('')}</div>`;
+}
+
+function regionCards() {
+  return Object.entries(regions).map(([key, [name, description]]) =>
+    `<article class="tile"><h3>${name}</h3><p>${description}</p>
+    <button data-region="${key}" aria-label="Browse ${name}">Browse</button></article>`).join('');
+}
+
+// From a browsed directory, an explicit Visit still traverses each original timed leg.
+function visitStops(from, to) {
+  if (from === to) return [];
+  const exit = WORLD.location(from)?.data.travel?.from;
+  const entry = WORLD.location(to)?.data.travel?.from;
+  return [...new Set([exit, entry, to].filter(id => id && id !== from))];
+}
+function visitSeconds(to) {
+  let from = character.locationId, seconds = 0;
+  for (const id of visitStops(from, to)) {
+    seconds += travelSeconds(from, id);
+    from = id;
+  }
+  return seconds;
+}
 function visitLocation(id) {
-  if (!settleSimulation()) return;
-  if (!travelTo(character, id)) {
-    if (activeAction?.id === 'sleeping') actionStatus = 'Wake up before travelling.';
+  if (!locationAvailable(character, WORLD.location(id)) || !settleSimulation()) return;
+  if (activeAction?.id === 'sleeping' && visitSeconds(id)) {
+    actionStatus = 'Wake up before travelling.';
     return;
+  }
+  for (const stop of visitStops(character.locationId, id)) {
+    if (!travelTo(character, stop)) return;
   }
   renderLocation(id);
   updateResources();
   updateTimeDisplay();
   saveCharacter(true);
 }
-
-function tripLabel(from, to) {
-  const seconds = travelSeconds(from, to);
+function tripLabel(to) {
+  const seconds = visitSeconds(to);
   return seconds ? ' · ' + seconds / 60 + ' world min' : '';
 }
+
+function waitingAction() {
+  return suspendedAction ?? beforeSleep?.suspended ?? beforeSleep?.active;
+}
+
+function sessionName(job) {
+  return job.itemId ? 'Examine ' + SemitaeContent.get('item', job.itemId).name : job.profile.name;
+}
+
+function revealCard(node) {
+  if (!node) return;
+  getElement('content').querySelector('.target-card')?.classList.remove('target-card');
+  node.classList.add('target-card');
+  node.tabIndex = -1;
+  node.focus({ preventScroll: true });
+  node.scrollIntoView({ block: 'center' });
+}
+
+function showItem(id) {
+  renderTab('Inventory', id);
+  revealCard(document.querySelector('[data-entry="' + id + '"]'));
+}
+
+function showSession(job, focus) {
+  if (!job || job.id === 'sleeping') return;
+  if (job.itemId) return showItem(job.itemId);
+  renderTab('Village');
+  renderLocation(job.profile.locationId, focus ? job.offeringId : undefined);
+  if (focus) revealCard(document.querySelector('[data-offering="' + job.offeringId + '"]')?.closest('.action-tile'));
+  else getElement('content').scrollIntoView({ block: 'start' });
+}
+getElement('action-name').onclick = () => showSession(activeAction, true);
+getElement('action-location').onclick = () => showSession(activeAction, false);
+getElement('resume-link').onclick = () => showSession(waitingAction(), true);
+getElement('recent-items').onclick = event => {
+  const row = event.target.closest('[data-recent]');
+  if (row) showItem(row.dataset.recent);
+};
 
 function locationTile(place) {
   const locked = !locationAvailable(character, place);
   return `<article class="tile"><h3>${escapeContent(place.name)}</h3><p>${escapeContent(place.data.description)}</p>
-    <button data-location="${place.id}" ${locked ? 'disabled title="Not yet available" aria-label="Not yet available"' : ''}>${locked ? LOCK_ICON : 'Visit' + tripLabel(character.locationId, place.id)}</button>
+    <button data-location="${place.id}" ${locked ? 'disabled title="Not yet available" aria-label="Not yet available"' : ''}>${locked ? LOCK_ICON : 'Visit' + tripLabel(place.id)}</button>
   </article>`;
 }
 
@@ -491,7 +619,7 @@ function selectionControls(action, choices) {
     select(s.id === 'libraryStudy' ? 'Approach' : 'Focus', 'focus', focuses) + '</div>';
 }
 
-function offeringList(offerings) {
+function offeringList(offerings, selectedOffering) {
   const groups = new Map();
   for (const action of offerings) {
     const key = action.selection?.id ?? action;
@@ -500,7 +628,8 @@ function offeringList(offerings) {
   }
   return [...groups].map(([key, choices]) => {
     const job = suspendedAction ?? beforeSleep?.suspended ?? beforeSleep?.active ?? activeAction;
-    const selected = choices.find(o => o.selection && o.id === character.selections[key]) ??
+    const selected = choices.find(o => o.offeringId === selectedOffering) ??
+      choices.find(o => o.selection && o.id === character.selections[key]) ??
       choices.find(o => o.offeringId === job?.offeringId) ?? choices[0];
     return offeringTile(selected, choices);
   }).join('');
@@ -538,21 +667,31 @@ function offeringTile(action, choices) {
   </article>`;
 }
 
-function renderLocation(id) {
+function renderLocation(id, selectedOffering) {
   const place = WORLD.location(id);
   if (!locationAvailable(character, place)) return;
-  character.locationId = id;
+  browsingId = id;
+  const root = id === STARTING_LOCATION;
   const parent = WORLD.location(place.data.parent?.id);
-  const children = WORLD.children(id);
+  let anchor = place;
+  const ancestors = [];
+  while (!regionFor.has(anchor.id) && anchor.data.parent && anchor.data.parent.id !== STARTING_LOCATION) {
+    anchor = WORLD.location(anchor.data.parent.id);
+    ancestors.unshift(anchor);
+  }
+  const region = regionFor.get(anchor.id);
+  const children = WORLD.children(id).filter(c => !regionFor.has(c.id));
   const offerings = WORLD.offeringsAt(id).filter(a => a.id !== 'examineItem');
-  const heading = id === STARTING_LOCATION ? 'YOUR JOURNEY BEGINS' : parent?.name.toUpperCase();
+  const remote = !root && id !== character.locationId;
   getElement('content').innerHTML = `
-    ${heading ? `<p class="eyebrow">${escapeContent(heading)}</p>` : ''}
+    ${root ? '<p class="eyebrow">YOUR JOURNEY BEGINS</p>' : breadcrumbs(region === 'fields' ? null : region, ancestors)}
     <h1>${escapeContent(place.name)}</h1><p>${escapeContent(place.data.description)}</p>
-    ${children.length ? `<div class="tiles">${children.map(locationTile).join('')}</div>` : ''}
-    ${offerings.length ? `<div class="action-list">${offeringList(offerings)}</div>` : ''}
-    ${!children.length && !offerings.length ? '<p class="muted">Actions will unlock in a future release.</p>' : ''}
-    ${parent && id !== STARTING_LOCATION ? `<button id="back" data-location="${parent.id}">Return to ${escapeContent(parent.name)}${tripLabel(id, parent.id)}</button>` : ''}`;
+    ${root ? '<p class="muted">Current location · ' + escapeContent(WORLD.location(character.locationId).name) + '</p>' : ''}
+    ${remote ? `<button data-location="${id}">Visit ${escapeContent(place.name)}${tripLabel(id)}</button>` : ''}
+    ${root || children.length ? `<div class="tiles">${root ? regionCards() : children.map(locationTile).join('')}</div>` : ''}
+    ${offerings.length ? `<div class="action-list">${offeringList(offerings, selectedOffering)}</div>` : ''}
+    ${!root && !children.length && !offerings.length ? '<p class="muted">Actions will unlock in a future release.</p>' : ''}
+    ${parent && !root && !remote ? `<button id="back" data-location="${parent.id}">Return to ${escapeContent(parent.name)}${tripLabel(parent.id)}</button>` : ''}`;
   updateActionButtons();
   updateActionDurations();
 }
@@ -569,7 +708,61 @@ function settleSimulation() {
   return true;
 }
 
-getElement('content').addEventListener('click', (event) => {
+function reorderSkills(id, index, direction) {
+  if (!moveSkill(character, id, index)) return;
+  renderTab('Skills');
+  saveCharacter(true);
+  const row = document.querySelector('[data-row="' + id + '"]');
+  const button = row.querySelector('[data-move="' + direction + '"]:enabled') ?? row.querySelector('[data-move]:enabled');
+  button?.focus({ preventScroll: true });
+  row.scrollIntoView({block:'nearest'});
+}
+
+const contentPanel = getElement('content');
+contentPanel.addEventListener('dragstart', event => {
+  if (!event.target.closest('.grip')) return;
+  draggedSkill = event.target.closest('[data-row]').dataset.row;
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('text/plain', draggedSkill);
+});
+function dragTarget(event) {
+  const row = event.target.closest('[data-row]');
+  if (!draggedSkill || !row) return;
+  event.preventDefault();
+  return row;
+}
+contentPanel.addEventListener('dragover', event => {
+  const row = dragTarget(event);
+  contentPanel.querySelector('.drop-target')?.classList.remove('drop-target');
+  row?.classList.add('drop-target');
+});
+contentPanel.addEventListener('drop', event => {
+  const row = dragTarget(event);
+  if (!row) return;
+  const id = draggedSkill;
+  draggedSkill = null;
+  row.classList.remove('drop-target');
+  reorderSkills(id, orderedSkillIds(character).indexOf(row.dataset.row));
+});
+document.addEventListener('dragend', () => {
+  draggedSkill = null;
+  contentPanel.querySelector('.drop-target')?.classList.remove('drop-target');
+});
+
+contentPanel.addEventListener('click', (event) => {
+  const move = event.target.closest('[data-move]');
+  if (move) {
+    const id = move.closest('[data-row]').dataset.row;
+    return reorderSkills(id, orderedSkillIds(character).indexOf(id) + Number(move.dataset.move), move.dataset.move);
+  }
+  const region = event.target.closest('[data-region]');
+  const browse = event.target.closest('[data-browse]');
+  if (region || browse) {
+    if (region) renderRegion(region.dataset.region);
+    else renderLocation(browse.dataset.browse);
+    contentPanel.scrollIntoView({ block: 'start' });
+    return;
+  }
   const refinement = event.target.closest('[data-refine]');
   if(refinement){if(settleSimulation() && resolveRefinement(character,refinement.dataset.refine,refinement.dataset.choice)){renderTab('Skills');saveCharacter(true);}return;}
   const allocation = event.target.closest('[data-allocate]');
@@ -600,7 +793,7 @@ getElement('content').addEventListener('change', (event) => {
   const selector = event.target.closest('[data-practice]');
   if (selector && character) {
     const action = WORLD.offering(selector.value);
-    if (!action?.selection || action.locationId !== character.locationId) return;
+    if (!action?.selection || action.locationId !== browsingId) return;
     character.selections[action.selection.id] = action.id;
     const field = selector.dataset.practice;
     const tile = selector.closest('.action-tile');
@@ -848,11 +1041,11 @@ function renderGrowthUI(){
  const tab = document.querySelector('[data-tab][aria-current="true"]')?.dataset.tab;
  if (tab === 'Inventory' && (displayedInventory !== character.inventory || displayedExaminations !== character.examinations)) {
    displayedInventory = character.inventory;
-   renderTab(tab);
+   renderTab(tab, inventoryTarget);
  }
  const signature = JSON.stringify([character.attributes, character.freePoints,
    character.skills.map(skill => skill && [skill.id, skill.level, skill.refinements])]);
- if (signature !== lastGrowthView) {
+ if (!draggedSkill && signature !== lastGrowthView) {
    lastGrowthView = signature;
    if (tab === 'Skills' || tab === 'Character') renderTab(tab);
  }

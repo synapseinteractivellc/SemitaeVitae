@@ -33,9 +33,15 @@ async function checkVillageAndSave(browser) {
     Blacksmith: ['smeltIronOre', 'forgeIronNails'],
     'Iron Mine': ['mineIronOre', 'breakStone', 'carryMaterials','mineCopperOre','searchGemstones'], Herbalist: ['prepareMedicinalHerbs','prepareMinorHealingSalve'], Outskirts: null,
   };
-  assert.equal(await page.locator('[data-location]').count(), 21);
+  assert.equal(await page.locator('[data-region]').count(), 5);
+  assert.equal(Object.keys(locations).length,21);
   for (const [name, offerings] of Object.entries(locations)) {
-    const tile = page.locator('.tiles .tile').filter({ has: page.getByRole('heading', { name, exact: true }) });
+    const key = ['Woodlands','Logging Grounds','Woodland Trails'].includes(name) ? 'woods' :
+      ['Training Yard','Outskirts','Riverbank'].includes(name) ? 'outskirts' :
+      name==='Iron Mine' ? 'mines' : name==='Farmlands' ? 'fields' : 'town';
+    await page.click('[data-tab="Village"]');
+    await page.click('[data-region="'+key+'"]');
+    const tile = name==='Farmlands' ? page.locator('#content') : page.locator('.tiles .tile').filter({ has: page.getByRole('heading', { name, exact: true }) });
     const visit = tile.locator('[data-location]');
     assert.equal(await visit.isDisabled(), offerings === null, name);
     if (!offerings) continue;
@@ -59,6 +65,9 @@ async function checkVillageAndSave(browser) {
   assert.equal(await page.innerText('#discovered-skill-name'), 'Basic Swordsmanship');
   await page.click('#decline-skill');
   await page.click('[data-tab="Skills"]');
+  assert.equal(await page.innerText('#declined-bank summary'),'Declined Skill Bank (1)');
+  assert.equal(await page.isVisible('[data-rediscovery="basicSwordsmanship"]'),false);
+  await page.click('#declined-bank summary');
   await page.uncheck('[data-rediscovery="basicSwordsmanship"]');
   await page.evaluate(() => {
     acquireSkill(character, 'running');

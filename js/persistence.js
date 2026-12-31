@@ -43,11 +43,11 @@ function captureSession() {
 function encodeSave(c, savedAt) {
   requireSave(saveObject(c.inventory), 'inventory');
   const { lastSavedAt, skillHistory, actionStatistics, firstSteps = null, skillEvents,
-    history, systemLog, ...state } = c;
+    history, systemLog, skillOrder, recentItems, ...state } = c;
   const snapshot = {
     schema: SAVE_SCHEMA, savedAt, state,
     accomplishments: { skillHistory, actionStatistics, firstSteps, skillEvents },
-    presentation: { journal: history, systemLog },
+    presentation: { journal: history, systemLog, skillOrder: orderedSkillIds(c), recentItems },
     session: captureSession(),
   };
   const raw = JSON.stringify(snapshot, function (key, value) {
@@ -354,7 +354,10 @@ function decodeSave(raw) {
   exactFields(doc, ['schema', 'savedAt', 'state', 'accomplishments', 'presentation', 'session'], 'document');
   const { state, savedAt, accomplishments, presentation } = doc;
   exactFields(accomplishments, ['actionStatistics', 'skillHistory', 'skillEvents', 'firstSteps'], 'accomplishments');
-  exactFields(presentation, ['journal', 'systemLog'], 'presentation');
+  requireSave(saveObject(presentation), 'presentation');
+  presentation.recentItems ??= [];
+  presentation.skillOrder ??= [];
+  exactFields(presentation, ['journal', 'systemLog', 'recentItems', 'skillOrder'], 'presentation');
   requireSave(saveCount(savedAt) && saveObject(accomplishments) && saveObject(presentation), 'sections');
   if (saveObject(state) && !Object.hasOwn(state, 'inventory')) upgradeFoundations(doc);
   // Characters created before selectable activities have no preferences.
@@ -399,6 +402,10 @@ function decodeSave(raw) {
     systemLog.every(e => timed(e) && typeof e.message === 'string' && typeof e.type === 'string'), 'systemLog');
   const c = { ...state, lastSavedAt: savedAt, skillHistory, actionStatistics, skillEvents, firstSteps,
     history: journal, systemLog };
+  c.skillOrder = orderedSkillIds({ skills: c.skills, skillOrder: presentation.skillOrder });
+  const recent = Array.isArray(presentation.recentItems) ? presentation.recentItems : [];
+  c.recentItems = [...new Set(recent.filter(id => typeof id === 'string' &&
+    Object.hasOwn(c.inventory, id) && SemitaeContent.get('item', id)))].slice(0, 10);
   requireSave(locationAvailable(c, WORLD.location(c.locationId)), 'locationId');
   return { character: c, session: decodeSession(doc.session, c) };
 }

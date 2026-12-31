@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const original = (revision, path) => execFileSync('git', ['show', revision + ':' + path], { cwd: root, encoding: 'utf8' });
 const growth = path => original('9583000', path);
-const label = 'v0.0.6.2.6 — Into the Wilds';
+const label = 'v0.0.6.2.7 — Quality of Life';
 
 function arithmetic(load) {
   const scripts = [...load('game.html').matchAll(/script src="(js\/[^"]+)"/g)]
@@ -89,7 +89,7 @@ function checkStage(dir) {
 async function play(dir, assets) {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   try {
-    for (const width of [1280, 375, 390]) {
+    for (const width of [1280, 375, 390, 768, 1920, 2560]) {
       const page = await browser.newPage({ viewport: { width, height: width > 400 ? 900 : 800 }, hasTouch: width < 400 });
       const errors = [];
       page.setDefaultTimeout(5000);
@@ -126,10 +126,23 @@ async function play(dir, assets) {
       await page.press('#name', 'Enter');
       await page.click('[data-speed="0"]');
       assert.equal(await page.innerText('#content h1'), 'Gwendon');
-      assert.equal(await page.locator('[data-location]').count(), 21);
-      assert.equal(await page.locator('[data-location]:disabled').count(), 1);
+      const region = async key => {
+        await page.click('[data-tab="Village"]');
+        await page.click('[data-region="'+key+'"]');
+      };
+      const visit = async id => {
+        const group = ['trainingYard','riverbank'].includes(id) ? 'outskirts' :
+          ['woodlands','woodlandTrails','huntingGrounds','woodlandMeadows'].includes(id) ? 'woods' :
+          id==='ironMine' ? 'mines' : id==='farmlands' ? 'fields' : 'town';
+        await region(group);
+        await page.click('[data-location="'+id+'"]');
+      };
+      assert.equal(await page.locator('[data-region]').count(), 5);
+      await region('outskirts');
+      assert.ok(await page.isDisabled('[data-location="outskirts"]'));
+      await page.click('[data-browse="gwendon"]');
       await layout('village');
-      await page.click('[data-location="trainingYard"]');
+      await visit('trainingYard');
       assert.equal(await page.locator('.tiles [data-location]:enabled').count(), 4);
       await page.click('[data-location="martialYard"]');
       assert.equal(await page.locator('[data-practice="subject"] option').count(), 8);
@@ -156,18 +169,18 @@ async function play(dir, assets) {
       await page.click('[data-skill="basicSwordsmanship"] summary');
       await layout('skill details');
       await page.click('[data-tab="Village"]');
-      await page.click('[data-location="blacksmith"]');
+      await visit('blacksmith');
       const smelt = '[data-offering="smeltIronOre"]';
       assert.ok(await page.isDisabled(smelt));
       assert.match(await page.innerText('#content'), /2 × Iron Ore.*1 × Iron Ingot/);
       await layout('forge');
       await page.click('#back');
-      await page.click('[data-location="ironMine"]');
+      await visit('ironMine');
       await page.click('[data-offering="mineIronOre"]');
       await layout('mine');
       await page.evaluate(() => advanceSimulation(character,600));
       await page.click('#back');
-      await page.click('[data-location="blacksmith"]');
+      await visit('blacksmith');
       await page.click(smelt);
       await page.evaluate(() => advanceSimulation(character,300));
       await page.click('#save');
@@ -186,7 +199,7 @@ async function play(dir, assets) {
       assert.deepEqual(await page.evaluate(() => [activeAction,character.inventory]),
         [null,{ironOre:0,ironIngot:0,ironNails:10}]);
       await page.click('[data-tab="Village"]');
-      await page.click('[data-location="riverbank"]');
+      await visit('riverbank');
       assert.match(await page.innerText('[data-outcome]'), /50% chance/);
       await page.click('[data-offering="fishRiver"]');
       await page.evaluate(() => advanceSimulation(character, 600, () => .9));
@@ -201,18 +214,18 @@ async function play(dir, assets) {
       assert.match(await page.innerText('[data-outcome]'), /1 of 2 successful.*Success/);
       assert.equal(await page.evaluate(() => character.inventory.freshwaterFish), 1);
       await page.click('#back');
-      await page.click('[data-location="blacksmith"]');
+      await visit('blacksmith');
       await page.selectOption('.action-tile:has([data-action="forgeIronNails"]) select','forgeIronSword');
       assert.match(await page.innerText('#content'), /3 × Iron Ingot.*1 × Tool Handle.*Iron Sword/);
       await layout('multi-input recipe');
       await page.click('#back');
-      await page.click('[data-location="carpentersWorkshop"]');
+      await visit('carpentersWorkshop');
       await layout('carpentry');
       await page.click('#back');
-      await page.click('[data-location="woodlands"]');
+      await visit('woodlands');
       await layout('woodlands');
       await page.click('#back');
-      await page.click('[data-location="trainingYard"]');
+      await visit('trainingYard');
       await page.click('[data-location="martialYard"]');
       await page.click('[data-offering="thrustingDrills"]');
       assert.match(await page.innerText('#action-status'), /Basic Spearmanship/);
@@ -239,13 +252,13 @@ async function play(dir, assets) {
       await layout('course');
       await page.click('#back');
       await page.click('#back');
-      await page.click('[data-location="library"]');
+      await visit('library');
       await page.selectOption('[data-practice="subject"]',{label:'Magical Theory'});
       await page.selectOption('[data-practice="focus"]',{label:'Visualize'});
       await page.click('[data-action="visualizeMagicalTheory"]');
       await layout('Library');
       await page.click('#back');
-      await page.click('[data-location="magesWorkshop"]');
+      await visit('magesWorkshop');
       await page.selectOption('[data-practice="subject"]',{label:'Iron'});
       await page.click('[data-action="infuseIron"]');
       assert.match(await page.innerText('[data-action-cost="infuseIron"]'),/15.00 Mana.*3.00 Focus/);
@@ -256,7 +269,7 @@ async function play(dir, assets) {
       await page.keyboard.press('ArrowLeft');
       await layout('workshop');
       await page.click('#back');
-      await page.click('[data-location="temple"]');
+      await visit('temple');
       await page.click('[data-offering="templeMeditation"]');
       await layout('Temple');
       await page.click('[data-tab="Inventory"]');
@@ -272,7 +285,7 @@ async function play(dir, assets) {
       assert.match(await page.innerText('#resource-Focus-value'),/Focus .*100/);
       await layout('examination');
       await page.click('[data-tab="Village"]');
-      await page.click('[data-location="tavern"]');
+      await visit('tavern');
       const recipe = '.action-tile:has(option[value="cookFish"]) select';
       await page.selectOption(recipe,'cookFish');
       assert.match(await page.innerText('#content'),/1 × Freshwater Fish \(owned 1\).*Maximum from materials: 1 unit/);
@@ -294,10 +307,10 @@ async function play(dir, assets) {
       assert.match(await page.innerText('#content'), /Food · Common/);
       await layout('examined dish');
       await page.click('[data-tab="Village"]');
-      assert.equal(await page.innerText('#content h1'),'Tavern');
-      await page.click('#back');
+      assert.equal(await page.innerText('#content h1'),'Gwendon');
+      assert.equal(await page.evaluate(()=>character.locationId),'tavern');
       for (const id of ['farmlands','tannery','tailorsWorkshop','jewelersWorkshop','herbalist','magesWorkshop']) {
-        await page.click('[data-location="' + id + '"]');
+        await visit(id);
         if (id==='magesWorkshop') {
           await page.selectOption('.action-tile:has([data-action="runeInscription"]) select','gemstoneEnchantment');
           assert.match(await page.innerText('[data-action-cost="gemstoneEnchantment"]'),/20.00 Mana.*5.00 Focus/);
@@ -305,16 +318,17 @@ async function play(dir, assets) {
         await layout(id);
         await page.click('#back');
       }
-      await page.click('[data-location="woodlandTrails"]');
+      await visit('woodlandTrails');
+      await page.click('[data-region="woods"]');
       assert.ok(await page.isDisabled('[data-location="deepWoodlands"]'));
-      await page.click('[data-location="huntingGrounds"]');
+      await visit('huntingGrounds');
       const hunt = '.action-tile:has(option[value="huntDeer"])';
       await page.selectOption(hunt+' select','huntDeer');
       assert.match(await page.innerText(hunt+' [data-outcome]'),/25% chance/);
       await page.click('[data-offering="huntDeer"]');
       await layout('hunt');
       await page.click('#back');
-      await page.click('[data-location="woodlandMeadows"]');
+      await visit('woodlandMeadows');
       assert.equal(await page.locator('option[value="huntDeer"]').count(),0);
       assert.equal(await page.locator('#content select option').count(),4);
       await page.selectOption('.action-tile:has([data-action="trapWildRabbit"]) select',{ label:'Pheasant' });
@@ -325,7 +339,7 @@ async function play(dir, assets) {
       await layout('meadow');
       await page.click('#back');
       await page.click('#back');
-      await page.click('[data-location="tannery"]');
+      await visit('tannery');
       await page.selectOption('.action-tile:has([data-action="skinAnimal"]) select','skinDeer');
       assert.match(await page.innerText('#content'),/1 × Deer Carcass.*4 × Raw Hide.*1 × Skinned Deer Carcass/);
       await layout('skinning');

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Play Semitae Vitae: Paths Unwritten · v0.0.6.2.6 — Into the Wilds. Track wildlife, hunt and set traps beyond Gwendon’s Woodland Trails.">
-  <title>Play Semitae Vitae: Paths Unwritten · v0.0.6.2.6 — Into the Wilds</title>
+  <meta name="description" content="Play Semitae Vitae: Paths Unwritten · v0.0.6.2.7 — Quality of Life. Browse Gwendon, organize your skills and follow recent acquisitions.">
+  <title>Play Semitae Vitae: Paths Unwritten · v0.0.6.2.7 — Quality of Life</title>
   <link rel="stylesheet" href="css/root.css">
   <link rel="stylesheet" href="css/game.css">
   <script src="js/content/catalog.js" defer></script>
@@ -36,7 +36,7 @@
     <div class="game-brand">
       <button id="dev-toggle" hidden type="button" aria-controls="dev-sidebar" aria-expanded="false">Player View</button>
       <a href="index.html">◆ SEMITAE VITAE<small>PATHS UNWRITTEN</small></a>
-      <span class="game-version">v0.0.6.2.6 — Into the Wilds</span>
+      <span class="game-version">v0.0.6.2.7 — Quality of Life</span>
     </div>
     <div id="world-clock" class="world-clock" hidden>
       <span class="eyebrow">WORLD TIME</span>
@@ -96,7 +96,7 @@
         <div id="dev-panel" hidden></div>
       </aside>
       <div class="layout">
-        <aside class="panel">
+        <aside class="panel character-panel">
           <p class="eyebrow">CHARACTER</p>
           <h2 id="character-name"></h2>
           <p>Human · Age 16</p>
@@ -113,12 +113,19 @@
           <button type="button" id="save">Save character</button>
           <button type="button" id="reset" class="quiet">Reset character</button>
         </aside>
+        <details id="quick-inventory" class="panel" open>
+          <summary class="eyebrow">Quick Inventory</summary>
+          <div class="gold-row">Gold <span id="gold-lock" aria-label="Locked" title="Currency is unavailable"></span></div>
+          <p class="muted recent-label">Recent acquisitions</p>
+          <div id="recent-items"></div>
+        </details>
         <section class="panel content" id="content" aria-live="polite"></section>
-        <aside class="panel">
+        <aside class="panel activity-panel">
           <p class="eyebrow">ACTIVE ACTION</p>
           <div id="active-action">
-            <h3 id="action-name">Idle</h3>
-            <p id="action-location" class="muted">No active action.</p>
+            <button type="button" id="action-name" class="jump" disabled>Idle</button>
+            <button type="button" id="action-location" class="jump" disabled>No active action.</button>
+            <button type="button" id="resume-link" class="jump" hidden></button>
             <div class="track action-track"><div id="action-progress" class="fill"></div></div>
             <div class="action-timing muted"><span id="action-time">0.0 / 0.0s</span><span id="action-percent">0%</span></div>
             <p id="action-cycles" class="muted">Completed cycles: 0</p>
@@ -165,7 +172,7 @@
   </dialog>
   <footer class="site-footer">
     <p>© <span data-copyright-year>2026</span> Synapse Interactive LLC. All rights reserved.</p>
-    <p>Semitae Vitae: Paths Unwritten · v0.0.6.2.6 — Into the Wilds</p>
+    <p>Semitae Vitae: Paths Unwritten · v0.0.6.2.7 — Quality of Life</p>
     <p><a href="docs/principles-of-ascension.html">Principles of Ascension</a></p>
   </footer>
 </body>
